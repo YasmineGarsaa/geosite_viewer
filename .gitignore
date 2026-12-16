@@ -1,0 +1,6 @@
+# --- platform tests: keep code, tools and screenshots; skip large/regenerable data ---
+platform_tests/testbench/node_modules/
+platform_tests/testbench/vendor/
+# test models: regenerate with tools/make_outcrop.py and tools/fetch_lidar_excerpt.py
+platform_tests/testbench/models/
+__pycache__/

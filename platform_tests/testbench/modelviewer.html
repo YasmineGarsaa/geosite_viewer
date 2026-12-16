@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>model-viewer</title>
+<script src="bench.js"></script>
+<script type="module" src="node_modules/@google/model-viewer/dist/model-viewer.min.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
+  model-viewer { width: 100%; height: 100%; background: #dfe6ea; }
+  .hotspot { background: #fff; border: 2px solid #2b6a4a; border-radius: 12px; padding: 3px 8px; font-size: 12px; cursor: pointer; }
+  .hotspot[data-visible=false] { opacity: .3; }
+</style>
+</head>
+<body>
+<!-- The whole viewer is this one tag: no JavaScript is needed for the basic features. -->
+<model-viewer id="mv" camera-controls rotation-per-second="60deg" auto-rotate-delay="0"
+  interaction-prompt="none" ar shadow-intensity="0.6" exposure="1.1"
+  alt="Synthetic stratified cliff outcrop with sandstone, shale and limestone layers">
+  <button class="hotspot" slot="hotspot-1" data-position="-10 14 -2" data-normal="0 0 1">Limestone bed</button>
+  <button class="hotspot" slot="hotspot-2" data-position="20 4 8" data-normal="0 1 0">Scree slope</button>
+</model-viewer>
+<script>
+  const mv = document.getElementById('mv');
+  if (new URLSearchParams(location.search).get('rotate') !== '0') mv.setAttribute('auto-rotate', '');
+  const m = window.__bench.model;
+  mv.src = (m === 'rhyolite' ? 'models/real/rhyolite_outcrop.glb' : 'models/outcrop_' + m + '.glb') + '?v=' + Date.now();
+  if (m === 'rhyolite') mv.querySelectorAll('.hotspot').forEach(h => h.remove());
+  mv.addEventListener('load', () => benchLoaded());
+  mv.addEventListener('error', e => benchError(e.detail?.type || 'load error'));
+</script>
+</body>
+</html>

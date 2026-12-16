@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Benchmark runner</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  iframe { border: 0; width: 100%; height: 100%; }
+  #log { position: fixed; top: 6px; left: 6px; z-index: 9; background: #000c; color: #8f8; font: 11px monospace; padding: 4px 8px; }
+</style>
+</head>
+<body>
+<div id="log">starting…</div>
+<iframe id="f"></iframe>
+<script>
+// Each test runs 3 times in an identical full-window frame. Results: window.__results
+const p = new URLSearchParams(location.search);
+const reps = +(p.get('reps') || 3);
+const tests = (p.get('tests') || 'threejs:medium,threejs:large,threejs:points,modelviewer:medium,modelviewer:large').split(',');
+window.__results = [];
+window.__done = false;
+const f = document.getElementById('f'), log = document.getElementById('log');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+(async () => {
+  for (let r = 1; r <= reps; r++) for (const t of tests) {
+    const [page, model] = t.split(':');
+    log.textContent = `run ${r}/${reps}: ${page} ${model}`;
+    f.src = `${page}.html?model=${model}&r=${r}&t=${Date.now()}`;
+    const t0 = Date.now();
+    let res;
+    while (Date.now() - t0 < 90000) {
+      await wait(500);
+      res = f.contentWindow && f.contentWindow.__bench;
+      if (res && (res.status === 'done' || String(res.status).startsWith('error'))) break;
+    }
+    window.__results.push({ run: r, ...(res ? JSON.parse(JSON.stringify(res)) : { platform: page, model, status: 'timeout' }) });
+    f.src = 'about:blank';
+    await wait(1500);   // let the GPU memory be released between runs
+  }
+  window.__done = true;
+  log.textContent = 'done: ' + window.__results.length + ' runs';
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketchfab</title>
+<script src="bench.js"></script>
+<script src="https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js"></script>
+<style>html, body { margin: 0; height: 100%; } iframe { border: 0; width: 100%; height: 100%; }</style>
+</head>
+<body>
+<!-- Sketchfab Viewer API embed. ?uid=<model id>. Load time = until the viewer reports "viewerready".
+     Frame rate cannot be measured from outside the Sketchfab iframe. -->
+<iframe id="sf" allow="autoplay; fullscreen; xr-spatial-tracking" title="Sketchfab test"></iframe>
+<script>
+  const uid = new URLSearchParams(location.search).get('uid') || '6c3bacb4e447461a8fae2321a510d86f';
+  window.__bench.model = 'sketchfab:' + uid.slice(0, 8);
+  const client = new Sketchfab('1.12.1', document.getElementById('sf'));
+  client.init(uid, {
+    autostart: 1, ui_infos: 0, ui_watermark: 1,
+    success: api => {
+      api.start();
+      api.addEventListener('viewerready', () => {
+        window.benchAfterFrame = null;
+        window.__bench.status = 'viewerready';
+        window.__bench.load_ms = Math.round(performance.now());
+        window.__bench.note = 'fps not measurable (cross-origin iframe)';
+        window.__bench.status = 'done';
+        document.getElementById('bench') && (document.getElementById('bench').textContent =
+          Object.entries(window.__bench).map(([k, v]) => `${k}: ${v}`).join('\n'));
+        console.log('[BENCH]', JSON.stringify(window.__bench));
+      });
+    },
+    error: () => benchError('Sketchfab init failed'),
+  });
+</script>
+</body>
+</html>
