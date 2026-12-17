@@ -1,0 +1,98 @@
+{
+  "id": "tohonya_niche",
+  "name": "Tohonya Gorge rock niche",
+  "name_local": "Tohonya-szurdoki-kőfülke",
+  "country": "Hungary",
+  "region": "Aggtelek Karst (near Jósvafő), Borsod-Abaúj-Zemplén",
+  "location": {
+    "lat": 48.484,
+    "lon": 20.553,
+    "note": "Approximate: Jósvafő area – verify exact niche position"
+  },
+  "protection": [
+    "Aggtelek National Park",
+    "UNESCO World Heritage area (Aggtelek Karst)"
+  ],
+  "site_type": "karst landform / rock niche",
+  "geology": {
+    "rock": "Limestone",
+    "age": "Triassic (regional bedrock of the Aggtelek Karst)",
+    "process": "A small hollow in the gorge wall, widened by dissolution of the limestone and by weathering."
+  },
+  "text_public": "The Tohonya Gorge near Jósvafő is a narrow, steep valley with rocky walls. This small rock niche shows how water slowly dissolves limestone and carves hollows into it.",
+  "text_student": "The Aggtelek Karst is built mainly of Triassic limestone and dolomite. Rock niches (kőfülke) are shallow cavities in karst valley walls, enlarged by dissolution and frost weathering. The gorge belongs to the karst water system around the Jósvafő springs.",
+  "credit": {
+    "author": "Országos Barlangnyilvántartás (Hungarian national cave registry)",
+    "source": "https://sketchfab.com/3d-models/5709e93a85664e7c9654b71e6ce9c712",
+    "license": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "sources": [
+    "https://www.sav.sk/journals/uploads/05140838GeolCarp_Vol52_No5_287_299.pdf",
+    "https://anp.hu/content/images/x57095_tohony_leporello_v07-aeXo_X1fP.pdf"
+  ],
+  "model": {
+    "file": "models/tohonya_niche.glb",
+    "sketchfab_uid": "5709e93a85664e7c9654b71e6ce9c712",
+    "method": "Phone LiDAR scan (Scaniverse)",
+    "format": "glTF 2.0 binary, Meshopt + WebP",
+    "file_size_mb": 7.8,
+    "units": "m",
+    "size_m": [
+      5.0,
+      3.39,
+      4.55
+    ],
+    "measurable": true,
+    "scale_check": "plausible (matches known size of the site)",
+    "up_axis": "Y"
+  },
+  "view": {
+    "azimuth_deg": 90,
+    "elevation_deg": 15,
+    "note": "starting camera direction; back sides of some scans are incomplete"
+  },
+  "annotations": [
+    {
+      "id": 1,
+      "title": "Niche opening",
+      "text": "The hollow was widened by water dissolving the limestone.",
+      "position": [
+        1.2312,
+        1.6677,
+        -0.2341
+      ],
+      "position_check": "placed by hand"
+    },
+    {
+      "id": 2,
+      "title": "Rock overhang",
+      "text": "Harder rock above the niche forms a small roof.",
+      "position": [
+        1.2602,
+        2.5967,
+        -0.4798
+      ],
+      "position_check": "placed by hand"
+    },
+    {
+      "id": 3,
+      "title": "Niche floor",
+      "text": "Debris and soil collect on the floor of the niche.",
+      "position": [
+        0.6102,
+        0.1408,
+        0.577
+      ],
+      "position_check": "placed by hand"
+    }
+  ],
+  "status": {
+    "texts": "draft – check against sources",
+    "coordinates": "approximate – verify",
+    "updated": "2026-12-17"
+  },
+  "reserve": false
+}

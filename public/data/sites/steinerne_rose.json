@@ -1,0 +1,94 @@
+{
+  "id": "steinerne_rose",
+  "name": "Steinerne Rose (pillow lava)",
+  "name_local": "Steinerne Rose",
+  "country": "Germany",
+  "region": "Saalburg-Ebersdorf, Thuringia",
+  "location": {
+    "lat": 50.5,
+    "lon": 11.71,
+    "note": "Approximate: about 700 m north of Kloster, Saalburg-Ebersdorf – verify"
+  },
+  "protection": [
+    "Natural monument (Naturdenkmal)"
+  ],
+  "site_type": "pillow lava",
+  "geology": {
+    "rock": "Picrite (pillow lava); some sources say diabase",
+    "age": "Middle Devonian, about 390 million years",
+    "process": "Lava erupted on the sea floor and cooled into pillow-shaped bodies with concentric layers. Weathering peels the layers apart so they look like an opening rosebud."
+  },
+  "text_public": "This 'Stone Rose' was once hot lava flowing out on the sea floor, about 390 million years ago. The lava cooled into round pillows with layers like an onion – weathering opened them up like a rose.",
+  "text_student": "Middle Devonian submarine lava (picrite according to the Thuringian geological survey) formed pillow bodies with concentric internal structure, later enclosed in clay slate. In 2013 it was voted Germany's second most beautiful natural wonder.",
+  "credit": {
+    "author": "outcropwizard",
+    "source": "https://sketchfab.com/3d-models/d669768f18cc4976bc8bcf077fb17d78",
+    "license": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Steinerne_Rose",
+    "https://dewiki.de/Lexikon/Steinerne_Rose"
+  ],
+  "model": {
+    "file": "models/steinerne_rose.glb",
+    "sketchfab_uid": "d669768f18cc4976bc8bcf077fb17d78",
+    "method": "Photogrammetry",
+    "note": "Model has no real-world scale (about 2 cm across in the file)",
+    "format": "glTF 2.0 binary, Meshopt + WebP",
+    "file_size_mb": 8.4,
+    "units": null,
+    "size_m": null,
+    "measurable": false,
+    "scale_check": "no real scale in file",
+    "up_axis": "Y"
+  },
+  "view": {
+    "azimuth_deg": 0,
+    "elevation_deg": 10,
+    "note": "starting camera direction; back sides of some scans are incomplete"
+  },
+  "annotations": [
+    {
+      "id": 1,
+      "title": "Pillow 'petals'",
+      "text": "Concentric layers of a lava pillow, opened by weathering.",
+      "position": [
+        -0.004,
+        0.0082,
+        0.0005
+      ],
+      "position_check": "placed by hand"
+    },
+    {
+      "id": 2,
+      "title": "Pillow core",
+      "text": "The rounded shape shows how the lava cooled from the outside in.",
+      "position": [
+        -0.0007,
+        0.0078,
+        0.0043
+      ],
+      "position_check": "placed by hand"
+    },
+    {
+      "id": 3,
+      "title": "Surrounding rock",
+      "text": "The pillows are enclosed in younger slate.",
+      "position": [
+        0.0022,
+        0.006,
+        0.0038
+      ],
+      "position_check": "placed by hand"
+    }
+  ],
+  "status": {
+    "texts": "draft – check against sources",
+    "coordinates": "approximate – verify",
+    "updated": "2026-12-17"
+  },
+  "reserve": false
+}

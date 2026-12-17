@@ -1,0 +1,98 @@
+{
+  "id": "broadhaven_folds",
+  "name": "Broadhaven folds",
+  "name_local": "Broad Haven",
+  "country": "United Kingdom",
+  "region": "Pembrokeshire, Wales",
+  "location": {
+    "lat": 51.782,
+    "lon": -5.104,
+    "note": "Approximate: north end of Broad Haven beach – verify"
+  },
+  "protection": [
+    "Geological Society: one of the '100 Great Geosites'",
+    "Pembrokeshire Coast National Park"
+  ],
+  "site_type": "folds and thrusts in a sea cliff",
+  "geology": {
+    "rock": "Sandstones, siltstones, shales and thin coal layers",
+    "age": "Late Carboniferous (about 310 million years)",
+    "process": "During the Variscan mountain building the layers were pushed together, folded and cut by thrust faults."
+  },
+  "text_public": "At Broad Haven the rock layers in the cliff are bent like a folded carpet. They were squeezed when two continents collided about 300 million years ago and built a mountain chain across Europe.",
+  "text_student": "Upper Carboniferous fluvio-deltaic sandstones and shales at the Variscan orogenic front show asymmetric folds cut by northward-propagating thrusts (Williams & Chapman 1983; Smallwood 1985: thin-skinned thrust model). Best seen just north of the beach.",
+  "credit": {
+    "author": "e.RocK",
+    "source": "https://sketchfab.com/3d-models/81a1a6ab7941426d976e7d7fa5b025d8",
+    "license": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "sources": [
+    "https://www.geolsoc.org.uk/GeositesBroadhaven",
+    "https://en.wikipedia.org/wiki/Geology_of_Pembrokeshire"
+  ],
+  "model": {
+    "file": "models/broadhaven_folds.glb",
+    "sketchfab_uid": "81a1a6ab7941426d976e7d7fa5b025d8",
+    "method": "Photogrammetry (Agisoft PhotoScan)",
+    "format": "glTF 2.0 binary, Meshopt + WebP",
+    "file_size_mb": 12.3,
+    "units": "m",
+    "size_m": [
+      75.04,
+      60.46,
+      103.75
+    ],
+    "measurable": true,
+    "scale_check": "plausible (matches known size of the site)",
+    "up_axis": "Y"
+  },
+  "view": {
+    "azimuth_deg": 0,
+    "elevation_deg": 10,
+    "note": "starting camera direction; back sides of some scans are incomplete"
+  },
+  "annotations": [
+    {
+      "id": 1,
+      "title": "Asymmetric fold",
+      "text": "One limb of the fold is steeper than the other – a sign of the push direction.",
+      "position": [
+        12.5758,
+        -2.8017,
+        13.3947
+      ],
+      "position_check": "placed by hand"
+    },
+    {
+      "id": 2,
+      "title": "Thrust fault",
+      "text": "Along thrusts, older layers were pushed over younger ones.",
+      "position": [
+        -4.4815,
+        -9.5917,
+        2.3031
+      ],
+      "position_check": "placed by hand – interpretation to be confirmed by a geologist"
+    },
+    {
+      "id": 3,
+      "title": "Beach platform",
+      "text": "Waves erode the cliff and keep the structures fresh and visible.",
+      "position": [
+        -7.0302,
+        -24.3553,
+        7.4285
+      ],
+      "position_check": "placed by hand"
+    }
+  ],
+  "status": {
+    "texts": "draft – check against sources",
+    "coordinates": "approximate – verify",
+    "updated": "2026-12-17"
+  },
+  "reserve": false
+}

@@ -1,0 +1,99 @@
+{
+  "id": "lesvos_olympus",
+  "name": "Olympus tectonic window, Lesvos",
+  "name_local": "Τεκτονικό παράθυρο Ολύμπου",
+  "country": "Greece",
+  "region": "Lesvos island, North Aegean",
+  "location": {
+    "lat": 39.06,
+    "lon": 26.35,
+    "note": "Approximate: Mount Olympus, Lesvos – verify"
+  },
+  "protection": [
+    "Lesvos UNESCO Global Geopark (listed geosite: 'Tectonic Window of Olympus')"
+  ],
+  "site_type": "tectonic window / mountain landscape",
+  "geology": {
+    "rock": "Metamorphic rocks of the lower unit (schists, marbles) below thrust ophiolite rocks",
+    "age": "Basement rocks Late Palaeozoic–Triassic; exhumed in the Late Eocene–Oligocene",
+    "process": "A tectonic window: erosion of a thrust sheet opens a 'window' onto the older rocks lying underneath it."
+  },
+  "text_public": "Mount Olympus on Lesvos (about 967 m) is like a window into the Earth. Erosion has removed part of a huge rock sheet that was pushed over the island, so you can see the older rocks below it.",
+  "text_student": "On Lesvos, ophiolites and their metamorphic sole were thrust over Permo-Triassic continental-margin rocks. Later extension and erosion exhumed the lower unit, exposed as the Olympus tectonic window. This model covers about 2 × 2.3 km with ~1 km of relief.",
+  "credit": {
+    "author": "Lesvos_Museum (Natural History Museum of the Lesvos Petrified Forest)",
+    "source": "https://sketchfab.com/3d-models/f0a28d21b8bf4921b48c884ae7c64f6c",
+    "license": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "sources": [
+    "https://doi.org/10.3390/ijgi10080535",
+    "https://ejournals.epublishing.ekt.gr/index.php/geosociety/article/download/17022/15178",
+    "https://www.archaeology.wiki/?p=119062",
+    "https://lesvosmuseum.gr/en/node/103"
+  ],
+  "model": {
+    "file": "models/lesvos_olympus.glb",
+    "sketchfab_uid": "f0a28d21b8bf4921b48c884ae7c64f6c",
+    "method": "Photogrammetry (aerial)",
+    "format": "glTF 2.0 binary, Meshopt + WebP",
+    "file_size_mb": 13.1,
+    "units": "m",
+    "size_m": [
+      1855.14,
+      517.28,
+      2142.54
+    ],
+    "measurable": true,
+    "scale_check": "plausible (matches known size of the site)",
+    "up_axis": "Y"
+  },
+  "view": {
+    "azimuth_deg": 0,
+    "elevation_deg": 30,
+    "note": "starting camera direction; back sides of some scans are incomplete"
+  },
+  "annotations": [
+    {
+      "id": 1,
+      "title": "Summit of Olympus",
+      "text": "The highest part of the window, about 967 m above sea level.",
+      "position": [
+        147.1,
+        858.6,
+        820.7
+      ],
+      "position_check": "placed by hand"
+    },
+    {
+      "id": 2,
+      "title": "Lower unit rocks",
+      "text": "Older rocks exposed where the overlying thrust sheet was eroded.",
+      "position": [
+        16.3815,
+        710.4721,
+        1016.5121
+      ],
+      "position_check": "placed by hand"
+    },
+    {
+      "id": 3,
+      "title": "Valley floor",
+      "text": "Rivers cut into the window and carry the eroded material away.",
+      "position": [
+        -27.3532,
+        595.8979,
+        1365.7534
+      ],
+      "position_check": "placed by hand"
+    }
+  ],
+  "status": {
+    "texts": "draft – check against sources",
+    "coordinates": "approximate – verify",
+    "updated": "2026-12-17"
+  },
+  "reserve": false
+}

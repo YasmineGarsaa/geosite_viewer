@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Make thumbnails (dev only)</title>
+<style>body{font:14px system-ui;margin:16px} #stage{position:relative;width:800px;height:600px} #log{white-space:pre}</style>
+</head>
+<body>
+<p>Renders every site at its starting view and saves public/images/&lt;id&gt;.jpg (only works with <code>npm run dev</code>).</p>
+<div id="stage"></div>
+<div id="log"></div>
+<script type="module">
+import { GeoViewer } from '../src/viewer/viewer.js';
+const log = t => { document.getElementById('log').textContent += t + '\n'; };
+const sites = await fetch('/data/sites.json').then(r => r.json());
+for (const entry of sites) {
+  const site = await fetch(`/data/sites/${entry.id}.json`).then(r => r.json());
+  site.model.file = '/' + site.model.file;
+  const stage = document.getElementById('stage');
+  const v = new GeoViewer(stage);
+  await v.load(site);
+  v.setLabels(false);
+  await new Promise(r => setTimeout(r, 400));           // let textures upload
+  const blob = await (await fetch(v.snapshot(0.8))).blob();
+  const res = await fetch(`/__thumb?id=${entry.id}`, { method: 'POST', body: blob });
+  log(`${entry.id}: ${await res.text()} (${(blob.size / 1024).toFixed(0)} kB)`);
+  v.dispose();
+}
+log('done');
+window.__thumbsDone = true;
+</script>
+</body>
+</html>

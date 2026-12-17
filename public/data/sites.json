@@ -1,0 +1,173 @@
+[
+  {
+    "id": "baradla_dragonhead",
+    "name": "Baradla Cave – 'Dragon's Head'",
+    "country": "Hungary",
+    "region": "Aggtelek Karst, Borsod-Abaúj-Zemplén",
+    "location": {
+      "lat": 48.471,
+      "lon": 20.497,
+      "note": "Approximate: Aggtelek entrance of Baradla Cave – verify"
+    },
+    "site_type": "cave / dripstone",
+    "reserve": false,
+    "rock": "Limestone (host rock); the dripstone itself is calcite",
+    "age": "Host limestone: Middle Triassic (Ladinian), about 230 million years",
+    "rock_group": "Limestone",
+    "era": "Mesozoic",
+    "model_mb": 4.4,
+    "thumbnail": "images/baradla_dragonhead.jpg"
+  },
+  {
+    "id": "tohonya_niche",
+    "name": "Tohonya Gorge rock niche",
+    "country": "Hungary",
+    "region": "Aggtelek Karst (near Jósvafő), Borsod-Abaúj-Zemplén",
+    "location": {
+      "lat": 48.484,
+      "lon": 20.553,
+      "note": "Approximate: Jósvafő area – verify exact niche position"
+    },
+    "site_type": "karst landform / rock niche",
+    "reserve": false,
+    "rock": "Limestone",
+    "age": "Triassic (regional bedrock of the Aggtelek Karst)",
+    "rock_group": "Limestone",
+    "era": "Mesozoic",
+    "model_mb": 7.8,
+    "thumbnail": "images/tohonya_niche.jpg"
+  },
+  {
+    "id": "csevi_shelter",
+    "name": "Csévi Cliffs rock shelter",
+    "country": "Hungary",
+    "region": "Pilis Mountains (Piliscsév), Komárom-Esztergom",
+    "location": {
+      "lat": 47.677,
+      "lon": 18.818,
+      "note": "Approximate: Csévi Cliffs near Piliscsév – verify"
+    },
+    "site_type": "rock shelter / cliff",
+    "reserve": false,
+    "rock": "Limestone (Dachstein Limestone reported for the Csévi Cliffs section)",
+    "age": "Late Triassic (to verify for this exact spot)",
+    "rock_group": "Limestone",
+    "era": "Mesozoic",
+    "model_mb": 4.9,
+    "thumbnail": "images/csevi_shelter.jpg"
+  },
+  {
+    "id": "kisgerecse_wall",
+    "name": "Kis-Gerecse limestone wall",
+    "country": "Hungary",
+    "region": "Gerecse Mountains, Komárom-Esztergom",
+    "location": {
+      "lat": 47.69,
+      "lon": 18.52,
+      "note": "Approximate: Kis-Gerecse – verify"
+    },
+    "site_type": "quarry wall / bedded limestone",
+    "reserve": false,
+    "rock": "Layered limestone",
+    "age": "Jurassic",
+    "rock_group": "Limestone",
+    "era": "Mesozoic",
+    "model_mb": 8.8,
+    "thumbnail": "images/kisgerecse_wall.jpg"
+  },
+  {
+    "id": "broadhaven_folds",
+    "name": "Broadhaven folds",
+    "country": "United Kingdom",
+    "region": "Pembrokeshire, Wales",
+    "location": {
+      "lat": 51.782,
+      "lon": -5.104,
+      "note": "Approximate: north end of Broad Haven beach – verify"
+    },
+    "site_type": "folds and thrusts in a sea cliff",
+    "reserve": false,
+    "rock": "Sandstones, siltstones, shales and thin coal layers",
+    "age": "Late Carboniferous (about 310 million years)",
+    "rock_group": "Sandstone & shale",
+    "era": "Palaeozoic",
+    "model_mb": 12.3,
+    "thumbnail": "images/broadhaven_folds.jpg"
+  },
+  {
+    "id": "lesvos_olympus",
+    "name": "Olympus tectonic window, Lesvos",
+    "country": "Greece",
+    "region": "Lesvos island, North Aegean",
+    "location": {
+      "lat": 39.06,
+      "lon": 26.35,
+      "note": "Approximate: Mount Olympus, Lesvos – verify"
+    },
+    "site_type": "tectonic window / mountain landscape",
+    "reserve": false,
+    "rock": "Metamorphic rocks of the lower unit (schists, marbles) below thrust ophiolite rocks",
+    "age": "Basement rocks Late Palaeozoic–Triassic; exhumed in the Late Eocene–Oligocene",
+    "rock_group": "Metamorphic",
+    "era": "Palaeozoic–Mesozoic",
+    "model_mb": 13.1,
+    "thumbnail": "images/lesvos_olympus.jpg"
+  },
+  {
+    "id": "steinerne_rose",
+    "name": "Steinerne Rose (pillow lava)",
+    "country": "Germany",
+    "region": "Saalburg-Ebersdorf, Thuringia",
+    "location": {
+      "lat": 50.5,
+      "lon": 11.71,
+      "note": "Approximate: about 700 m north of Kloster, Saalburg-Ebersdorf – verify"
+    },
+    "site_type": "pillow lava",
+    "reserve": false,
+    "rock": "Picrite (pillow lava); some sources say diabase",
+    "age": "Middle Devonian, about 390 million years",
+    "rock_group": "Volcanic",
+    "era": "Palaeozoic",
+    "model_mb": 8.4,
+    "thumbnail": "images/steinerne_rose.jpg"
+  },
+  {
+    "id": "teufelstisch",
+    "name": "Teufelstisch ('Devil's Table')",
+    "country": "Germany",
+    "region": "Palatinate Forest (Hinterweidenthal), Rhineland-Palatinate",
+    "location": {
+      "lat": 49.2,
+      "lon": 7.75,
+      "note": "Approximate: Hinterweidenthal – verify"
+    },
+    "site_type": "erosion landform / rock pillar",
+    "reserve": false,
+    "rock": "Medium- to coarse-grained sandstone",
+    "age": "Early Triassic (Buntsandstein), about 250 million years",
+    "rock_group": "Sandstone & shale",
+    "era": "Mesozoic",
+    "model_mb": 4.2,
+    "thumbnail": "images/teufelstisch.jpg"
+  },
+  {
+    "id": "blauer_stein",
+    "name": "Blauer Stein basalt columns",
+    "country": "Germany",
+    "region": "Windeck (Rhein-Sieg district), North Rhine-Westphalia",
+    "location": {
+      "lat": 50.78,
+      "lon": 7.6,
+      "note": "Approximate: west of Kuchhausen, Windeck – verify"
+    },
+    "site_type": "columnar basalt / former quarry",
+    "reserve": true,
+    "rock": "Basalt",
+    "age": "About 25 million years (Tertiary) – per uploader, to verify",
+    "rock_group": "Volcanic",
+    "era": "Cenozoic",
+    "model_mb": 9.5,
+    "thumbnail": "images/blauer_stein.jpg"
+  }
+]

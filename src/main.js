@@ -1,0 +1,49 @@
+// Geosite Viewer – entry point: loads the site index and switches pages by the address (#/...).
+import './style.css';
+import { homePage, cataloguePage } from './catalogue/catalogue.js';
+import { esc } from './components/ui.js';
+
+const root = document.getElementById('app');
+let sites = [], cleanup = null;
+
+function aboutPage(root) {
+  root.innerHTML = `
+    <h1>About</h1>
+    <div class="prose">
+      <p>Geosite Viewer shows geological heritage sites as interactive 3D models in the web browser.
+         It is a prototype made for a master's thesis on web-based 3D geoheritage visualisation (2026–2027).</p>
+      <h2>How to use it</h2>
+      <ul><li>Drag to turn the model, scroll or pinch to zoom, right-drag or two fingers to move.</li>
+          <li>Numbered points explain what you see; use <b>Start tour</b> or the arrow keys.</li>
+          <li>The ruler measures distances on models that have a real scale.</li></ul>
+      <h2>Data and licences</h2>
+      <p>All 3D models are published on Sketchfab under the Creative Commons Attribution licence (CC BY 4.0)
+         and were compressed for the web without changing their shape. Map data © OpenStreetMap contributors.</p>
+      <ul>${sites.map(s => `<li><a href="#/site/${s.id}">${esc(s.name)}</a></li>`).join('')}</ul>
+      <p class="note">Texts are drafts and site locations are approximate. They are being checked against the sources listed on each site page.</p>
+    </div>`;
+}
+
+async function route() {
+  if (cleanup) { cleanup(); cleanup = null; }
+  const [page, id, step] = location.hash.replace(/^#\/?/, '').split('/');
+  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.page === (page === 'site' ? 'sites' : page || 'home')));
+  document.body.classList.remove('menu-open');
+  document.body.dataset.page = page || 'home';
+  scrollTo(0, 0);
+  if (page === 'sites') cataloguePage(root, sites);
+  else if (page === 'map') cleanup = (await import('./map/map.js')).mapPage(root, sites);   // Leaflet loads only when needed
+  else if (page === 'about') aboutPage(root);
+  else if (page === 'site' && id) cleanup = await (await import('./viewer/sitePage.js')).sitePage(root, id, +step || 0);   // three.js loads only when needed
+  else homePage(root, sites);
+  const h1 = root.querySelector('h1');
+  document.title = h1 && page ? `${h1.childNodes[0].textContent.trim()} – Geosite Viewer` : 'Geosite Viewer';
+}
+
+document.querySelector('.burger').addEventListener('click', () => document.body.classList.toggle('menu-open'));
+
+fetch('data/sites.json').then(r => r.json()).then(all => {
+  sites = all.filter(s => !s.reserve);
+  addEventListener('hashchange', route);
+  route();
+}).catch(() => { root.innerHTML = '<p>Could not load the site list.</p>'; });

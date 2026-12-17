@@ -1,0 +1,99 @@
+{
+  "id": "baradla_dragonhead",
+  "name": "Baradla Cave – 'Dragon's Head'",
+  "name_local": "Baradla-barlang, Sárkányfej",
+  "country": "Hungary",
+  "region": "Aggtelek Karst, Borsod-Abaúj-Zemplén",
+  "location": {
+    "lat": 48.471,
+    "lon": 20.497,
+    "note": "Approximate: Aggtelek entrance of Baradla Cave – verify"
+  },
+  "protection": [
+    "UNESCO World Heritage: Caves of Aggtelek Karst and Slovak Karst (1995)",
+    "Aggtelek National Park"
+  ],
+  "site_type": "cave / dripstone",
+  "geology": {
+    "rock": "Limestone (host rock); the dripstone itself is calcite",
+    "age": "Host limestone: Middle Triassic (Ladinian), about 230 million years",
+    "process": "Dripstone grows where water rich in dissolved calcium carbonate drips into the cave, releases carbon dioxide and leaves a thin layer of calcite behind – layer by layer, over thousands of years."
+  },
+  "text_public": "Deep inside Baradla Cave, dripping water has built a rock that looks like a dragon's head. Baradla is one of the longest caves of the Aggtelek Karst (about 25 km in Hungary) and continues into Slovakia as Domica Cave. Together they are a UNESCO World Heritage site.",
+  "text_student": "The cave is dissolved in Middle Triassic Wetterstein-type lagoon limestone. Speleothems such as this composite stalagmite form by calcite precipitation when CO2 degasses from drip water. Shapes like the 'Dragon's Head' result from changing drip points and flow over time.",
+  "credit": {
+    "author": "Országos Barlangnyilvántartás (Hungarian national cave registry)",
+    "source": "https://sketchfab.com/3d-models/f80bb0795ed348e7bb0c0c69e3e3aba3",
+    "license": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Baradla_cave",
+    "https://www.mindat.org/loc-67276.html",
+    "https://worldheritageoutlook.iucn.org/node/1066"
+  ],
+  "model": {
+    "file": "models/baradla_dragonhead.glb",
+    "sketchfab_uid": "f80bb0795ed348e7bb0c0c69e3e3aba3",
+    "method": "Phone LiDAR scan (Scaniverse)",
+    "format": "glTF 2.0 binary, Meshopt + WebP",
+    "file_size_mb": 4.4,
+    "units": "m",
+    "size_m": [
+      1.87,
+      2.29,
+      1.42
+    ],
+    "measurable": true,
+    "scale_check": "plausible (matches known size of the site)",
+    "up_axis": "Y"
+  },
+  "view": {
+    "azimuth_deg": 180,
+    "elevation_deg": 10,
+    "note": "starting camera direction; back sides of some scans are incomplete"
+  },
+  "annotations": [
+    {
+      "id": 1,
+      "title": "Stalagmite tips",
+      "text": "Each pointed column grew upwards under its own drip point.",
+      "position": [
+        -0.4944,
+        2.1063,
+        -0.1368
+      ],
+      "position_check": "placed by hand"
+    },
+    {
+      "id": 2,
+      "title": "The 'dragon's head'",
+      "text": "Water flowing over the surface shaped the rounded 'head' and 'snout'.",
+      "position": [
+        0.4886,
+        1.1685,
+        -0.5285
+      ],
+      "position_check": "placed by hand"
+    },
+    {
+      "id": 3,
+      "title": "Flowstone base",
+      "text": "Thin sheets of calcite spread over the floor where water flowed away.",
+      "position": [
+        0.9215,
+        0.1022,
+        -0.1549
+      ],
+      "position_check": "placed by hand"
+    }
+  ],
+  "status": {
+    "texts": "draft – check against sources",
+    "coordinates": "approximate – verify",
+    "updated": "2026-12-17"
+  },
+  "reserve": false
+}

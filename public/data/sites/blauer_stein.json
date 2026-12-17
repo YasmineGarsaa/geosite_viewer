@@ -1,0 +1,98 @@
+{
+  "id": "blauer_stein",
+  "name": "Blauer Stein basalt columns",
+  "name_local": "Blauer Stein, Windeck-Kuchhausen",
+  "country": "Germany",
+  "region": "Windeck (Rhein-Sieg district), North Rhine-Westphalia",
+  "location": {
+    "lat": 50.78,
+    "lon": 7.6,
+    "note": "Approximate: west of Kuchhausen, Windeck – verify"
+  },
+  "protection": [
+    "Natural monument (Naturdenkmal)",
+    "Geotope GK-5211-002 (Geological Survey NRW)"
+  ],
+  "site_type": "columnar basalt / former quarry",
+  "reserve": true,
+  "geology": {
+    "rock": "Basalt",
+    "age": "About 25 million years (Tertiary) – per uploader, to verify",
+    "process": "Lava cooled and shrank, cracking into columns; columns are vertical in the centre and inclined at the edges of the former lava body."
+  },
+  "text_public": "In this old quarry, cooling lava cracked into long columns – vertical in the middle, tilted at the sides. The name 'Blue Stone' comes from the bluish basalt columns inside the outcrop.",
+  "text_student": "Columnar jointing forms perpendicular to cooling surfaces, so the change from vertical to inclined columns outlines the shape of the cooling body. Quarried by the Linzer Basalt AG until the early 20th century; protected geotope of NRW.",
+  "credit": {
+    "author": "outcropwizard",
+    "source": "https://sketchfab.com/3d-models/4530be21aff44f4b9ba732fd4c3210f2",
+    "license": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "sources": [
+    "https://www.gd.nrw.de/wms_html/geotope/GK-5211-002.pdf",
+    "https://www.kuladig.de/Objektansicht/Drucken/KLD-343692"
+  ],
+  "model": {
+    "file": "models/blauer_stein.glb",
+    "sketchfab_uid": "4530be21aff44f4b9ba732fd4c3210f2",
+    "method": "Photogrammetry",
+    "format": "glTF 2.0 binary, Meshopt + WebP",
+    "file_size_mb": 9.5,
+    "units": "m",
+    "size_m": [
+      61.64,
+      26.59,
+      32.72
+    ],
+    "measurable": true,
+    "scale_check": "plausible (matches known size of the site)",
+    "up_axis": "Y"
+  },
+  "view": {
+    "azimuth_deg": 0,
+    "elevation_deg": 15,
+    "note": "starting camera direction; back sides of some scans are incomplete"
+  },
+  "annotations": [
+    {
+      "id": 1,
+      "title": "Basalt columns",
+      "text": "Cracks formed as the lava cooled and contracted.",
+      "position": [
+        3.129,
+        13.5442,
+        -5.4695
+      ],
+      "position_check": "placed by hand"
+    },
+    {
+      "id": 2,
+      "title": "Inclined columns",
+      "text": "At the edges the columns lean – they grow at right angles to the cooling surface.",
+      "position": [
+        17.9914,
+        11.1322,
+        -11.2306
+      ],
+      "position_check": "placed by hand"
+    },
+    {
+      "id": 3,
+      "title": "Quarry floor",
+      "text": "Basalt was quarried here until the early 1900s.",
+      "position": [
+        -9.1592,
+        9.1091,
+        -4.3439
+      ],
+      "position_check": "placed by hand"
+    }
+  ],
+  "status": {
+    "texts": "draft – check against sources",
+    "coordinates": "approximate – verify",
+    "updated": "2026-12-17"
+  }
+}

@@ -1,315 +1,296 @@
-import docx
-from docx.shared import Pt, Cm, RGBColor
-from docx.enum.text import WD_ALIGN_PARAGRAPH
-
+"""Writes the SHORT versions of the platform documents and the updated thesis plan into thesis/writing/:
+  Platform_Comparison_Matrix.docx   one-page matrix
+  Platform_Testing_Report.docx      short report (~3 pages)
+  Thesis_Plan.docx                  progress + next steps
+The earlier detailed versions are in git history (commit c0d41d5).
+"""
 from pathlib import Path
-# thesis folder = 4 levels up: thesis/project/platform_tests/testbench/tools
-ROOT = str(Path(__file__).resolve().parents[4]).replace("\\", "/") + "/"
 
-# --------------------------------------------------------------- matrix
-M = {
- "Supported 3D formats": [
-  "50+ upload formats incl. OBJ, FBX, glTF/GLB, PLY, STL [D]",
-  "glTF/GLB only (+ USDZ for iOS AR) [T][D]",
-  "glTF/GLB, OBJ, FBX, PLY, STL, PCD and more via loaders [T][D]",
-  "Own octree format, EPT, COPC; LAS/LAZ must be converted first (our 2 M-point LAS: 4 s). Public EPT/COPC data (e.g. USGS) loads directly from the cloud [T]",
-  "Tiled textured meshes, processed by V3Geo from contributor data [D]"],
- "Point cloud support": [
-  "Yes, as PLY (with vertex colours) or ASCII; colour problems reported with LAS; no level-of-detail streaming for very large clouds [D – developer guidelines, community]",
-  "No [D]",
-  "Yes (PLY/PCD) but no level-of-detail: synthetic 2 M points → 73 fps (Potree 145) and 0.5 s freeze; REAL 6 M-point Grand Canyon LiDAR → 11–23 s to load, page frozen up to 12.5 s, ~0.8 GB memory peak [T]",
-  "Yes – core purpose. Our 2 M-point outcrop: first points 0.4 s, no freeze, 145 fps. REAL 22.4-billion-point Grand Canyon LiDAR streamed from AWS without any conversion: first points after 0.9–2.6 s, ~1 M points on screen [T]",
-  "No – meshes only [D – verify]"],
- "Free / Paid": [
-  "Free: 10 upload credits/month (checked on a Basic account: resets monthly; downloadable models use no credit) [T], 100 MB per model, public only. Pro $15/month, Premium $79/month (billed yearly) [D]",
-  "Free, open source [T]", "Free, open source [T]", "Free, open source [T]",
-  "Free to view; models added by submission to V3Geo [D]"],
- "API limits": [
-  "Viewer API (JavaScript) on all plans; Data API v3 – free account includes a personal API token [T]; rate limits not published [D]",
-  "None – runs entirely in your page [T]", "None – runs entirely in your page [T]",
-  "None – runs entirely in your page [T]",
-  "No public API; iframe embed only [T]"],
- "Annotation tools": [
-  "Built-in editor, no code: double-click to place, title + Markdown text + saved camera view; arrows step through them as a guided tour. Limit 10 per model (free), 20 (Pro), 50 (Premium) [T][D]",
-  "Hotspots as HTML elements – 1 line each, styled with CSS [T]",
-  "Must be coded; done in test with CSS2DRenderer labels [T]",
-  "Built-in annotations [T – examples]",
-  "'Interpretations' tab for geological interpretations [T]"],
- "Measurement tools": [
-  "Not in the standard viewer or embeds. Only an experimental 'Labs' tool built on the Viewer API, and its distances have no units [T]",
-  "None built-in; possible with custom JavaScript [D]",
-  "Must be coded; click-to-measure built in ~25 lines – measured 27.6 m cliff (Δh 25.7 m) [T]",
-  "Richest: distance, area, angle, height, point coordinates, volume, elevation profile, clipping [T]",
-  "Distance tool (m), XYZ readout, vertical exaggeration [T]"],
- "Metadata support": [
-  "Title, description, tags, category, licence; no geoscience schema [T]",
-  "None shown; must be built around the viewer [T]",
-  "Custom; test read metadata stored in the glTF file and showed it in a panel. Real downloaded model had NO units/scale stored – measured 34 m for a ~5 m outcrop [T]",
-  "Point attributes (classification, intensity); little descriptive metadata [D]",
-  "Strongest: category, subcategory, geological age, model size, smallest visible feature, coordinates, licence, citation [T]"],
- "Georeferencing": [
-  "None [T]", "None [D]",
-  "None built-in; possible with custom coordinate transforms [D]",
-  "Yes – projected coordinates shown on screen [T]",
-  "Yes – latitude/longitude per model, map-based search [T]"],
- "Mobile performance": [
-  "Our uploaded 391k-triangle outcrop, embedded via Viewer API: ready after 8.4 s (first load), 1.9–4.5 s afterwards [T, desktop]. AR/VR modes [D]. Phone test pending [P]",
-  "Desktop: refresh-rate cap (144 fps) with 391k and 2.16M triangles [T]. Built for mobile + AR [D]. Phone test pending [P]",
-  "Desktop: refresh-rate cap (144 fps) with 391k and 2.16M triangles once warm [T]. Phone test pending [P]",
-  "Desktop: 145 fps (display cap) with the 2 M-point outcrop [T]. Desktop-oriented UI. Phone test pending [P]",
-  "Streams tiles; test model appeared after ~10–20 s on desktop [T]. Phone test pending [P]"],
- "Accessibility": [
-  "Limited; not documented [D – verify]",
-  "Best: alt text, keyboard and screen-reader support built in [D]",
-  "None built-in – everything must be implemented [D]",
-  "Poor: icon-only toolbar without labels [T]",
-  "Poor: expert terminology, no guidance for newcomers [T]"],
- "Hosting (cloud / self-hosted)": [
-  "Cloud only [T]", "Self-hosted (static files) or CDN [T]", "Self-hosted [T]",
-  "Self-hosted; data must be preprocessed AND the web server must support HTTP Range requests (Python's basic server does not) [T]",
-  "Cloud only; public models can be embedded with an iframe [T]"],
- "Terms of use / License": [
-  "Proprietary service; each model has a creator-chosen licence. Logo/header removal only on Premium [D]",
-  "Apache-2.0 [T]", "MIT [T]", "BSD-2-Clause [T]",
-  "Proprietary platform; models under Creative Commons (e.g. CC BY-NC) [T]"],
- "Technical skill required": [
-  "None – upload (our 12 MB model processed in ~20 s; first attempt failed with 'Unexpected upload error') and use the editor [T]",
-  "Low – HTML only; test page 32 lines [T]",
-  "High – JavaScript; test page 118 lines [T]",
-  "Medium – run converter, configure viewer, Range-capable server; outside its own folder the sidebar texts broke (path setup needed) [T]",
-  "None for viewing/embedding [T]"],
- "Long-term sustainability": [
-  "Commercial; sold by Epic Games to KitBash (Aug 2026) – second ownership change in 5 years, pricing risk [D]",
-  "Maintained by Google; v4.4.0 [T]",
-  "Very active; release r187, very large community [T]",
-  "Last viewer release 1.8.2 (Dec 2023), repo still active (Nov 2026), 828 open issues; converter 2.1.5 (Sep 2026) [T]",
-  "Academic project (VOG Group); 428 public models [T]; depends on research funding"],
- "Overall assessment": [
-  "Best visual quality, zero effort, big geology community (e.g. university teaching outcrops). But cloud lock-in, branding, public-only on free tier, no measurement or georeferencing → good for prototypes and as a benchmark, not as the core of the thesis app.",
-  "Easiest option with the best mobile, AR and accessibility support. Limited to one model per view, no point clouds, no measurement → good fallback / simple pages.",
-  "Most flexible: every needed feature (labels, measurement, metadata, link to map) was built in the test. More development work and accessibility must be added by hand → recommended primary choice.",
-  "Unbeatable for point clouds and measurement, but the interface is for specialists and data needs conversion → only if supervisor's data is LiDAR/point cloud, ideally behind a simplified interface.",
-  "Best geoscience metadata and tools, but aimed at researchers, cannot be self-hosted or customised → confirms the thesis gap; borrow its metadata fields and map-based search."],
-}
+import docx
+from docx.enum.section import WD_ORIENT
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Cm, Pt, RGBColor
 
-d = docx.Document(ROOT + "writing/Platform_Comparison_Matrix.docx")
-t = d.tables[0]
-for row in t.rows[1:]:
-    vals = M[row.cells[0].text.strip()]
-    for cell, v in zip(row.cells[1:], vals):
-        cell.text = ""
-        r = cell.paragraphs[0].add_run(v)
-        r.font.size = Pt(8)
-d.paragraphs[1].text = ("Filled on 16 Dec 2026 after hands-on tests (see writing/Platform_Testing_Report.docx). "
-                        "[T] = tested hands-on, [D] = official documentation/website, [P] = pending, verify = to double-check.")
-d.save(ROOT + "writing/Platform_Comparison_Matrix.docx")
-print("matrix filled")
+ROOT = Path(__file__).resolve().parents[4]          # thesis/
+OUT = ROOT / "writing"
+SHOTS = ROOT / "project" / "platform_tests" / "screenshots"
+GREEN, GREY, DARK = "DCEFE3", "F2F2F2", "2B6A4A"
 
-# --------------------------------------------------------------- report
-r = docx.Document()
-st = r.styles["Normal"]; st.font.name = "Calibri"; st.font.size = Pt(11)
-for s in r.sections:
-    s.left_margin = s.right_margin = Cm(2.2)
 
-def h(text, lvl=1): r.add_heading(text, lvl)
-def p(text, bold_lead=None):
-    para = r.add_paragraph()
-    if bold_lead:
-        para.add_run(bold_lead).bold = True
-    para.add_run(text)
-    return para
-def bullet(text, bold_lead=None):
-    para = r.add_paragraph(style="List Bullet")
-    if bold_lead:
-        para.add_run(bold_lead).bold = True
-    para.add_run(text)
-def table(rows, widths=None, header=True):
-    tb = r.add_table(rows=len(rows), cols=len(rows[0]))
-    tb.style = "Light Grid Accent 1"
+# ------------------------------------------------------------------ helpers
+def new_doc(landscape=False):
+    d = docx.Document()
+    st = d.styles["Normal"]
+    st.font.name = "Calibri"
+    st.font.size = Pt(10.5)
+    for s in d.sections:
+        if landscape:
+            s.orientation = WD_ORIENT.LANDSCAPE
+            s.page_width, s.page_height = s.page_height, s.page_width
+        s.left_margin = s.right_margin = Cm(1.8)
+        s.top_margin = s.bottom_margin = Cm(1.6)
+    return d
+
+
+def shade(cell, colour):
+    tcPr = cell._tc.get_or_add_tcPr()
+    sh = OxmlElement("w:shd")
+    sh.set(qn("w:val"), "clear"); sh.set(qn("w:color"), "auto"); sh.set(qn("w:fill"), colour)
+    tcPr.append(sh)
+
+
+def table(d, rows, widths=None, size=9, header_fill=DARK, first_col_bold=True, last_row_fill=None):
+    t = d.add_table(rows=len(rows), cols=len(rows[0]))
+    t.style = "Table Grid"
+    t.alignment = WD_TABLE_ALIGNMENT.CENTER
     for i, row in enumerate(rows):
-        for j, v in enumerate(row):
-            c = tb.cell(i, j); c.text = str(v)
-            for run in c.paragraphs[0].runs:
-                run.font.size = Pt(9); run.bold = (i == 0 and header)
-    r.add_paragraph()
-def img(path, caption, w=15):
-    r.add_picture(ROOT + "project/platform_tests/screenshots/" + path, width=Cm(w))
-    c = r.add_paragraph(caption); c.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    c.runs[0].italic = True; c.runs[0].font.size = Pt(9)
+        for j, val in enumerate(row):
+            c = t.cell(i, j)
+            c.text = ""
+            run = c.paragraphs[0].add_run(str(val))
+            run.font.size = Pt(size)
+            if i == 0:
+                run.bold = True
+                run.font.color.rgb = RGBColor(255, 255, 255)
+                shade(c, header_fill)
+            elif j == 0 and first_col_bold:
+                run.bold = True
+                shade(c, GREY)
+            if last_row_fill and i == len(rows) - 1 and i > 0:
+                run.bold = True
+                shade(c, last_row_fill)
+            if widths:
+                c.width = Cm(widths[j])
+    return t
 
-r.add_heading("Platform Testing Report – 3D Geosite Viewers", 0)
-p("16 December 2026 · Phase 1, step 4 (hands-on platform study)")
 
-h("1. Purpose")
-p("The five candidate platforms (Sketchfab, Google model-viewer, three.js, Potree, V3Geo) were tested hands-on to fill "
-  "the comparison matrix with evidence instead of documentation only. Self-hostable libraries were loaded with the same "
-  "test model and measured with identical code; the two cloud platforms (Sketchfab, V3Geo) were evaluated with public "
-  "geology models, because uploading requires an account.")
+def h(d, text, lvl=1):
+    p = d.add_heading(text, lvl)
+    for r in p.runs:
+        r.font.color.rgb = RGBColor(0x2B, 0x6A, 0x4A)
+    return p
 
-h("2. Test setup")
-h("2.1 Test model", 2)
-p("No real model from the supervisor was available yet, so a synthetic stand-in was generated "
-  "(project/platform_tests/testbench/tools/make_outcrop.py): a 100 m × 60 m scene with a flat foreground, scree slope, a 28 m cliff "
-  "with dipping sedimentary strata (sandstone, shale, limestone, mudstone) and a vegetated plateau. It reproduces the "
-  "typical structure of a photogrammetric outcrop model (textured triangle mesh) and of a LiDAR survey (coloured points).")
-table([
-  ["File", "Content", "Size"],
-  ["outcrop_medium.glb", "391,426 triangles, 2048 px texture", "12.3 MB"],
-  ["outcrop_large.glb", "2,155,802 triangles, 4096 px texture", "65.3 MB"],
-  ["outcrop_points.ply / .las", "1,960,000 coloured points (LAS with projected coordinates)", "29.4 / 66.6 MB"],
-])
-p("For comparison, the real Sketchfab outcrop examined (Fingal Head, University of Queensland) has 435.8k triangles, "
-  "so the medium model is representative of a typical published outcrop model.")
-h("2.2 Environment and method", 2)
-bullet("Windows 11 laptop, Chrome 158, 144 Hz display, local web server (localhost).")
-bullet("Libraries installed locally with npm: three.js r187 (MIT), model-viewer 4.4.0 (Apache-2.0); Potree 1.8.2 and PotreeConverter 2.1.5 (BSD-2) from their GitHub releases.")
-bullet("A shared script (bench.js) records load time, JavaScript memory, the freeze while the GPU receives the data, "
-       "and the median frame rate over 8 s of automatic camera rotation. A runner page (runner.html) repeats each test 3 times.")
-bullet("Median frame rate was used instead of average because the browser periodically throttled the window during "
-       "automated testing (1 s pauses seen on every platform) – these pauses come from the test environment, not the libraries. "
-       "Runs with throttling (run 3 of the final round) were excluded; the table shows the two clean runs.")
-bullet("Files were served by a small server with HTTP Range support (tools/range_server.py). A first round with Python's "
-       "basic server gave much slower, misleading load times for large files and could not serve Potree at all.")
 
-h("3. Benchmark results (self-hosted libraries)")
-table([
-  ["Test", "Load time", "JS memory", "Median fps", "Page freeze after load"],
-  ["model-viewer · medium mesh", "0.24–0.25 s", "65–95 MB", "145 (cap)", "0.05–0.08 s"],
-  ["model-viewer · large mesh", "0.65–0.70 s", "~173 MB", "145 (cap)", "0.07 s"],
-  ["three.js · medium mesh", "0.22–0.49 s", "86–94 MB", "145 (cap)", "0.04–0.08 s"],
-  ["three.js · large mesh", "0.64–0.69 s", "232–318 MB", "145 (cap)", "0.10 s"],
-  ["three.js · 2 M points (PLY, no LOD)", "0.74–0.76 s", "65–289 MB", "73", "0.53–0.54 s"],
-  ["Potree · 2 M points (octree, LOD)", "0.39–0.42 s (first points)", "~132 MB", "145 (cap)", "0.01 s"],
-  ["Sketchfab · medium mesh (uploaded, embedded via Viewer API, served from the internet)", "8.4 s first load, then 1.9–4.5 s", "–", "not measurable (cross-origin iframe)", "–"],
-])
-p("Interpretation: ", None)
-bullet("On a desktop GPU, both mesh viewers render even a 2.2-million-triangle outcrop at the display's maximum frame rate "
-       "and load in under a second. The desktop does not separate them – a mobile phone test is needed (pending).")
-bullet("Point clouds are where the platforms differ: plain three.js draws all 2 M points every frame (73 fps) and freezes "
-       "the page for half a second; Potree shows first points after 0.4 s, never freezes and stays at 145 fps because it "
-       "only draws the ~0.4–0.5 M points needed for the current view. On a phone this gap will be much larger.")
-bullet("Memory values vary between runs (garbage collection timing) and should be read as ranges only.")
+def para(d, text, bold_lead=None, size=None, italic=False):
+    p = d.add_paragraph()
+    if bold_lead:
+        r = p.add_run(bold_lead); r.bold = True
+        if size: r.font.size = Pt(size)
+    r = p.add_run(text); r.italic = italic
+    if size: r.font.size = Pt(size)
+    return p
 
-h("3b. Tests with real, openly licensed data")
-p("To complement the synthetic model, two real datasets were downloaded free of charge:")
-table([
-  ["Dataset", "Source and licence", "Content"],
-  ["Rhyolite outcrop, southern France (photogrammetry, Reality Capture, 57 photos)",
-   "Zenodo record 10381097 (originally Sketchfab/Objaverse); CC BY-NC-SA 2.0",
-   "40 MB GLB, 1,163,538 triangles in 12 meshes, 1 texture"],
-  ["Grand Canyon National Park LiDAR 2019 (AZ_GrandCanyonNP_1_2019)",
-   "USGS 3D Elevation Program, public domain; EPT format on AWS Open Data",
-   "22,446,573,306 points, elevation 719–3105 m, streamed directly"],
-  ["Excerpt of the same LiDAR around Phantom Ranch (inner gorge)",
-   "Downloaded with tools/fetch_lidar_excerpt.py (laspy)",
-   "6,012,623 points, ~1 × 1 km, 386 m relief, 90 MB PLY"],
-])
-table([
-  ["Test (real data)", "Load time (3 runs)", "Observations"],
-  ["three.js · rhyolite outcrop", "0.5–3.0 s", "12 draw calls; displayed correctly; measurement works but scale is wrong (see below)"],
-  ["model-viewer · rhyolite outcrop", "1.6–2.8 s", "Displayed correctly with automatic framing, no code changes"],
-  ["three.js · 6 M LiDAR points (single PLY)", "10.7–13.3 s (22.7 s in a separate run)", "Page frozen up to 12.5 s while parsing; memory peak ~0.8 GB"],
-  ["Potree · 22.4 B LiDAR points streamed from AWS", "0.9–2.6 s to first points", "Only ~1 M points on screen at any time; no conversion, no download"],
-])
-p("Frame rates could not be measured in this round: the Chrome window was in the background and the browser throttled "
-  "it to 1 frame per second. Load times are unaffected by this and are consistent across runs.")
-p("Findings from real data:", None)
-bullet("Real photogrammetry models from repositories often carry no scale or units. The rhyolite outcrop is about 5 m long "
-       "according to its description, but measured 34 m in the viewer. A geosite viewer must therefore store scale (ideally "
-       "coordinates) in its metadata and should only offer measurement for models whose scale is known.", "Scale: ")
-bullet("A 6-million-point real LiDAR excerpt makes a plain three.js page unusable for 11–23 s, while Potree streams a "
-       "dataset almost 4,000 times larger in about 2 s. Real LiDAR must be served in a level-of-detail format "
-       "(Potree octree, EPT or COPC).", "Point clouds: ")
-bullet("Potree's EPT loader needs two extra script libraries (copc and laslaz) that its minimal example page does not "
-       "include – another sign of the integration effort Potree requires.", "Integration: ")
-img("threejs_rhyolite_measurement.png", "three.js – real rhyolite outcrop; the measurement shows 34 m for a ~5 m outcrop (no scale in file)")
-img("threejs_grandcanyon_6M.jpg", "three.js – 6 M real LiDAR points (Grand Canyon inner gorge), loaded as one file")
-img("potree_grandcanyon_22billion.jpg", "Potree – entire 22.4-billion-point Grand Canyon LiDAR survey streamed from AWS, coloured by elevation")
 
-h("4. Feature tests per platform")
-h("4.1 three.js", 2)
-p("Built in 118 lines: orbit camera, two geological labels, a metadata panel reading information stored inside the "
-  "glTF file, a click-to-measure tool, and point-cloud loading. The measurement tool gave 27.6 m for the cliff "
-  "(vertical difference 25.7 m), consistent with the generated 28 m cliff. Every feature had to be programmed, "
-  "including accessibility.")
-img("threejs_outcrop.jpg", "three.js – test outcrop with labels, metadata panel and benchmark overlay")
-img("threejs_measurement.jpg", "three.js – custom measurement tool (cliff height)")
-h("4.2 Google model-viewer", 2)
-p("The whole viewer is one HTML tag (32 lines including labels). Labels (hotspots), auto-rotation, soft shadow, "
-  "AR button and alt text for screen readers come built in. There is no measurement tool, no point-cloud "
-  "support and it shows one model at a time.")
-img("modelviewer_outcrop.jpg", "model-viewer – same model and labels, almost no code")
-h("4.3 Potree", 2)
-p("Our 2 M-point LAS outcrop was converted with PotreeConverter 2.1.5 in 4 seconds and displayed in Potree 1.8.2 "
-  "with a label. Two practical hurdles appeared: the web server must support HTTP Range requests, and when the viewer "
-  "is used outside its own folder the sidebar texts break until resource paths are configured. Potree's tools were "
-  "examined with its bundled example data: the most complete analysis toolset of all platforms (distance, area, angle, "
-  "height, coordinates, volume, elevation profile, clipping) with real projected coordinates. The interface is a dense "
-  "panel of unlabelled icons – suitable for specialists, not for geotourists.")
-img("potree_own_outcrop.jpg", "Potree – our 2 M-point outcrop, streamed by level of detail")
-img("potree_measurements.jpg", "Potree – built-in measurement tools (example data)")
-h("4.4 Sketchfab", 2)
-p("A real geology outcrop (Fingal Head, 435.8k triangles, University of Queensland teaching model) was loaded through "
-  "the embed URL, i.e. exactly as it would appear inside another website. It loads progressively and looks excellent. "
-  "The embed always shows Sketchfab's logo, title bar and share button unless the Premium plan ($79/month) is bought. "
-  "Searching 'geology outcrop' returned many university and research models – Sketchfab is widely used for geoscience teaching.")
-p("A free Basic account was created for the tests. The account page confirms 10 upload credits per month (reset monthly; "
-  "models published as downloadable do not use a credit) and the account includes a personal API token. The upload "
-  "dialog accepts FBX, OBJ, DAE, BLEND, STL and many other formats, also as ZIP/RAR/7z archives with textures. "
-  "Point clouds are supported as PLY or ASCII files (with vertex colours), but without level-of-detail streaming. "
-  "Measurement is not part of the standard viewer: Sketchfab only offers it as an experimental 'Labs' page built on "
-  "its Viewer API, and the distances have no units.")
-img("sketchfab_embed.jpg", "Sketchfab – embedded viewer with a real outcrop (note branding)")
-p("Upload test (with the user's approval): the medium synthetic outcrop (12 MB, sent as a 6 MB ZIP) was uploaded to the "
-  "Basic account. The first attempt failed with 'Unexpected upload error'; the second one was uploaded and processed in "
-  "about 20 seconds. The model stayed a private draft (drafts are deleted automatically after about a month unless "
-  "published), so it was never public. In the 3D editor an annotation was created in about a minute without any code: "
-  "double-click on the model, then a title, a Markdown description and a saved camera view; arrows step through all "
-  "annotations like a guided tour – a good fit for geotourism. Embedded in a local page through the official Viewer API, "
-  "the model was ready after 8.4 s on first load and 1.9–4.5 s on later loads, compared with 0.2–0.5 s for the same model "
-  "self-hosted with three.js or model-viewer. Frame rate cannot be measured from outside Sketchfab's iframe. "
-  "Restricting the camera orbit requires the Pro plan. The test model was deleted afterwards.")
-img("sketchfab_annotation_editor.jpg", "Sketchfab – annotation editor on our uploaded test outcrop (no code needed)")
-img("sketchfab_own_upload_embed.jpg", "Sketchfab – our upload embedded via the Viewer API, with the annotation marker")
-table([
-  ["Sketchfab plan (16 Dec 2026)", "Free", "Pro $15/mo", "Premium $79/mo"],
-  ["Uploads per month", "10", "50", "200"],
-  ["Max file size", "100 MB", "200 MB", "500 MB"],
-  ["Private models", "no", "yes", "yes"],
-  ["Annotations per model", "10", "20", "50"],
-  ["Remove logo / header", "no", "no", "yes"],
-])
-h("4.5 V3Geo", 2)
-p("428 public models searchable on a world map and by geological category. Each model page has geoscience-specific "
-  "metadata (category, subcategory, geological age, model size, smallest visible feature, coordinates, licence, "
-  "citation text). Public models can be embedded with an iframe. The viewer offers measurement, XYZ readout, "
-  "vertical exaggeration and geological interpretations, but uses expert terminology and gives no guidance to "
-  "non-specialists. The test model needed about 10–20 s before it appeared.")
-img("v3geo_model_page.jpg", "V3Geo – model page with geoscience metadata")
-img("v3geo_viewer.jpg", "V3Geo – viewer with expert tools (measurement, vertical exaggeration, interpretations)")
+def bullet(d, text, bold_lead=None, style="List Bullet"):
+    p = d.add_paragraph(style=style)
+    if bold_lead:
+        p.add_run(bold_lead).bold = True
+    p.add_run(text)
+    return p
 
-h("5. Findings and corrections to earlier notes")
-bullet("V3Geo CAN be embedded (iframe) – the earlier note 'cannot embed' was wrong. What it cannot do is self-hosting or customising the interface.", "V3Geo embed: ")
-bullet("KitBash bought Sketchfab from Epic Games in August 2026 (not 2023).", "Sketchfab ownership: ")
-bullet("The matrix had been described as filled, but every cell was empty – it is now filled with tested values.", "Matrix: ")
-bullet("Potree's viewer has had no release since December 2023, although the code repository is still active.", "Potree maintenance: ")
-bullet("The first round of load times (Python's basic web server) overstated the point-cloud problem in three.js (4.5–6.6 s); with a proper server it is 0.75 s. The frame-rate gap to Potree remains.", "Benchmark correction: ")
 
-h("6. Conclusion for platform choice")
-p("The tests support the existing recommendation: three.js as the primary platform, model-viewer as the fallback. "
-  "three.js was the only option where all features needed for non-specialist users (labels, measurement, "
-  "metadata, links to a map) could be built and fully controlled. Two additions from the tests:")
-bullet("Borrow V3Geo's metadata fields and map-based search for the geosite catalogue – they are well suited to geoheritage.")
-bullet("If the supervisor's data include point clouds, use a level-of-detail format (Potree/COPC) behind a simplified interface; loading raw point clouds in plain three.js is too slow.")
+# ================================================================== 1. MATRIX
+def matrix():
+    d = new_doc(landscape=True)
+    t = d.add_paragraph(); r = t.add_run("Platform Comparison Matrix"); r.bold = True; r.font.size = Pt(18)
+    r.font.color.rgb = RGBColor(0x2B, 0x6A, 0x4A)
+    para(d, "Five platforms tested hands-on in December 2026 with free test data (a test outcrop, a real "
+            "photogrammetry outcrop and real LiDAR of the Grand Canyon).   ✓ = yes / good    ~ = partly    ✗ = no",
+         size=9.5, italic=True)
+    rows = [
+        ["", "Sketchfab", "model-viewer", "three.js", "Potree", "V3Geo"],
+        ["What it is", "Online 3D platform", "Ready-made viewer (Google)", "3D programming library", "Point-cloud viewer", "Geoscience 3D archive"],
+        ["Cost", "Free plan; Pro $15/month", "Free, open source", "Free, open source", "Free, open source", "Free to view"],
+        ["Where models are stored", "Their servers", "Our own server", "Our own server", "Our own server", "Their servers"],
+        ["3D models (photogrammetry)", "✓", "✓", "✓", "~", "✓"],
+        ["Point clouds (LiDAR)", "~ small only", "✗", "~ small only (6 M points: 11–23 s)", "✓ billions, streamed (0.9–2.6 s)", "✗"],
+        ["Labels / annotations", "✓ editor, guided tour", "✓ simple labels", "✓ (we code them)", "✓", "✓ interpretations"],
+        ["Measuring", "✗", "✗", "✓ (we code it)", "✓ many tools", "✓"],
+        ["Geo information (location, age, scale)", "~ basic", "✗", "✓ (we code it)", "✓ coordinates", "✓ best"],
+        ["Load time, our test model", "1.9–8.4 s", "0.2–0.7 s", "0.2–0.7 s", "0.4 s", "– *"],
+        ["Easy for the public?", "✓", "✓", "depends on our design", "✗ expert interface", "✗ expert terms"],
+        ["Can we customise it?", "✗ logo on free plan", "~ partly", "✓ fully", "~ partly", "✗ embed only"],
+        ["Effort for us", "Very low", "Low", "High (coding)", "Medium", "Very low"],
+        ["Verdict", "Demo / benchmark only", "Fallback", "✓ CHOSEN", "Only for LiDAR data", "Ideas: metadata, map search"],
+    ]
+    table(d, rows, widths=[4.6, 4.3, 4.3, 4.5, 4.3, 4.3], size=9, last_row_fill=GREEN)
+    para(d, "* Not measured: our test model cannot be uploaded to V3Geo.", size=8, italic=True)
+    p = para(d, "", size=10)
+    p.add_run("Key takeaway: ").bold = True
+    p.add_run("three.js is the only option that lets us build everything non-specialists need (simple labels, "
+              "measuring, geological information, a map) under our own control. model-viewer is the fallback. "
+              "If LiDAR data is used, Potree's streaming format is needed. Full results: Platform_Testing_Report.docx.")
+    d.save(OUT / "Platform_Comparison_Matrix.docx")
+    print("matrix written")
 
-h("7. Limitations and next steps")
-bullet("Rerun with the supervisor's own model as soon as available (real open data already tested).", "Pending: ")
-bullet("Frame rates with the real data – rerun the runner with the Chrome window kept in front.", "Pending: ")
-bullet("Mobile phone test of all platforms (postponed for now).", "Later: ")
-bullet("Desktop-only figures; automated testing caused periodic throttling, so averages were not used.", "Limitation: ")
-p("How to rerun: in project/platform_tests/testbench run 'python tools/range_server.py 8766 .', open "
-  "http://127.0.0.1:8766/runner.html?tests=threejs:medium,threejs:large,threejs:points,modelviewer:medium,modelviewer:large,potree:points "
-  "and wait until it shows 'done'. Single pages: threejs.html or modelviewer.html with ?model=medium, large or points "
-  "(three.js only), or potree.html; add &rotate=0 to interact.")
-r.save(ROOT + "writing/Platform_Testing_Report.docx")
-print("report written")
+
+# ================================================================== 2. REPORT
+def report():
+    d = new_doc()
+    t = d.add_paragraph(); r = t.add_run("Platform Testing Report"); r.bold = True; r.font.size = Pt(20)
+    r.font.color.rgb = RGBColor(0x2B, 0x6A, 0x4A)
+    para(d, "3D geosite viewers · hands-on tests, December 2026", italic=True)
+
+    h(d, "1. Goal")
+    para(d, "Find out which of five platforms is best for a web app that shows 3D geosites to non-specialists "
+            "(students, geotourists, the public), using real tests instead of documentation only.")
+
+    h(d, "2. What was tested")
+    table(d, [
+        ["Test data", "What it is", "Source (free)"],
+        ["Test outcrop", "28 m cliff with rock layers; 0.4 M and 2.2 M triangles; 2 M points", "Generated by us"],
+        ["Rhyolite outcrop", "Real photogrammetry model, 1.2 M triangles", "Zenodo (CC BY-NC-SA)"],
+        ["Grand Canyon LiDAR", "Real laser scan, 22.4 billion points (+ a 6 M-point piece)", "USGS, public domain"],
+    ], widths=[3.6, 8.6, 4.4])
+    bullet(d, "three.js, model-viewer and Potree were run on our own local server with identical test pages.")
+    bullet(d, "Sketchfab was tested with a free account (model uploaded as a private draft, then deleted); "
+              "V3Geo with its public models.")
+    bullet(d, "Each test was repeated 3 times on a Windows laptop in Chrome; we measured loading time and smoothness.")
+
+    h(d, "3. Results")
+    table(d, [
+        ["Platform", "Loading time", "Smooth?", "Comment"],
+        ["three.js", "0.2–0.7 s", "✓ yes", "Everything possible, but must be programmed"],
+        ["model-viewer", "0.2–0.7 s", "✓ yes", "One HTML line; no measuring, no point clouds"],
+        ["Potree (LiDAR)", "0.4 s; 22 billion points in ~2 s", "✓ yes", "Best for point clouds; expert interface"],
+        ["three.js (LiDAR)", "11–23 s for 6 M points", "✗ page freezes", "Raw point clouds are too heavy"],
+        ["Sketchfab", "1.9–8.4 s", "– *", "Best annotation editor; logo, cloud only"],
+        ["V3Geo", "– *", "– *", "Best geology information; for researchers"],
+    ], widths=[3.2, 4.4, 2.6, 6.4])
+    para(d, "* Smoothness cannot be measured from outside their embedded viewer; V3Geo loading not measured (own models cannot be uploaded).", size=8.5, italic=True)
+
+    h(d, "4. Main findings")
+    bullet(d, " three.js and model-viewer both show large 3D models quickly and smoothly on a laptop.", "Meshes are easy:")
+    bullet(d, " big LiDAR scans must be streamed in levels of detail (Potree). Loaded as one file, "
+              "they freeze the page.", "Point clouds need special handling:")
+    bullet(d, " the downloaded outcrop (about 5 m) measured 34 m, because the file stores no scale. "
+              "Our app must store the scale of each model and only offer measuring when it is known.", "Real models often have no scale:")
+    bullet(d, " Sketchfab's step-by-step annotations work very well for explaining a site – our app should "
+              "offer something similar.", "Guided tours help non-specialists:")
+    bullet(d, " V3Geo's fields (rock type, geological age, size, location) and its map search are a good model "
+              "for our geosite catalogue.", "Good geology information exists:")
+    bullet(d, " Sketchfab shows its logo on the free plan, has no real measuring and keeps all models on its servers.",
+           "Cloud platforms limit control:")
+
+    h(d, "5. Decision")
+    para(d, "three.js is the main platform, model-viewer is the fallback, and Potree is used only if LiDAR data is "
+            "included. Free open data (Zenodo, USGS and similar) will be used for the geosites.")
+
+    h(d, "6. Screenshots")
+    shots = [("threejs_measurement.jpg", "three.js – our test outcrop with labels and measuring"),
+             ("sketchfab_annotation_editor.jpg", "Sketchfab – annotation editor"),
+             ("potree_grandcanyon_22billion.jpg", "Potree – Grand Canyon LiDAR, 22 billion points"),
+             ("v3geo_viewer.jpg", "V3Geo – expert viewer")]
+    g = d.add_table(rows=2, cols=2)
+    for k, (f, cap) in enumerate(shots):
+        c = g.cell(k // 2, k % 2)
+        c.paragraphs[0].add_run().add_picture(str(SHOTS / f), width=Cm(8.2))
+        cp = c.add_paragraph(cap); cp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        cp.runs[0].italic = True; cp.runs[0].font.size = Pt(8.5)
+
+    h(d, "7. Limits of the tests")
+    bullet(d, "Tests ran on a laptop only; a phone test is planned later.")
+    bullet(d, "Smoothness with the real data could not be measured (the browser window was in the background).")
+    para(d, "Test pages, tools and all screenshots: project/platform_tests (GitHub: geosite_viewer).", size=9, italic=True)
+    d.save(OUT / "Platform_Testing_Report.docx")
+    print("report written")
+
+
+# ================================================================== 3. PLAN
+def plan():
+    d = new_doc()
+    t = d.add_paragraph(); r = t.add_run("Thesis Action Plan — Progress and Next Steps"); r.bold = True
+    r.font.size = Pt(18); r.font.color.rgb = RGBColor(0x2B, 0x6A, 0x4A)
+    para(d, "Garsaa Yasmine")
+    para(d, "Updated 17 December 2026", italic=True)
+
+    h(d, "Status at a glance")
+    table(d, [
+        ["Phase", "Period", "Status"],
+        ["0  Thesis proposal", "7–15 Oct 2026", "✓ Done – submitted in Neptun"],
+        ["1  Literature review & platform survey", "Mid-Oct – Dec 2026", "✓ Done"],
+        ["2  Requirements, design, study planning", "17 Dec 2026 – 10 Jan 2027", "✓ Steps 7–11 done; Step 12 around 10 Jan"],
+        ["3  Implementation", "Jan – end Feb 2027", "▶ Started early – first app version runs locally"],
+        ["4  Usability evaluation", "March 2027", "Planned"],
+        ["5  Writing", "March – mid-April 2027", "Planned – first full draft by mid-April"],
+        ["6  Revision & submission", "Mid-April – May 2027", "Planned"],
+    ], widths=[6.0, 4.6, 6.4])
+
+    h(d, "Decisions taken")
+    bullet(d, " Free, openly licensed data is used (CC BY models from Sketchfab for the geosites; Zenodo and USGS for the platform tests) instead of "
+              "asking the supervisor for a model.", "Test data:")
+    bullet(d, " The supervisor receives a short summary of the progress; full documents only if he asks for them.",
+           "Communication:")
+    bullet(d, " three.js as main platform, model-viewer as fallback, Potree only for LiDAR.", "Platform:")
+
+    h(d, "Phase 1 — Literature review & platform survey  ✓ DONE")
+    for lead, txt in [
+        ("Step 1 – Tools: ", "GitHub repository (geosite_viewer), folders, Zotero (33 references added 17 Dec)."),
+        ("Step 2 – Starting papers: ", "Buckley 2022, Nesbit 2020 and Virtual Geosites 2021 read and noted."),
+        ("Step 3 – Literature search: ", "10 verified papers (2014–2024) with reading notes."),
+        ("Step 4 – Platforms hands-on: ", "All 5 platforms tested with free test data, real photogrammetry and real LiDAR "
+                                          "(see Platform_Testing_Report)."),
+        ("Step 5 – Comparison matrix: ", "Filled from the tests (see Platform_Comparison_Matrix)."),
+        ("Step 6 – Literature review: ", "First draft written; it will be revised during the writing phase."),
+    ]:
+        bullet(d, txt, "✓ " + lead)
+    para(d, "Optional later: expand the literature from 10 towards 20 papers (e.g. usability of 3D/geo web apps).",
+         size=9.5, italic=True)
+
+    h(d, "Phase 2 — Requirements, design & study planning  ✓ STEPS 7–11 DONE")
+    for lead, txt in [
+        ("Steps 7–8 – Users, requirements, tech stack: ", "3 user groups, 12 user stories, features F1–F13, quality "
+            "targets N1–N10; three.js + Leaflet + Vite, hosting on GitHub Pages (Requirements_and_Tech_Stack)."),
+        ("Step 9 – Geosites: ", "8 sites + 1 reserve with CC BY 3D models (4 in Hungary); downloaded, compressed "
+            "71–83 %, one data file per site with 3 annotations (Geosite_Selection)."),
+        ("Step 10 – Wireframes: ", "home, catalogue, map, site page on desktop and phone (Wireframes)."),
+        ("Step 11 – Usability study plan: ", "8 tasks, SUS, think-aloud, 15–20 participants in 3 groups, "
+            "materials and consent form (Usability_Study_Plan)."),
+    ]:
+        bullet(d, txt, "✓ " + lead)
+    h(d, "Step 12 – Progress summary to supervisor (around 10 Jan)", 2)
+    bullet(d, "One page: what was done, what comes next, open questions (ethics approval for the study, "
+              "hosting of the 3D models). Attach documents only if requested.")
+
+    h(d, "Phase 3 — Implementation (January – end of February 2027)")
+    bullet(d, " home, catalogue with filters, map, site page with 3D viewer, guided tour, measuring, "
+              "information tabs; works on phones.", "✓ Done early (17 Dec):")
+    bullet(d, " photos per site, check texts and coordinates, accessibility, speed test on a real phone, "
+              "frame-rate test.", "January–February:")
+    bullet(d, " put the app online, quick feedback from 2–3 people, pilot sessions of the study.", "February:")
+    para(d, "Milestone: working prototype online (GitHub Pages) by the end of February.", italic=True)
+
+    h(d, "Phases 4–6 (March – May 2027)")
+    bullet(d, "March: usability sessions, analysis, fixes of critical problems.")
+    bullet(d, "March – mid-April: write results, discussion and conclusions; first full draft by mid-April.")
+    bullet(d, "Mid-April – May: revise with supervisor feedback, final formatting, submission.")
+
+    h(d, "Checklist")
+    table(d, [
+        ["Item", "Status"],
+        ["Zotero library, GitHub repository, folders", "✓"],
+        ["Starting papers read; reading notes for 10 papers", "✓"],
+        ["All 5 platforms tested hands-on", "✓"],
+        ["Comparison matrix + testing report", "✓"],
+        ["Literature review first draft", "✓ (revise later)"],
+        ["User stories and requirements", "✓"],
+        ["Tech stack documented", "✓"],
+        ["Geosites selected (free data)", "✓"],
+        ["Wireframes", "✓"],
+        ["Usability study plan + consent form", "✓"],
+        ["References in Zotero", "✓"],
+        ["First app version (local)", "✓"],
+        ["App online", "☐"],
+        ["Progress summary sent to supervisor", "☐"],
+    ], widths=[11.0, 5.0])
+    d.save(OUT / "Thesis_Plan.docx")
+    print("plan written")
+
+
+if __name__ == "__main__":
+    matrix()
+    report()
+    plan()

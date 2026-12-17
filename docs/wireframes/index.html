@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geosite Viewer – wireframes</title>
+<style>
+  /* Low-fidelity wireframe style: greys only, one accent for interactive elements */
+  :root { --ink:#333; --line:#9a9a9a; --fill:#e6e6e6; --fill2:#f4f4f4; --accent:#2b6a4a; --note:#b23b3b; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 15px/1.4 system-ui, sans-serif; color:var(--ink); background:#fff; }
+  a { color: inherit; }
+  .box { border:2px solid var(--line); background:var(--fill); border-radius:6px; }
+  .ph { display:flex; align-items:center; justify-content:center; color:#777; font-size:13px; text-align:center; padding:6px; }
+  .btn { display:inline-block; border:2px solid var(--accent); color:var(--accent); background:#fff; border-radius:20px;
+         padding:6px 14px; font-weight:600; text-decoration:none; cursor:pointer; font-size:14px; }
+  .btn.solid { background:var(--accent); color:#fff; }
+  .btn.off { border-color:#bbb; color:#999; cursor:not-allowed; }
+  .note { color:var(--note); font: italic 12px/1.3 system-ui; }
+  header { display:flex; align-items:center; gap:18px; padding:10px 20px; border-bottom:2px solid var(--line); }
+  header .logo { width:34px; height:34px; border-radius:50%; }
+  header b { font-size:18px; }
+  header nav { margin-left:auto; display:flex; gap:16px; }
+  header nav a { text-decoration:none; padding:4px 2px; }
+  header nav a.on { border-bottom:3px solid var(--accent); font-weight:600; }
+  header .burger { display:none; margin-left:auto; font-size:22px; }
+  main { padding:20px; max-width:1200px; margin:0 auto; }
+  h1 { margin:6px 0 10px; font-size:26px; } h2 { font-size:19px; margin:18px 0 8px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; }
+  .card { border:2px solid var(--line); border-radius:8px; overflow:hidden; text-decoration:none; background:#fff; }
+  .card .img { height:120px; border:0; border-bottom:2px solid var(--line); border-radius:0; }
+  .card .t { padding:8px 10px; } .card small { color:#666; display:block; }
+  .chip { display:inline-block; background:var(--fill2); border:1px solid var(--line); border-radius:10px; padding:1px 8px; font-size:12px; margin:2px 2px 0 0; }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 14px; align-items:center; }
+  .sel { border:2px solid var(--line); border-radius:6px; padding:6px 10px; background:#fff; min-width:130px; font-size:14px; }
+  .hero { height:260px; position:relative; }
+  .hero .over { position:absolute; left:24px; bottom:24px; background:#fff; border:2px solid var(--line); border-radius:8px; padding:14px 18px; max-width:460px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .map { position:relative; height:560px; }
+  .pin { position:absolute; transform:translate(-50%,-100%); text-decoration:none; }
+  .pin span { display:block; width:18px; height:18px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); background:var(--accent); border:2px solid #fff; }
+  .pin.hu span { background:#1f4e79; }
+  .popup { position:absolute; background:#fff; border:2px solid var(--line); border-radius:8px; padding:10px; width:230px; }
+  .site { display:grid; grid-template-columns: 1fr 360px; gap:16px; }
+  .viewer { position:relative; height:520px; }
+  .ann { position:absolute; width:26px; height:26px; border-radius:50%; background:#fff; border:3px solid var(--accent);
+         display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; }
+  .ann.on { background:var(--accent); color:#fff; }
+  .tools { position:absolute; right:10px; top:10px; display:flex; flex-direction:column; gap:6px; }
+  .tool { width:38px; height:38px; border-radius:8px; background:#fff; border:2px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:16px; }
+  .tour { position:absolute; left:50%; bottom:12px; transform:translateX(-50%); background:#fff; border:2px solid var(--line);
+          border-radius:10px; padding:10px 14px; width:min(460px,92%); }
+  .tour .row { display:flex; justify-content:space-between; align-items:center; margin-top:6px; }
+  .tabs { display:flex; border-bottom:2px solid var(--line); } .tabs div { padding:6px 12px; } .tabs .on { border-bottom:3px solid var(--accent); font-weight:600; }
+  .panel { border:2px solid var(--line); border-radius:8px; padding:12px; }
+  .kv { display:grid; grid-template-columns: 110px 1fr; gap:4px 8px; font-size:14px; } .kv b { color:#555; font-weight:600; }
+  footer { border-top:2px solid var(--line); padding:10px 20px; color:#666; font-size:13px; margin-top:24px; }
+  /* phone layout */
+  @media (max-width: 700px) {
+    header nav { display:none; } header .burger { display:block; }
+    main { padding:12px; } .two, .site { grid-template-columns:1fr; }
+    .hero { height:200px; } .hero .over { left:10px; right:10px; bottom:10px; }
+    .viewer { height:340px; } .map { height:520px; } .grid { grid-template-columns:1fr; }
+    .card { display:grid; grid-template-columns:110px 1fr; } .card .img { height:auto; min-height:84px; border-bottom:0; border-right:2px solid var(--line); }
+    .tour { width:94%; padding:8px 10px; } .tools { top:8px; right:8px; }
+    .desk { display:none; }
+    /* phone decisions found while wireframing */
+    .hero { height:auto; } .hero > .ph { height:160px !important; justify-content:center !important; padding-right:6px !important; }
+    .hero .over { position:static; margin:0; border-width:2px 0 0; border-radius:0 0 6px 6px; max-width:none; }
+    .popup { left:0 !important; right:0; top:auto !important; bottom:0; width:auto; border-radius:12px 12px 0 0; }
+    .viewer { height:360px; } .tour { position:static; transform:none; width:100%; margin-top:8px; border-radius:8px; }
+    .tour.in { display:none; } .tour.out { display:block; }
+  }
+  @media (min-width: 701px) { .phone, .tour.out { display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo box"></div><b>Geosite Viewer</b>
+  <nav><a href="#home" data-r="home">Home</a><a href="#catalogue" data-r="catalogue">Geosites</a><a href="#map" data-r="map">Map</a><a href="#about" data-r="about">About</a></nav>
+  <span class="burger">☰</span>
+</header>
+<main id="app">Loading…</main>
+<footer>Wireframe – low fidelity · data from public/data/sites.json · all 3D models CC BY (credits on each site page)</footer>
+
+<script>
+// Clickable low-fidelity wireframe. Routes: #home, #catalogue, #map, #site/<id>
+const DATA = '../../public/data/';
+let SITES = [], DETAIL = {};
+const $ = s => document.querySelector(s);
+const ROCK = r => (r.match(/limestone|sandstone|basalt|picrite|metamorphic|shale|siltstone/i) || ['rock'])[0].replace(/^./, c => c.toUpperCase());
+const flag = c => ({ Hungary: 'HU', 'United Kingdom': 'UK', Greece: 'GR', Germany: 'DE' }[c] || c);
+
+function card(s) {
+  return `<a class="card" href="#site/${s.id}"><div class="img box ph">photo / 3D preview</div>
+    <div class="t"><b>${s.name}</b><small>${flag(s.country)} · ${s.region.split(',')[0]}</small>
+    <span class="chip">${s.site_type.split('/')[0].trim()}</span><span class="chip">${ROCK(s.rock)}</span></div></a>`;
+}
+
+const views = {
+  home() {
+    const hu = SITES.filter(s => s.country === 'Hungary');
+    return `
+      <div class="hero box"><div class="ph" style="height:100%;justify-content:flex-end;padding-right:60px">large, slowly rotating 3D model<br>of a featured site</div>
+        <div class="over"><h1>Explore Europe's geosites in 3D</h1>
+          <p>Rotate real rock formations, follow short guided tours and learn how they formed – no download needed.</p>
+          <a class="btn solid" href="#catalogue">Browse geosites</a> <a class="btn" href="#map">Open map</a></div></div>
+      <p class="note">F1, F2 · first screen answers: what is this, what can I do, where do I start</p>
+      <h2>Featured in Hungary</h2><div class="grid">${hu.map(card).join('')}</div>
+      <h2>How it works</h2>
+      <div class="two"><div class="panel">① Pick a site on the map or in the list</div><div class="panel">② Rotate the 3D model with mouse or finger</div>
+      <div class="panel">③ Follow the numbered tour points</div><div class="panel">④ Read the geology and where the data comes from</div></div>`;
+  },
+  catalogue() {
+    const opts = (k, all) => `<select class="sel"><option>${all}</option>${[...new Set(SITES.map(s => s[k]))].map(v => `<option>${v}</option>`).join('')}</select>`;
+    return `<h1>Geosites <small style="font-size:15px;color:#666">(${SITES.length})</small></h1>
+      <div class="filters"><input class="sel" placeholder="Search name or place…" style="min-width:220px">
+        ${opts('country', 'All countries')}<select class="sel"><option>All rock types</option><option>Limestone</option><option>Sandstone</option><option>Basalt / lava</option></select>
+        <select class="sel"><option>Any age</option><option>Devonian</option><option>Carboniferous</option><option>Triassic</option><option>Jurassic</option><option>Tertiary</option></select>
+        <a class="btn" href="#map">Show on map</a></div>
+      <p class="note">F1 catalogue · F7 filters (country, rock type, age) · cards link to the site page</p>
+      <div class="grid">${SITES.map(card).join('')}</div>`;
+  },
+  map() {
+    // simple equirectangular placement over a Europe frame (lon -10..30, lat 36..56) – real app: Leaflet + OpenStreetMap
+    const x = lon => (lon + 10) / 40 * 100, y = lat => (56 - lat) / 20 * 100;
+    const b = SITES.find(s => s.id === 'baradla_dragonhead');
+    return `<h1>Map</h1>
+      <div class="filters"><select class="sel"><option>All countries</option></select><span class="chip">● Hungary</span><span class="chip">● other countries</span></div>
+      <div class="map box"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%">
+          <text x="2" y="97" font-size="2.4" fill="#888">map area – real app: Leaflet + OpenStreetMap tiles, zoom + / –, my location (pins placed by real coordinates)</text></svg>
+        ${SITES.map(s => `<a class="pin ${s.country === 'Hungary' ? 'hu' : ''}" href="#site/${s.id}" title="${s.name}"
+          style="left:${x(s.location.lon)}%;top:${y(s.location.lat)}%"><span></span></a>`).join('')}
+        <div class="popup" style="left:${x(b.location.lon) + 2}%;top:${y(b.location.lat) - 2}%">
+          <div class="box ph" style="height:70px">photo</div><b>${b.name}</b><br><small>${b.region}</small><br>
+          <a class="btn solid" href="#site/${b.id}" style="margin-top:6px">Open 3D model</a></div>
+      </div>
+      <p class="note">F2 map · click a marker → popup → site page · Hungarian sites in a different colour · on phone: full-screen map, list as a bottom sheet</p>`;
+  },
+  site(id) {
+    const s = DETAIL[id]; if (!s) return 'Loading…';
+    const a = s.annotations; const pos = [[46, 22], [58, 50], [40, 78]];
+    const meas = s.model.measurable;
+    const tour = c => `<div class="tour ${c}"><b>${a[1].id} / ${a.length} · ${a[1].title}</b><div>${a[1].text}</div>
+              <div class="row"><span class="btn">‹ Previous</span><small>Guided tour</small><span class="btn solid">Next ›</span></div></div>`;
+    return `<p style="margin:0"><a href="#catalogue">← Geosites</a> / ${s.country}</p>
+      <h1>${s.name} <small style="font-size:15px;color:#666">${s.name_local}</small></h1>
+      <div class="site">
+        <div>
+          <div class="viewer box"><div class="ph" style="position:absolute;inset:0">three.js 3D viewer<br>drag = rotate · scroll/pinch = zoom · opens at stored view (${s.view.azimuth_deg}°)</div>
+            ${a.map((n, i) => `<div class="ann ${i === 1 ? 'on' : ''}" style="left:${pos[i][1]}%;top:${pos[i][0]}%">${n.id}</div>`).join('')}
+            <div class="tools"><div class="tool" title="Reset view">⟲</div><div class="tool" title="Labels on/off">🏷</div>
+              <div class="tool" title="${meas ? 'Measure distance' : 'Measuring not available – model has no real scale'}" style="${meas ? '' : 'opacity:.35'}">📏</div>
+              <div class="tool" title="Full screen">⛶</div><div class="tool" title="Share link">🔗</div></div>
+            ${tour('in')}
+          </div>
+          ${tour('out')}
+          <p class="note">F3 viewer · F4 numbered annotations + guided tour · F8 measuring ${meas ? 'enabled (scale known)' : 'DISABLED (no real scale)'} · F9 labels on/off · F10 share link</p>
+        </div>
+        <div>
+          <div class="tabs"><div class="on">About</div><div>Geology</div><div>Data &amp; licence</div></div>
+          <div class="panel" style="border-top:0;border-radius:0 0 8px 8px">
+            <p>${s.text_public}</p>
+            <div class="box ph" style="height:90px">photos of the site</div>
+            <h2>Geology</h2>
+            <div class="kv"><b>Rock</b><span>${s.geology.rock}</span><b>Age</b><span>${s.geology.age}</span><b>Formed by</b><span>${s.geology.process.split('.')[0]}.</span></div>
+            <h2>Data &amp; licence</h2>
+            <div class="kv"><b>3D model</b><span>${s.credit.author}</span><b>Licence</b><span>${s.credit.license.name}</span>
+              <b>Method</b><span>${s.model.method}</span><b>Scale</b><span>${meas ? 'metres – measuring available' : 'unknown – measuring off'}</span>
+              <b>Protection</b><span>${s.protection[0]}</span></div>
+            <p class="note">F5 site information · F6 data source, licence, scale (N7, N8)</p>
+            <div class="box ph" style="height:110px;margin-top:8px">small location map</div>
+          </div>
+        </div>
+      </div>`;
+  },
+  about() {
+    return `<h1>About</h1><div class="panel">Purpose of the app, thesis context, data sources and licences, contact.</div>`;
+  },
+};
+
+async function route() {
+  const [r, id] = (location.hash.slice(1) || 'home').split('/');
+  document.querySelectorAll('header nav a').forEach(a => a.classList.toggle('on', a.dataset.r === (r === 'site' ? 'catalogue' : r)));
+  if (r === 'site' && !DETAIL[id]) DETAIL[id] = await fetch(`${DATA}sites/${id}.json`).then(x => x.json());
+  $('#app').innerHTML = (views[r] || views.home)(id);
+  scrollTo(0, 0);
+}
+fetch(DATA + 'sites.json').then(r => r.json()).then(d => { SITES = d.filter(s => !s.reserve); addEventListener('hashchange', route); route(); });
+</script>
+</body>
+</html>

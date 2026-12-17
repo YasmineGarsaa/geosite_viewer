@@ -1,0 +1,98 @@
+{
+  "id": "kisgerecse_wall",
+  "name": "Kis-Gerecse limestone wall",
+  "name_local": "Kis-Gerecse, Illúzió-fal",
+  "country": "Hungary",
+  "region": "Gerecse Mountains, Komárom-Esztergom",
+  "location": {
+    "lat": 47.69,
+    "lon": 18.52,
+    "note": "Approximate: Kis-Gerecse – verify"
+  },
+  "protection": [
+    "Gerecse Landscape Protection Area (to verify)"
+  ],
+  "site_type": "quarry wall / bedded limestone",
+  "geology": {
+    "rock": "Layered limestone",
+    "age": "Jurassic",
+    "process": "Limestone deposited in a sea in layers; the wall was exposed by quarrying, and blasting left fractured surfaces."
+  },
+  "text_public": "This former quarry wall shows limestone laid down in layers at the bottom of a Jurassic sea. Today it is one of Hungary's best-known climbing crags – the coloured lines on the model are climbing routes.",
+  "text_student": "The Gerecse belongs to the Transdanubian Range. The Kis-Gerecse wall exposes bedded Jurassic limestone in an abandoned quarry; nearby quarries (e.g. Tardos) are known for red, ammonite-bearing Jurassic limestone. Note: climbing routes are painted onto the model texture.",
+  "credit": {
+    "author": "Nagyteso",
+    "source": "https://sketchfab.com/3d-models/ff21f9e32359409e8085bbe34779fbcf",
+    "license": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "sources": [
+    "https://www.summitpost.org/kis-gerecse/791261",
+    "https://www.thecrag.com/en/climbing/hungary/kisgerecse"
+  ],
+  "model": {
+    "file": "models/kisgerecse_wall.glb",
+    "sketchfab_uid": "ff21f9e32359409e8085bbe34779fbcf",
+    "method": "Photogrammetry",
+    "note": "Climbing routes drawn on the texture",
+    "format": "glTF 2.0 binary, Meshopt + WebP",
+    "file_size_mb": 8.8,
+    "units": "m",
+    "size_m": [
+      36.12,
+      14.65,
+      11.08
+    ],
+    "measurable": true,
+    "scale_check": "plausible (matches known size of the site)",
+    "up_axis": "Y"
+  },
+  "view": {
+    "azimuth_deg": 0,
+    "elevation_deg": 5,
+    "note": "starting camera direction; back sides of some scans are incomplete"
+  },
+  "annotations": [
+    {
+      "id": 1,
+      "title": "Limestone beds",
+      "text": "Each horizontal layer is a period of sediment settling on the sea floor.",
+      "position": [
+        -6.3416,
+        3.3535,
+        1.1962
+      ],
+      "position_check": "placed by hand"
+    },
+    {
+      "id": 2,
+      "title": "Top of the wall",
+      "text": "The upper part shows fractures from quarry blasting.",
+      "position": [
+        7.9169,
+        12.274,
+        2.9442
+      ],
+      "position_check": "placed by hand"
+    },
+    {
+      "id": 3,
+      "title": "Quarry floor",
+      "text": "Rock was removed here until quarrying stopped.",
+      "position": [
+        6.1291,
+        -0.4135,
+        2.3682
+      ],
+      "position_check": "placed by hand"
+    }
+  ],
+  "status": {
+    "texts": "draft – check against sources",
+    "coordinates": "approximate – verify",
+    "updated": "2026-12-17"
+  },
+  "reserve": false
+}

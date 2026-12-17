@@ -1,0 +1,98 @@
+{
+  "id": "teufelstisch",
+  "name": "Teufelstisch ('Devil's Table')",
+  "name_local": "Teufelstisch Hinterweidenthal",
+  "country": "Germany",
+  "region": "Palatinate Forest (Hinterweidenthal), Rhineland-Palatinate",
+  "location": {
+    "lat": 49.2,
+    "lon": 7.75,
+    "note": "Approximate: Hinterweidenthal – verify"
+  },
+  "protection": [
+    "Natural monument (Naturdenkmal)",
+    "National Geotope of Germany (2006)"
+  ],
+  "site_type": "erosion landform / rock pillar",
+  "geology": {
+    "rock": "Medium- to coarse-grained sandstone",
+    "age": "Early Triassic (Buntsandstein), about 250 million years",
+    "process": "Sandstone was deposited by rivers in a dry climate; later weathering and erosion removed the softer rock below a harder cap, leaving a table-shaped pillar about 14 m high."
+  },
+  "text_public": "The 'Devil's Table' is a 14 m high rock shaped like a giant mushroom or table. Its sandstone formed about 250 million years ago from river sand; wind, water and frost removed the softer rock beneath the hard top plate.",
+  "text_student": "Lower Buntsandstein fluvial sandstones of the Palatinate Forest; differential weathering left a resistant cap rock on a narrower pillar (height ~14 m; 11 m in Häfner & Böhler 1987). Awarded 'National Geotope' in 2006.",
+  "credit": {
+    "author": "outcropwizard",
+    "source": "https://sketchfab.com/3d-models/1d054ee6058b4f738e817d46480b1949",
+    "license": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "sources": [
+    "https://en.wikipedia.org/wiki/Teufelstisch_(Hinterweidenthal)",
+    "https://www.kuladig.de/Objektansicht/Drucken/KLD-272315"
+  ],
+  "model": {
+    "file": "models/teufelstisch.glb",
+    "sketchfab_uid": "1d054ee6058b4f738e817d46480b1949",
+    "method": "Photogrammetry",
+    "format": "glTF 2.0 binary, Meshopt + WebP",
+    "file_size_mb": 4.2,
+    "units": "m",
+    "size_m": [
+      18.45,
+      18.26,
+      26.32
+    ],
+    "measurable": true,
+    "scale_check": "plausible (matches known size of the site)",
+    "up_axis": "Y"
+  },
+  "view": {
+    "azimuth_deg": 0,
+    "elevation_deg": 10,
+    "note": "starting camera direction; back sides of some scans are incomplete"
+  },
+  "annotations": [
+    {
+      "id": 1,
+      "title": "Table top",
+      "text": "A harder sandstone layer that protects the pillar below.",
+      "position": [
+        4.5515,
+        3.9398,
+        7.3962
+      ],
+      "position_check": "placed by hand"
+    },
+    {
+      "id": 2,
+      "title": "Pillar",
+      "text": "Softer sandstone, narrowed by weathering.",
+      "position": [
+        2.5031,
+        -1.2845,
+        6.1589
+      ],
+      "position_check": "placed by hand"
+    },
+    {
+      "id": 3,
+      "title": "Foot of the rock",
+      "text": "Weathered sand collects around the base.",
+      "position": [
+        2.0289,
+        -4.255,
+        6.9894
+      ],
+      "position_check": "placed by hand"
+    }
+  ],
+  "status": {
+    "texts": "draft – check against sources",
+    "coordinates": "approximate – verify",
+    "updated": "2026-12-17"
+  },
+  "reserve": false
+}

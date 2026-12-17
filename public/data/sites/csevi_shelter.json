@@ -1,0 +1,97 @@
+{
+  "id": "csevi_shelter",
+  "name": "Csévi Cliffs rock shelter",
+  "name_local": "Csévi-szirti-sziklaeresz",
+  "country": "Hungary",
+  "region": "Pilis Mountains (Piliscsév), Komárom-Esztergom",
+  "location": {
+    "lat": 47.677,
+    "lon": 18.818,
+    "note": "Approximate: Csévi Cliffs near Piliscsév – verify"
+  },
+  "protection": [
+    "Duna–Ipoly National Park area (to verify)"
+  ],
+  "site_type": "rock shelter / cliff",
+  "geology": {
+    "rock": "Limestone (Dachstein Limestone reported for the Csévi Cliffs section)",
+    "age": "Late Triassic (to verify for this exact spot)",
+    "process": "An overhanging rock face (rock shelter) formed where weathering removed rock below a more resistant layer."
+  },
+  "text_public": "The Csévi Cliffs above Piliscsév are full of small caves and overhangs. This rock shelter is a natural roof of limestone – places like this have offered shelter to people and animals for thousands of years.",
+  "text_student": "The Csévi Cliffs expose Dachstein Limestone of the Pilis Mountains. Rock shelters (sziklaeresz) form by weathering and karst dissolution under a resistant ledge. Nearby Csévi Cave is a known archaeological site.",
+  "credit": {
+    "author": "Ariadne Karszt- és Barlangkutató Egyesület (Ariadne Karst and Cave Research Association)",
+    "source": "https://sketchfab.com/3d-models/6600e46a82da404e9eedbbde306f372f",
+    "license": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "sources": [
+    "https://real.mtak.hu/55047/1/ceugeol.53.2010.2-3.7.pdf",
+    "https://archeodatabase.hnm.hu/en/node/26165"
+  ],
+  "model": {
+    "file": "models/csevi_shelter.glb",
+    "sketchfab_uid": "6600e46a82da404e9eedbbde306f372f",
+    "method": "Phone LiDAR scan (Scaniverse)",
+    "format": "glTF 2.0 binary, Meshopt + WebP",
+    "file_size_mb": 4.9,
+    "units": "m",
+    "size_m": [
+      4.82,
+      3.42,
+      5.32
+    ],
+    "measurable": true,
+    "scale_check": "plausible (matches known size of the site)",
+    "up_axis": "Y"
+  },
+  "view": {
+    "azimuth_deg": 300,
+    "elevation_deg": 5,
+    "note": "starting camera direction; back sides of some scans are incomplete"
+  },
+  "annotations": [
+    {
+      "id": 1,
+      "title": "Overhanging roof",
+      "text": "A resistant limestone ledge protects the space below.",
+      "position": [
+        -1.031,
+        2.7751,
+        0.1128
+      ],
+      "position_check": "placed by hand"
+    },
+    {
+      "id": 2,
+      "title": "Weathered cliff face",
+      "text": "Frost and water break the rock into angular pieces.",
+      "position": [
+        0.9443,
+        1.3377,
+        1.3517
+      ],
+      "position_check": "placed by hand"
+    },
+    {
+      "id": 3,
+      "title": "Shelter floor",
+      "text": "A dry, protected floor – used by people and animals in the past.",
+      "position": [
+        0.1025,
+        0.3348,
+        -0.5831
+      ],
+      "position_check": "placed by hand"
+    }
+  ],
+  "status": {
+    "texts": "draft – check against sources",
+    "coordinates": "approximate – verify",
+    "updated": "2026-12-17"
+  },
+  "reserve": false
+}

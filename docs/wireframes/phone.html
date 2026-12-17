@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wireframes – phone views</title>
+<style>
+  body { margin:0; padding:16px; font:14px system-ui, sans-serif; background:#fafafa; display:flex; gap:22px; }
+  figure { margin:0; text-align:center; }
+  iframe { width:390px; height:640px; border:10px solid #222; border-radius:28px; background:#fff; }
+  figcaption { margin-top:6px; font-weight:600; }
+</style>
+</head>
+<body>
+<!-- Phone-size previews (390 px wide) of the same wireframe; ?screens=home,catalogue,... -->
+<script>
+  const screens = (new URLSearchParams(location.search).get('screens') || 'home,catalogue,map,site/baradla_dragonhead').split(',');
+  for (const s of screens) document.body.insertAdjacentHTML('beforeend',
+    `<figure><iframe src="index.html#${s}"></iframe><figcaption>${s.split('/')[0]}</figcaption></figure>`);
+</script>
+</body>
+</html>

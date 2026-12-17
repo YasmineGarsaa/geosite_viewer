@@ -24,7 +24,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
 (async () => {
   for (let r = 1; r <= reps; r++) for (const t of tests) {
-    const [page, model] = t.split(':');
+    const i = t.indexOf(':'), page = t.slice(0, i), model = t.slice(i + 1);   // model may contain ':' (geo:name)
     log.textContent = `run ${r}/${reps}: ${page} ${model}`;
     f.src = `${page}.html?model=${model}&r=${r}&t=${Date.now()}`;
     const t0 = Date.now();
