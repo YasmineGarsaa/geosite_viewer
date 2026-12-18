@@ -1,5 +1,5 @@
 // Site page: 3D viewer + guided tour + tools + information tabs (About / Geology / Data & licence).
-import { GeoViewer } from './viewer.js';
+import { GeoViewer, chooseDetail } from './viewer.js';
 import { miniMap } from '../map/map.js';
 import { esc, toast } from '../components/ui.js';
 
@@ -18,6 +18,8 @@ export async function sitePage(root, id, startStep) {
   const s = await res.json();
   const n = s.annotations.length;
   const measurable = s.model.measurable;
+  const version = chooseDetail(s.model);   // 'mobile' (lighter model) on phones and tablets, 'full' on computers
+  const mainMb = version === 'mobile' ? s.model.mobile_size_mb : s.model.file_size_mb;
 
   root.innerHTML = `
     <p class="crumbs"><a href="#/sites">← All geosites</a> · ${esc(s.country)}</p>
@@ -28,7 +30,7 @@ export async function sitePage(root, id, startStep) {
           <div class="stage" role="img" aria-label="Interactive 3D model of ${esc(s.name)}. The guided tour below describes the numbered points in text."></div>
           <div class="loading"><img class="poster" src="images/${s.id}.jpg" alt="" onerror="this.remove()">
             <div class="loading-box"><div class="bar"><i></i></div><span>Loading 3D model…</span></div></div>
-          <div class="detail-badge" hidden><span>Loading full detail…</span><div class="bar"><i></i></div></div>
+          <div class="detail-badge" hidden><span>Loading more detail…</span><div class="bar"><i></i></div></div>
           <div class="tools" role="toolbar" aria-label="Viewer tools">
             <button data-t="reset" title="Back to start view" aria-label="Back to start view">${ICON.reset}</button>
             <button data-t="labels" title="Hide points" aria-label="Show or hide points" aria-pressed="true">${ICON.labels}</button>
@@ -71,7 +73,7 @@ export async function sitePage(root, id, startStep) {
             <dt>Original</dt><dd><a href="${s.credit.source}" target="_blank" rel="noopener">Sketchfab</a> (compressed for the web)</dd>
             <dt>Method</dt><dd>${esc(s.model.method)}</dd>
             <dt>Scale</dt><dd>${measurable ? `Real size in metres (about ${s.model.size_m.map(v => v >= 1000 ? (v / 1000).toFixed(1) + ' km' : v.toFixed(v < 10 ? 1 : 0) + ' m').join(' × ')})` : 'No real scale – measuring is switched off'}</dd>
-            <dt>File size</dt><dd>${s.model.file_size_mb} MB</dd>
+            <dt>File size</dt><dd>${s.model.file_size_mb} MB${s.model.mobile ? ` (phone and tablet version: ${s.model.mobile_size_mb} MB, half the triangles, smaller textures)<br><span class="muted small">Shown on this device: ${version === 'mobile' ? 'phone and tablet version' : 'full version'}</span>` : ''}</dd>
           </dl>
           <h3>Sources</h3>
           <ul class="sources">${s.sources.map(u => `<li><a href="${u}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace('www.', ''))}</a></li>`).join('')}</ul>
@@ -111,7 +113,7 @@ export async function sitePage(root, id, startStep) {
   };
   viewer.load(s, {
     onProgress: (stage, got, total) => {
-      const tot = total || (stage === 'preview' ? s.model.preview_size_mb : s.model.file_size_mb) * 1e6;
+      const tot = total || (stage === 'preview' ? s.model.preview_size_mb : mainMb) * 1e6;
       const pct = `${Math.min(100, got / tot * 100)}%`;
       if (!shown) { bar.style.width = pct; loadText.textContent = `Loading 3D model… ${(got / 1e6).toFixed(1)} of ${(tot / 1e6).toFixed(1)} MB`; }
       else badgeBar.style.width = pct;
@@ -121,11 +123,21 @@ export async function sitePage(root, id, startStep) {
     firstView();
     badge.hidden = true;
     window.__geoLoadMs = Math.round(performance.now() - t0);   // full model shown
+    showTiming();
     if (measurable) { measureBtn.disabled = false; measureBtn.title = 'Measure a distance'; }
   }).catch(e => {
     (shown ? badge.querySelector('span') : loadText).textContent = 'The 3D model could not be loaded. Check the connection and reload the page.';
     console.error(e);
   });
+
+  // ?timing=1 in the address: show load times on the page (for phone tests, where the console is hard to reach)
+  function showTiming() {
+    if (!new URLSearchParams(location.search).has('timing')) return;
+    const box = document.createElement('div');
+    box.className = 'timing';
+    box.textContent = `First view ${(window.__geoFirstViewMs / 1000).toFixed(1)} s · ${version} model ${(window.__geoLoadMs / 1000).toFixed(1)} s (${mainMb} MB)`;
+    vEl.appendChild(box);
+  }
 
   // ---- guided tour
   const tour = root.querySelector('.tour');

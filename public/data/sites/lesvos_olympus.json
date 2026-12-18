@@ -42,6 +42,8 @@
     "file_size_mb": 13.1,
     "preview": "models/preview/lesvos_olympus.glb",
     "preview_size_mb": 1.4,
+    "mobile": "models/mobile/lesvos_olympus.glb",
+    "mobile_size_mb": 5.9,
     "units": "m",
     "size_m": [
       1855.14,

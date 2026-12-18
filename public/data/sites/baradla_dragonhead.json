@@ -43,6 +43,8 @@
     "file_size_mb": 4.4,
     "preview": "models/preview/baradla_dragonhead.glb",
     "preview_size_mb": 0.8,
+    "mobile": "models/mobile/baradla_dragonhead.glb",
+    "mobile_size_mb": 2.3,
     "units": "m",
     "size_m": [
       1.87,

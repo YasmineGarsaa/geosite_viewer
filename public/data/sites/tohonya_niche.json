@@ -41,6 +41,8 @@
     "file_size_mb": 7.8,
     "preview": "models/preview/tohonya_niche.glb",
     "preview_size_mb": 1.2,
+    "mobile": "models/mobile/tohonya_niche.glb",
+    "mobile_size_mb": 3.9,
     "units": "m",
     "size_m": [
       5.0,

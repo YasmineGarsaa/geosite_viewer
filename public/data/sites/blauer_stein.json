@@ -42,6 +42,8 @@
     "file_size_mb": 9.5,
     "preview": "models/preview/blauer_stein.glb",
     "preview_size_mb": 1.2,
+    "mobile": "models/mobile/blauer_stein.glb",
+    "mobile_size_mb": 4.4,
     "units": "m",
     "size_m": [
       61.64,

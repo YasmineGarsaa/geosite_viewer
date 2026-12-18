@@ -38,7 +38,11 @@
     "method": "Photogrammetry",
     "note": "Climbing routes drawn on the texture",
     "format": "glTF 2.0 binary, Meshopt + WebP",
-    "file_size_mb": 8.8,
+    "file_size_mb": 3.8,
+    "preview": "models/preview/kisgerecse_wall.glb",
+    "preview_size_mb": 0.4,
+    "mobile": "models/mobile/kisgerecse_wall.glb",
+    "mobile_size_mb": 1.6,
     "units": "m",
     "size_m": [
       36.12,

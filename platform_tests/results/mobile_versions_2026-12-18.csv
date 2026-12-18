@@ -1,0 +1,12 @@
+# Phone/tablet model versions vs full models, built app served at 10 Mbit/s (throttled local server), Chrome desktop, 18 Dec 2026
+# first_view_s = preview visible; main_s = main model shown. Full-version first views are not comparable (preview already cached) and are left out.
+# Baradla phone run repeated on a fresh port (first run was served from cache). Kis-Gerecse and Steinerne Rose: normals removed before compression (all versions).
+site,full_mb,mobile_mb,preview_mb,mobile_first_view_s,mobile_main_s,full_main_s
+baradla_dragonhead,4.4,2.3,0.8,0.74,2.96,4.78
+tohonya_niche,7.8,3.9,1.2,1.07,4.75,7.84
+csevi_shelter,4.9,2.3,0.7,0.71,3.02,5.22
+kisgerecse_wall,3.8,1.6,0.4,0.48,1.98,4.44
+broadhaven_folds,12.3,5.4,1.7,1.63,6.72,11.78
+lesvos_olympus,13.1,5.9,1.4,1.35,6.92,12.59
+steinerne_rose,6.5,2.6,0.8,0.80,3.39,6.92
+teufelstisch,4.2,1.9,0.7,0.76,2.63,4.60

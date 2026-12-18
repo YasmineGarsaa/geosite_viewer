@@ -5,21 +5,20 @@ It takes about 1–2 hours per site, most of it for the texts and the annotation
 
 In the examples the new site is called `my_site`. Use a short id with lower-case letters, numbers and `_` only
 (for example `szarvaskő_pillow` is wrong, `szarvasko_pillow` is right). Commands are for PowerShell on Windows
-(`npm.cmd` / `npx.cmd`); on Mac or Linux leave out the `.cmd`.
+(`npm.cmd` / `npx.cmd`; on Mac or Linux leave out the `.cmd`), except step 2, which runs in Git Bash.
 
 ## Overview
 
 | Step | What | Where |
 |---|---|---|
 | 1 | Find a model with a free licence and download it | Sketchfab (or another source) |
-| 2 | Compress the model for the web | `platform_tests/testbench/tools/gltf` |
-| 3 | Make the small preview model | same |
-| 4 | Check the model in the app | "Your model" page |
-| 5 | Write the site entry (texts, geology, credit) | `make_site_json.py` |
-| 6 | Place the annotation points and choose the starting view | `threejs.html?place=1` |
-| 7 | Add photos (optional) | `photos.json` |
-| 8 | Generate the site files and the thumbnail | `make_site_json.py`, `tools/thumbnails.html` |
-| 9 | Check, add sources to Zotero, publish | `npm.cmd run dev`, `git push` |
+| 2 | Make the three web versions (full, mobile, preview) | `make_web_models.sh` |
+| 3 | Check the model in the app | "Your model" page |
+| 4 | Write the site entry (texts, geology, credit) | `make_site_json.py` |
+| 5 | Place the annotation points and choose the starting view | `threejs.html?place=1` |
+| 6 | Add photos (optional) | `photos.json` |
+| 7 | Generate the site files and the thumbnail | `make_site_json.py`, `tools/thumbnails.html` |
+| 8 | Check, add sources to Zotero, publish | `npm.cmd run dev`, `git push` |
 
 ## 1. Find and download a model
 
@@ -41,44 +40,54 @@ platform_tests/testbench/models/geosites/my_site.glb
 
 Write down the Sketchfab model id (the long code at the end of the model's address), the author and the licence.
 
-## 2. Compress the model
+## 2. Make the web versions of the model
 
-In PowerShell:
+The app uses three versions of every model:
 
-```
-cd platform_tests/testbench/tools/gltf
-npx.cmd gltf-transform optimize ../../models/geosites/my_site.glb ../../models/geosites_web/my_site.glb --compress meshopt --texture-compress webp --texture-size 4096 --simplify false
-copy ../../models/geosites_web/my_site.glb ../../../../public/models/
-```
+| Version | Used for | Detail |
+|---|---|---|
+| full | computers | full geometry, 4096 px textures |
+| mobile | phones and tablets | half the triangles, 2048 px textures |
+| preview | shown first everywhere, while the main version loads | 10 % of the triangles, 1024 px textures |
 
-This keeps the full shape and makes the file 70–85 % smaller. The result should be under about 15 MB;
-if it is larger, try `--texture-size 2048`.
-
-## 3. Make the preview model
+One script makes all three. Open **Git Bash** (installed with Git) in the folder
+`platform_tests/testbench/tools/gltf` and run:
 
 ```
-npx.cmd gltf-transform optimize ../../models/geosites/my_site.glb ../../../../public/models/preview/my_site.glb --compress meshopt --texture-compress webp --texture-size 1024 --simplify true --simplify-ratio 0.1 --simplify-error 0.002
+sh make_web_models.sh my_site
 ```
 
-The preview is shown first while the full model loads. If it is not clearly smaller (under 40 % of the full model),
-the app simply does not use it; that happened with Kis-Gerecse.
+It writes `public/models/my_site.glb`, `public/models/mobile/my_site.glb` and `public/models/preview/my_site.glb`
+and lists their sizes. The full version should be under about 15 MB, the mobile version under about 6 MB.
 
-## 4. Check the model in the app
+**If the files are hardly smaller than the original** (this happened with Kis-Gerecse and Steinerne Rose), the scan
+stores every triangle separately. Run it again with:
 
 ```
-cd ../../../..
+sh make_web_models.sh my_site --no-normals
+```
+
+This removes the stored lighting directions so that the mesh can be merged and simplified; the light is already
+in the photo texture. Always check the result visually in step 3.
+
+## 3. Check the model in the app
+
+In PowerShell, in the `project` folder:
+
+```
 npm.cmd run dev
 ```
 
-Open http://127.0.0.1:5173/#/open ("Your model") and drop `public/models/my_site.glb` on the page. Check:
+Open http://127.0.0.1:5173/#/open ("Your model") and drop `public/models/my_site.glb` on the page, then also
+`public/models/mobile/my_site.glb`; both should look the same at normal viewing distance. Check:
 
 - **Does it look right?** Textures present, nothing missing, the right way up.
 - **Size:** the "Size" line should match the real site (for example a 14 m rock shows about 14–25 units,
   because the scan usually includes some ground around it). If it is far off (0.02 units for a 3 m rock),
-  the model has no real scale: add the id to `UNSCALED` in step 5.
+  the model has no real scale: add the id to `UNSCALED` in step 4.
 - **Measure** a known feature after ticking "The model is in metres".
 
-## 5. Write the site entry
+## 4. Write the site entry
 
 Open `platform_tests/testbench/tools/make_site_json.py`, copy one complete `dict(...)` block in the `SITES` list
 (for example Teufelstisch) and change every value:
@@ -89,21 +98,21 @@ Open `platform_tests/testbench/tools/make_site_json.py`, copy one complete `dict
 - `site_type`, `geology` (`rock`, `age`, `process`)
 - `text_public` (2–3 sentences for visitors) and `text_student` (more technical)
 - `annotations`: three points, each `("front", "Short title", "One or two sentences.")`. The first word is only a
-  rough starting position; the exact points are placed in step 6.
+  rough starting position; the exact points are placed in step 5.
 - `model`: `sketchfab_uid` and `method` (for example "Photogrammetry")
 - `credit`: author, source address and licence (`CC_BY` for CC BY 4.0)
 - `sources`: addresses of the facts you used. Add every source to Zotero as well.
 
 Then add the id to the small tables below `SITES`:
 
-- `VIEWS`: the starting view, `(azimuth, elevation)` in degrees; start with `(0, 10)` and adjust in step 6
+- `VIEWS`: the starting view, `(azimuth, elevation)` in degrees; start with `(0, 10)` and adjust in step 5
 - `GROUPS`: rock group and era for the catalogue filters (use the existing names where possible)
 - `UNSCALED`: only if the model has no real scale
 
 A new country also needs a short code in `src/components/ui.js` (`COUNTRY`), for example `Austria: 'AT'`.
 To keep a site out of the catalogue for now, add `reserve=True` to its block.
 
-## 6. Place the annotation points and the starting view
+## 5. Place the annotation points and the starting view
 
 From the `project` folder, start the test server:
 
@@ -121,7 +130,7 @@ Open http://127.0.0.1:8766/platform_tests/testbench/threejs.html?model=geo:my_si
 - Note from which side the model looks best and set `VIEWS` (azimuth 0 = front, 90 = right side,
   180 = back; elevation = how far from above).
 
-## 7. Photos (optional)
+## 6. Photos (optional)
 
 Look for the site on Wikimedia Commons. Use only photos with a free licence (CC0, CC BY, CC BY-SA).
 Save a version about 960 px wide as `public/photos/my_site_1.jpg` and add an entry to
@@ -137,7 +146,7 @@ Save a version about 960 px wide as `public/photos/my_site_1.jpg` and add an ent
 
 Add the photo to Zotero too.
 
-## 8. Generate the site files and the thumbnail
+## 7. Generate the site files and the thumbnail
 
 ```
 python platform_tests/testbench/tools/make_site_json.py
@@ -150,12 +159,14 @@ For the catalogue picture, keep `npm.cmd run dev` running and open
 http://127.0.0.1:5173/tools/thumbnails.html once. It saves `public/images/my_site.jpg`
 (and renews the other thumbnails).
 
-## 9. Check and publish
+## 8. Check and publish
 
 With `npm.cmd run dev` running, check:
 
 - the site appears in **Geosites** (and in the filters) and on the **Map**
 - the site page opens at a good view, the three points sit on the right features, the tour works
+- the phone version: add `?detail=mobile&timing=1` before the `#` in the address
+  (for example http://127.0.0.1:5173/?detail=mobile&timing=1#/site/my_site); the box at the top left shows the load times
 - the **Data & licence** tab shows the right author and licence
 - on a phone-sized window (F12, then Ctrl+Shift+M)
 

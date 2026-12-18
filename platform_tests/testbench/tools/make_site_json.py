@@ -346,13 +346,21 @@ PREVIEW = Path(__file__).resolve().parents[3] / "public/models/preview"
 PHOTOS = json.loads((Path(__file__).parent / "photos.json").read_text(encoding="utf-8"))
 
 
+MOBILE = PREVIEW.parent / "mobile"
+
+
 def preview_info(sid, full_bytes):
-    """Small preview model (10 % of the geometry, 1024 px texture) shown while the full model loads.
-    Only used when it is clearly smaller than the full model."""
+    """Smaller versions made by gltf/make_web_models.sh:
+    preview (10 % of the geometry, 1024 px textures) is shown first while the main model loads, if clearly smaller;
+    mobile (50 % of the geometry, 2048 px textures) replaces the full model on phones and tablets."""
+    out = {}
     f = PREVIEW / f"{sid}.glb"
     if f.exists() and f.stat().st_size < 0.4 * full_bytes:
-        return dict(preview=f"models/preview/{sid}.glb", preview_size_mb=round(f.stat().st_size / 1e6, 1))
-    return {}
+        out.update(preview=f"models/preview/{sid}.glb", preview_size_mb=round(f.stat().st_size / 1e6, 1))
+    f = MOBILE / f"{sid}.glb"
+    if f.exists() and f.stat().st_size < full_bytes:
+        out.update(mobile=f"models/mobile/{sid}.glb", mobile_size_mb=round(f.stat().st_size / 1e6, 1))
+    return out
 
 
 def build(site):

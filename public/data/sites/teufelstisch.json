@@ -42,6 +42,8 @@
     "file_size_mb": 4.2,
     "preview": "models/preview/teufelstisch.glb",
     "preview_size_mb": 0.7,
+    "mobile": "models/mobile/teufelstisch.glb",
+    "mobile_size_mb": 1.9,
     "units": "m",
     "size_m": [
       18.45,

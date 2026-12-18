@@ -41,6 +41,8 @@
     "file_size_mb": 12.3,
     "preview": "models/preview/broadhaven_folds.glb",
     "preview_size_mb": 1.7,
+    "mobile": "models/mobile/broadhaven_folds.glb",
+    "mobile_size_mb": 5.4,
     "units": "m",
     "size_m": [
       75.04,

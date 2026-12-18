@@ -24,6 +24,17 @@ function disposeTree(root) {
   });
 }
 
+/**
+ * Which version of a model to load as the main model: 'mobile' on phones and tablets (touch screen as the main
+ * pointer, or little memory), 'full' on computers. Can be forced with ?detail=full or ?detail=mobile in the address.
+ */
+export function chooseDetail(model) {
+  const forced = new URLSearchParams(location.search).get('detail');
+  if (!model.mobile) return 'full';
+  if (forced === 'full' || forced === 'mobile') return forced;
+  return matchMedia('(pointer: coarse)').matches || (navigator.deviceMemory && navigator.deviceMemory <= 4) ? 'mobile' : 'full';
+}
+
 export class GeoViewer {
   constructor(el, { onMarker, onMeasure } = {}) {
     this.el = el;
@@ -100,7 +111,8 @@ export class GeoViewer {
         onPreview();
       } catch (e) { console.warn('preview failed, loading full model', e); }
     }
-    const full = await get(site.model.file, 'full');
+    this.version = chooseDetail(site.model);
+    const full = await get(this.version === 'mobile' ? site.model.mobile : site.model.file, 'full');
     if (this.disposed) { disposeTree(full); return; }
     if (this.model) { this.scene.remove(this.model); disposeTree(this.model); }
     this.model = full;

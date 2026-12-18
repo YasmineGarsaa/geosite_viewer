@@ -40,6 +40,8 @@
     "file_size_mb": 4.9,
     "preview": "models/preview/csevi_shelter.glb",
     "preview_size_mb": 0.7,
+    "mobile": "models/mobile/csevi_shelter.glb",
+    "mobile_size_mb": 2.3,
     "units": "m",
     "size_m": [
       4.82,

@@ -143,6 +143,8 @@ main { max-width: 1240px; margin: 0 auto; padding: 16px 20px 40px; min-height: c
 
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1f2a2e; color: #fff; padding: 8px 18px; border-radius: 999px; z-index: 2000; max-width: 90vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+.timing { position: absolute; left: 10px; top: 10px; z-index: 5; background: #1f2a2e; color: #fff; font-size: .8rem; padding: 4px 8px; border-radius: 6px; }
+
 /* open your own model */
 .lead { color: var(--muted); max-width: 760px; }
 .dropzone { border: 2px dashed var(--line); border-radius: 12px; background: var(--panel); padding: 42px 20px; text-align: center; cursor: pointer; margin: 14px 0 22px; }
