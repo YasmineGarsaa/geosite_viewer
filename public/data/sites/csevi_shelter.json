@@ -3,22 +3,22 @@
   "name": "Csévi Cliffs rock shelter",
   "name_local": "Csévi-szirti-sziklaeresz",
   "country": "Hungary",
-  "region": "Pilis Mountains (Piliscsév), Komárom-Esztergom",
+  "region": "Pilis Mountains (above Piliscsév), Komárom-Esztergom",
   "location": {
-    "lat": 47.677,
-    "lon": 18.818,
-    "note": "Approximate: Csévi Cliffs near Piliscsév – verify"
+    "lat": 47.6996,
+    "lon": 18.8453,
+    "note": "Csévi Cliffs, north-west side of Pilis peak (checked in OpenStreetMap, 18 Dec 2026)"
   },
   "protection": [
-    "Duna–Ipoly National Park area (to verify)"
+    "Duna–Ipoly National Park (strictly protected area)"
   ],
   "site_type": "rock shelter / cliff",
   "geology": {
     "rock": "Limestone (Dachstein Limestone reported for the Csévi Cliffs section)",
-    "age": "Late Triassic (to verify for this exact spot)",
+    "age": "Late Triassic, about 210 million years",
     "process": "An overhanging rock face (rock shelter) formed where weathering removed rock below a more resistant layer."
   },
-  "text_public": "The Csévi Cliffs above Piliscsév are full of small caves and overhangs. This rock shelter is a natural roof of limestone – places like this have offered shelter to people and animals for thousands of years.",
+  "text_public": "The Csévi Cliffs, on the steep north-west side of Pilis peak (756 m), are about 1 km of rock walls full of small caves and overhangs. This rock shelter is a natural roof of limestone – places like this have offered shelter to people and animals for thousands of years.",
   "text_student": "The Csévi Cliffs expose Dachstein Limestone of the Pilis Mountains. Rock shelters (sziklaeresz) form by weathering and karst dissolution under a resistant ledge. Nearby Csévi Cave is a known archaeological site.",
   "credit": {
     "author": "Ariadne Karszt- és Barlangkutató Egyesület (Ariadne Karst and Cave Research Association)",
@@ -38,6 +38,8 @@
     "method": "Phone LiDAR scan (Scaniverse)",
     "format": "glTF 2.0 binary, Meshopt + WebP",
     "file_size_mb": 4.9,
+    "preview": "models/preview/csevi_shelter.glb",
+    "preview_size_mb": 0.7,
     "units": "m",
     "size_m": [
       4.82,
@@ -88,10 +90,28 @@
       "position_check": "placed by hand"
     }
   ],
+  "photos": [
+    {
+      "file": "photos/csevi_shelter_1.jpg",
+      "caption": "Limestone crags of the Csévi Cliffs in winter",
+      "author": "Kovács Richárd",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Cs%C3%A9vi-szirtek_Bivak-borda_t%C3%A9len_KR.jpg"
+    },
+    {
+      "file": "photos/csevi_shelter_2.jpg",
+      "caption": "The Csévi Cliffs seen from a distance",
+      "author": "Németh Tamás",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Cs%C3%A9vi-szirtek_t%C3%A1volr%C3%B3l.jpg"
+    }
+  ],
   "status": {
-    "texts": "draft – check against sources",
-    "coordinates": "approximate – verify",
-    "updated": "2026-12-17"
+    "texts": "checked against the listed sources (not yet reviewed by a geologist)",
+    "coordinates": "checked (see location note)",
+    "updated": "2026-12-18"
   },
   "reserve": false
 }

@@ -5,9 +5,9 @@
   "country": "Greece",
   "region": "Lesvos island, North Aegean",
   "location": {
-    "lat": 39.06,
-    "lon": 26.35,
-    "note": "Approximate: Mount Olympus, Lesvos – verify"
+    "lat": 39.0724,
+    "lon": 26.3534,
+    "note": "Summit of Mount Olympus, 967 m (checked in OpenStreetMap, 18 Dec 2026)"
   },
   "protection": [
     "Lesvos UNESCO Global Geopark (listed geosite: 'Tectonic Window of Olympus')"
@@ -40,6 +40,8 @@
     "method": "Photogrammetry (aerial)",
     "format": "glTF 2.0 binary, Meshopt + WebP",
     "file_size_mb": 13.1,
+    "preview": "models/preview/lesvos_olympus.glb",
+    "preview_size_mb": 1.4,
     "units": "m",
     "size_m": [
       1855.14,
@@ -90,10 +92,20 @@
       "position_check": "placed by hand"
     }
   ],
+  "photos": [
+    {
+      "file": "photos/lesvos_olympus_1.jpg",
+      "caption": "Mount Olympus on Lesvos",
+      "author": "Fallacia83",
+      "license": "Attribution (free use with credit)",
+      "license_url": "https://commons.wikimedia.org/wiki/File:%CE%8C%CE%BB%CF%85%CE%BC%CF%80%CE%BF%CF%82.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:%CE%8C%CE%BB%CF%85%CE%BC%CF%80%CE%BF%CF%82.jpg"
+    }
+  ],
   "status": {
-    "texts": "draft – check against sources",
-    "coordinates": "approximate – verify",
-    "updated": "2026-12-17"
+    "texts": "checked against the listed sources (not yet reviewed by a geologist)",
+    "coordinates": "checked (see location note)",
+    "updated": "2026-12-18"
   },
   "reserve": false
 }

@@ -5,13 +5,14 @@
   "country": "Germany",
   "region": "Palatinate Forest (Hinterweidenthal), Rhineland-Palatinate",
   "location": {
-    "lat": 49.2,
-    "lon": 7.75,
-    "note": "Approximate: Hinterweidenthal – verify"
+    "lat": 49.195,
+    "lon": 7.7439,
+    "note": "Teufelstisch rock (Wikipedia and Wikimedia Commons photo positions, 18 Dec 2026)"
   },
   "protection": [
     "Natural monument (Naturdenkmal)",
-    "National Geotope of Germany (2006)"
+    "National Geotope of Germany (2006)",
+    "Palatinate Forest–North Vosges Biosphere Reserve"
   ],
   "site_type": "erosion landform / rock pillar",
   "geology": {
@@ -39,6 +40,8 @@
     "method": "Photogrammetry",
     "format": "glTF 2.0 binary, Meshopt + WebP",
     "file_size_mb": 4.2,
+    "preview": "models/preview/teufelstisch.glb",
+    "preview_size_mb": 0.7,
     "units": "m",
     "size_m": [
       18.45,
@@ -89,10 +92,28 @@
       "position_check": "placed by hand"
     }
   ],
+  "photos": [
+    {
+      "file": "photos/teufelstisch_1.jpg",
+      "caption": "The Teufelstisch: a hard sandstone slab on a pillar",
+      "author": "Steffen 962",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:2013_Pf%C3%A4lzerwald_336_Hinterweidenthal_Teufelstisch_lmnr1.jpg"
+    },
+    {
+      "file": "photos/teufelstisch_2.jpg",
+      "caption": "Close-up of the layered sandstone pillar",
+      "author": "Friedrich Haag",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:027_2015_12_29_Wiki_Loves_Earth_2016.jpg"
+    }
+  ],
   "status": {
-    "texts": "draft – check against sources",
-    "coordinates": "approximate – verify",
-    "updated": "2026-12-17"
+    "texts": "checked against the listed sources (not yet reviewed by a geologist)",
+    "coordinates": "checked (see location note)",
+    "updated": "2026-12-18"
   },
   "reserve": false
 }

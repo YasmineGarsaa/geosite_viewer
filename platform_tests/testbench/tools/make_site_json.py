@@ -97,7 +97,7 @@ SITES = [
     dict(
         id="baradla_dragonhead", name="Baradla Cave – 'Dragon's Head'", name_local="Baradla-barlang, Sárkányfej",
         country="Hungary", region="Aggtelek Karst, Borsod-Abaúj-Zemplén",
-        location=dict(lat=48.471, lon=20.497, note="Approximate: Aggtelek entrance of Baradla Cave – verify"),
+        location=dict(lat=48.4718, lon=20.5372, note="Vörös-tó entrance of Baradla Cave, where the tour that passes the Dragon's Head starts; the formation itself is inside the cave (checked in OpenStreetMap, 18 Dec 2026)"),
         protection=["UNESCO World Heritage: Caves of Aggtelek Karst and Slovak Karst (1995)", "Aggtelek National Park"],
         site_type="cave / dripstone",
         geology=dict(rock="Limestone (host rock); the dripstone itself is calcite",
@@ -106,8 +106,8 @@ SITES = [
                              "releases carbon dioxide and leaves a thin layer of calcite behind – layer by layer, over "
                              "thousands of years."),
         text_public="Deep inside Baradla Cave, dripping water has built a rock that looks like a dragon's head. "
-                    "Baradla is one of the longest caves of the Aggtelek Karst (about 25 km in Hungary) and continues "
-                    "into Slovakia as Domica Cave. Together they are a UNESCO World Heritage site.",
+                    "Baradla continues into Slovakia as Domica Cave; together they are more than 25 km long and part of "
+                    "a UNESCO World Heritage site. The Dragon's Head is seen on the tour from the Vörös-tó entrance.",
         text_student="The cave is dissolved in Middle Triassic Wetterstein-type lagoon limestone. Speleothems such as "
                      "this composite stalagmite form by calcite precipitation when CO2 degasses from drip water. Shapes "
                      "like the 'Dragon's Head' result from changing drip points and flow over time.",
@@ -118,12 +118,12 @@ SITES = [
         credit=dict(author="Országos Barlangnyilvántartás (Hungarian national cave registry)",
                     source="https://sketchfab.com/3d-models/f80bb0795ed348e7bb0c0c69e3e3aba3", license=CC_BY),
         sources=["https://en.wikipedia.org/wiki/Baradla_cave", "https://www.mindat.org/loc-67276.html",
-                 "https://worldheritageoutlook.iucn.org/node/1066"],
+                 "https://worldheritageoutlook.iucn.org/node/1066", "https://anp.hu/content/images/az-aggteleki-karszt-barlangjai-leporello-bQyLWHBSa.pdf"],
     ),
     dict(
         id="tohonya_niche", name="Tohonya Gorge rock niche", name_local="Tohonya-szurdoki-kőfülke",
         country="Hungary", region="Aggtelek Karst (near Jósvafő), Borsod-Abaúj-Zemplén",
-        location=dict(lat=48.484, lon=20.553, note="Approximate: Jósvafő area – verify exact niche position"),
+        location=dict(lat=48.4901, lon=20.5479, note="Tohonya Gorge, stop 7 of the Tohonya–Kuriszlán trail; exact position of the niche in the gorge not known (checked in OpenStreetMap, 18 Dec 2026)"),
         protection=["Aggtelek National Park", "UNESCO World Heritage area (Aggtelek Karst)"],
         site_type="karst landform / rock niche",
         geology=dict(rock="Limestone", age="Triassic (regional bedrock of the Aggtelek Karst)",
@@ -144,15 +144,15 @@ SITES = [
     ),
     dict(
         id="csevi_shelter", name="Csévi Cliffs rock shelter", name_local="Csévi-szirti-sziklaeresz",
-        country="Hungary", region="Pilis Mountains (Piliscsév), Komárom-Esztergom",
-        location=dict(lat=47.677, lon=18.818, note="Approximate: Csévi Cliffs near Piliscsév – verify"),
-        protection=["Duna–Ipoly National Park area (to verify)"],
+        country="Hungary", region="Pilis Mountains (above Piliscsév), Komárom-Esztergom",
+        location=dict(lat=47.6996, lon=18.8453, note="Csévi Cliffs, north-west side of Pilis peak (checked in OpenStreetMap, 18 Dec 2026)"),
+        protection=["Duna–Ipoly National Park (strictly protected area)"],
         site_type="rock shelter / cliff",
         geology=dict(rock="Limestone (Dachstein Limestone reported for the Csévi Cliffs section)",
-                     age="Late Triassic (to verify for this exact spot)",
+                     age="Late Triassic, about 210 million years",
                      process="An overhanging rock face (rock shelter) formed where weathering removed rock below a "
                              "more resistant layer."),
-        text_public="The Csévi Cliffs above Piliscsév are full of small caves and overhangs. This rock shelter is a "
+        text_public="The Csévi Cliffs, on the steep north-west side of Pilis peak (756 m), are about 1 km of rock walls full of small caves and overhangs. This rock shelter is a "
                     "natural roof of limestone – places like this have offered shelter to people and animals for "
                     "thousands of years.",
         text_student="The Csévi Cliffs expose Dachstein Limestone of the Pilis Mountains. Rock shelters (sziklaeresz) "
@@ -170,18 +170,18 @@ SITES = [
     dict(
         id="kisgerecse_wall", name="Kis-Gerecse limestone wall", name_local="Kis-Gerecse, Illúzió-fal",
         country="Hungary", region="Gerecse Mountains, Komárom-Esztergom",
-        location=dict(lat=47.69, lon=18.52, note="Approximate: Kis-Gerecse – verify"),
-        protection=["Gerecse Landscape Protection Area (to verify)"],
+        location=dict(lat=47.6893, lon=18.4931, note="Kis-Gerecse climbing wall in the old quarry (checked in OpenStreetMap, 18 Dec 2026)"),
+        protection=["Gerecse Landscape Protection Area"],
         site_type="quarry wall / bedded limestone",
-        geology=dict(rock="Layered limestone", age="Jurassic",
+        geology=dict(rock="Layered limestone", age="Late Triassic to Early Jurassic, about 210–180 million years (exact unit of the wall: to verify)",
                      process="Limestone deposited in a sea in layers; the wall was exposed by quarrying, and "
                              "blasting left fractured surfaces."),
-        text_public="This former quarry wall shows limestone laid down in layers at the bottom of a Jurassic sea. "
+        text_public="This former quarry wall shows limestone laid down in layers at the bottom of a sea, about 200 million years ago. "
                     "Today it is one of Hungary's best-known climbing crags – the coloured lines on the model are "
                     "climbing routes.",
-        text_student="The Gerecse belongs to the Transdanubian Range. The Kis-Gerecse wall exposes bedded Jurassic "
-                     "limestone in an abandoned quarry; nearby quarries (e.g. Tardos) are known for red, ammonite-bearing "
-                     "Jurassic limestone. Note: climbing routes are painted onto the model texture.",
+        text_student="The Gerecse belongs to the Transdanubian Range and consists mainly of Late Triassic Dachstein "
+                     "Limestone, covered in places by Jurassic beds. The Kis-Gerecse quarry is the type section of the "
+                     "Early Jurassic (Toarcian) Kisgerecse Marl; nearby Tardos is known for red, ammonite-bearing Jurassic limestone. Note: climbing routes are painted onto the model texture.",
         annotations=[("front", "Limestone beds", "Each horizontal layer is a period of sediment settling on the sea floor."),
                      ("top", "Top of the wall", "The upper part shows fractures from quarry blasting."),
                      ("base", "Quarry floor", "Rock was removed here until quarrying stopped.")],
@@ -194,7 +194,7 @@ SITES = [
     dict(
         id="broadhaven_folds", name="Broadhaven folds", name_local="Broad Haven",
         country="United Kingdom", region="Pembrokeshire, Wales",
-        location=dict(lat=51.782, lon=-5.104, note="Approximate: north end of Broad Haven beach – verify"),
+        location=dict(lat=51.787, lon=-5.1045, note="North end of Broad Haven beach, near Den's Door and Sleek Stone (checked in OpenStreetMap, 18 Dec 2026)"),
         protection=["Geological Society: one of the '100 Great Geosites'", "Pembrokeshire Coast National Park"],
         site_type="folds and thrusts in a sea cliff",
         geology=dict(rock="Sandstones, siltstones, shales and thin coal layers",
@@ -217,7 +217,7 @@ SITES = [
     dict(
         id="lesvos_olympus", name="Olympus tectonic window, Lesvos", name_local="Τεκτονικό παράθυρο Ολύμπου",
         country="Greece", region="Lesvos island, North Aegean",
-        location=dict(lat=39.06, lon=26.35, note="Approximate: Mount Olympus, Lesvos – verify"),
+        location=dict(lat=39.0724, lon=26.3534, note="Summit of Mount Olympus, 967 m (checked in OpenStreetMap, 18 Dec 2026)"),
         protection=["Lesvos UNESCO Global Geopark (listed geosite: 'Tectonic Window of Olympus')"],
         site_type="tectonic window / mountain landscape",
         geology=dict(rock="Metamorphic rocks of the lower unit (schists, marbles) below thrust ophiolite rocks",
@@ -242,8 +242,8 @@ SITES = [
     dict(
         id="steinerne_rose", name="Steinerne Rose (pillow lava)", name_local="Steinerne Rose",
         country="Germany", region="Saalburg-Ebersdorf, Thuringia",
-        location=dict(lat=50.50, lon=11.71, note="Approximate: about 700 m north of Kloster, Saalburg-Ebersdorf – verify"),
-        protection=["Natural monument (Naturdenkmal)"],
+        location=dict(lat=50.5208, lon=11.7347, note="Steinerne Rose natural monument (Wikipedia and Wikimedia Commons, 18 Dec 2026)"),
+        protection=["Natural monument (Naturdenkmal)", "Thuringian Slate Mountains / Upper Saale Nature Park"],
         site_type="pillow lava",
         geology=dict(rock="Picrite (pillow lava); some sources say diabase", age="Middle Devonian, about 390 million years",
                      process="Lava erupted on the sea floor and cooled into pillow-shaped bodies with concentric layers. "
@@ -265,8 +265,8 @@ SITES = [
     dict(
         id="teufelstisch", name="Teufelstisch ('Devil's Table')", name_local="Teufelstisch Hinterweidenthal",
         country="Germany", region="Palatinate Forest (Hinterweidenthal), Rhineland-Palatinate",
-        location=dict(lat=49.20, lon=7.75, note="Approximate: Hinterweidenthal – verify"),
-        protection=["Natural monument (Naturdenkmal)", "National Geotope of Germany (2006)"],
+        location=dict(lat=49.1950, lon=7.7439, note="Teufelstisch rock (Wikipedia and Wikimedia Commons photo positions, 18 Dec 2026)"),
+        protection=["Natural monument (Naturdenkmal)", "National Geotope of Germany (2006)", "Palatinate Forest–North Vosges Biosphere Reserve"],
         site_type="erosion landform / rock pillar",
         geology=dict(rock="Medium- to coarse-grained sandstone", age="Early Triassic (Buntsandstein), about 250 million years",
                      process="Sandstone was deposited by rivers in a dry climate; later weathering and erosion removed the "
@@ -288,7 +288,7 @@ SITES = [
     dict(
         id="blauer_stein", name="Blauer Stein basalt columns", name_local="Blauer Stein, Windeck-Kuchhausen",
         country="Germany", region="Windeck (Rhein-Sieg district), North Rhine-Westphalia",
-        location=dict(lat=50.78, lon=7.60, note="Approximate: west of Kuchhausen, Windeck – verify"),
+        location=dict(lat=50.7495, lon=7.5602, note="Blauer Stein, Windeck-Kuchhausen (checked in OpenStreetMap, 18 Dec 2026)"),
         protection=["Natural monument (Naturdenkmal)", "Geotope GK-5211-002 (Geological Survey NRW)"],
         site_type="columnar basalt / former quarry", reserve=True,
         geology=dict(rock="Basalt", age="About 25 million years (Tertiary) – per uploader, to verify",
@@ -342,6 +342,18 @@ GROUPS = {
     "blauer_stein": ("Volcanic", "Cenozoic"),
 }
 
+PREVIEW = Path(__file__).resolve().parents[3] / "public/models/preview"
+PHOTOS = json.loads((Path(__file__).parent / "photos.json").read_text(encoding="utf-8"))
+
+
+def preview_info(sid, full_bytes):
+    """Small preview model (10 % of the geometry, 1024 px texture) shown while the full model loads.
+    Only used when it is clearly smaller than the full model."""
+    f = PREVIEW / f"{sid}.glb"
+    if f.exists() and f.stat().st_size < 0.4 * full_bytes:
+        return dict(preview=f"models/preview/{sid}.glb", preview_size_mb=round(f.stat().st_size / 1e6, 1))
+    return {}
+
 
 def build(site):
     v = world_vertices(RAW / f"{site['id']}.glb")
@@ -360,6 +372,7 @@ def build(site):
     site.update(
         model=dict(file=f"models/{site['id']}.glb", **m, format="glTF 2.0 binary, Meshopt + WebP",
                    file_size_mb=round(web.stat().st_size / 1e6, 1),
+                   **preview_info(site['id'], web.stat().st_size),
                    units="m" if scaled else None,
                    size_m=[round(float(x), 2) for x in size] if scaled else None,
                    measurable=scaled,
@@ -368,7 +381,8 @@ def build(site):
         view=dict(azimuth_deg=VIEWS[site["id"]][0], elevation_deg=VIEWS[site["id"]][1],
                   note="starting camera direction; back sides of some scans are incomplete"),
         annotations=anns,
-        status=dict(texts="draft – check against sources", coordinates="approximate – verify",
+        photos=PHOTOS.get(site['id'], []),   # openly licensed photos from Wikimedia Commons (photos.json)
+        status=dict(texts="checked against the listed sources (not yet reviewed by a geologist)", coordinates="checked (see location note)",
                     updated=str(date.today())),
     )
     site.setdefault("reserve", False)

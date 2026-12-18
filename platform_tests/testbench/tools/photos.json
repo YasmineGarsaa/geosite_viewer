@@ -1,0 +1,102 @@
+{
+ "baradla_dragonhead": [
+  {
+   "file": "photos/baradla_dragonhead_1.jpg",
+   "caption": "The 'Dragon's Head' dripstone in Baradla Cave",
+   "author": "Borzsák Péter",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Sarkanyfej.jpg"
+  },
+  {
+   "file": "photos/baradla_dragonhead_2.jpg",
+   "caption": "Another view of the Dragon's Head",
+   "author": "Torma József",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:S%C3%A1rk%C3%A1nyfej_-_panoramio.jpg"
+  }
+ ],
+ "csevi_shelter": [
+  {
+   "file": "photos/csevi_shelter_1.jpg",
+   "caption": "Limestone crags of the Csévi Cliffs in winter",
+   "author": "Kovács Richárd",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Cs%C3%A9vi-szirtek_Bivak-borda_t%C3%A9len_KR.jpg"
+  },
+  {
+   "file": "photos/csevi_shelter_2.jpg",
+   "caption": "The Csévi Cliffs seen from a distance",
+   "author": "Németh Tamás",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Cs%C3%A9vi-szirtek_t%C3%A1volr%C3%B3l.jpg"
+  }
+ ],
+ "steinerne_rose": [
+  {
+   "file": "photos/steinerne_rose_1.jpg",
+   "caption": "The 'rose': lava pillows with onion-like layers",
+   "author": "Lapplaender",
+   "license": "CC BY-SA 2.0 de",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/de/",
+   "source": "https://commons.wikimedia.org/wiki/File:Steinerne_Rose.jpg"
+  },
+  {
+   "file": "photos/steinerne_rose_2.jpg",
+   "caption": "The Steinerne Rose in 1975",
+   "author": "Jörg Blobelt",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:19750526300UR_Kloster_(Saalburg)_Steinerne_Rose.jpg"
+  }
+ ],
+ "teufelstisch": [
+  {
+   "file": "photos/teufelstisch_1.jpg",
+   "caption": "The Teufelstisch: a hard sandstone slab on a pillar",
+   "author": "Steffen 962",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:2013_Pf%C3%A4lzerwald_336_Hinterweidenthal_Teufelstisch_lmnr1.jpg"
+  },
+  {
+   "file": "photos/teufelstisch_2.jpg",
+   "caption": "Close-up of the layered sandstone pillar",
+   "author": "Friedrich Haag",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:027_2015_12_29_Wiki_Loves_Earth_2016.jpg"
+  }
+ ],
+ "broadhaven_folds": [
+  {
+   "file": "photos/broadhaven_folds_1.jpg",
+   "caption": "Rock stacks on the beach at Broad Haven",
+   "author": "Wici Rhuthun 1",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Broad_Haven_13.JPG"
+  },
+  {
+   "file": "photos/broadhaven_folds_2.jpg",
+   "caption": "Broad Haven beach at low tide",
+   "author": "Wici Rhuthun 1",
+   "license": "CC0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Broad_Haven_19.JPG"
+  }
+ ],
+ "lesvos_olympus": [
+  {
+   "file": "photos/lesvos_olympus_1.jpg",
+   "caption": "Mount Olympus on Lesvos",
+   "author": "Fallacia83",
+   "license": "Attribution (free use with credit)",
+   "license_url": "https://commons.wikimedia.org/wiki/File:%CE%8C%CE%BB%CF%85%CE%BC%CF%80%CE%BF%CF%82.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:%CE%8C%CE%BB%CF%85%CE%BC%CF%80%CE%BF%CF%82.jpg"
+  }
+ ]
+}

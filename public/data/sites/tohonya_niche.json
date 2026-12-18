@@ -5,9 +5,9 @@
   "country": "Hungary",
   "region": "Aggtelek Karst (near Jósvafő), Borsod-Abaúj-Zemplén",
   "location": {
-    "lat": 48.484,
-    "lon": 20.553,
-    "note": "Approximate: Jósvafő area – verify exact niche position"
+    "lat": 48.4901,
+    "lon": 20.5479,
+    "note": "Tohonya Gorge, stop 7 of the Tohonya–Kuriszlán trail; exact position of the niche in the gorge not known (checked in OpenStreetMap, 18 Dec 2026)"
   },
   "protection": [
     "Aggtelek National Park",
@@ -39,6 +39,8 @@
     "method": "Phone LiDAR scan (Scaniverse)",
     "format": "glTF 2.0 binary, Meshopt + WebP",
     "file_size_mb": 7.8,
+    "preview": "models/preview/tohonya_niche.glb",
+    "preview_size_mb": 1.2,
     "units": "m",
     "size_m": [
       5.0,
@@ -89,10 +91,11 @@
       "position_check": "placed by hand"
     }
   ],
+  "photos": [],
   "status": {
-    "texts": "draft – check against sources",
-    "coordinates": "approximate – verify",
-    "updated": "2026-12-17"
+    "texts": "checked against the listed sources (not yet reviewed by a geologist)",
+    "coordinates": "checked (see location note)",
+    "updated": "2026-12-18"
   },
   "reserve": false
 }

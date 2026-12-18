@@ -5,9 +5,9 @@
   "country": "Germany",
   "region": "Windeck (Rhein-Sieg district), North Rhine-Westphalia",
   "location": {
-    "lat": 50.78,
-    "lon": 7.6,
-    "note": "Approximate: west of Kuchhausen, Windeck – verify"
+    "lat": 50.7495,
+    "lon": 7.5602,
+    "note": "Blauer Stein, Windeck-Kuchhausen (checked in OpenStreetMap, 18 Dec 2026)"
   },
   "protection": [
     "Natural monument (Naturdenkmal)",
@@ -40,6 +40,8 @@
     "method": "Photogrammetry",
     "format": "glTF 2.0 binary, Meshopt + WebP",
     "file_size_mb": 9.5,
+    "preview": "models/preview/blauer_stein.glb",
+    "preview_size_mb": 1.2,
     "units": "m",
     "size_m": [
       61.64,
@@ -90,9 +92,10 @@
       "position_check": "placed by hand"
     }
   ],
+  "photos": [],
   "status": {
-    "texts": "draft – check against sources",
-    "coordinates": "approximate – verify",
-    "updated": "2026-12-17"
+    "texts": "checked against the listed sources (not yet reviewed by a geologist)",
+    "coordinates": "checked (see location note)",
+    "updated": "2026-12-18"
   }
 }

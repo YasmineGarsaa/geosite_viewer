@@ -68,7 +68,7 @@ rows = [H,
     ["3", "Csévi Cliffs rock shelter", "Hungary – Pilis Mountains",
      "Rock shelter under a limestone cliff", "Late Triassic limestone, weathering", "Ariadne Karst and Cave Research Association", "CC BY", "0.53 M"],
     ["4", "Kis-Gerecse limestone wall", "Hungary – Gerecse Mountains",
-     "Layered limestone cliff face", "Bedded limestone, Jurassic", "Nagyteso", "CC BY", "0.32 M"],
+     "Layered limestone cliff face", "Bedded limestone, Late Triassic–Early Jurassic", "Nagyteso", "CC BY", "0.32 M"],
     ["5", "Broadhaven folds", "United Kingdom – Pembrokeshire, Wales",
      "Folded and thrusted rock layers on a beach", "Sandstone, siltstone, shale; Late Carboniferous (~310 Ma)", "e.RocK", "CC BY", "0.91 M"],
     ["6", "Olympus tectonic window", "Greece – Lesvos UNESCO Global Geopark",
@@ -132,8 +132,12 @@ bullet(" frame rate still to be measured with the browser window in front.", "Op
 
 h("After the selection")
 bullet("One data file per site was written (texts, geology, location, credit, 3 annotations placed by hand).")
-bullet("Still to do: verify coordinates and texts in the literature; a geologist should confirm the Broadhaven "
-       "'thrust fault' annotation.")
+bullet("Locations and texts were checked on 18 December 2026 against OpenStreetMap, Wikipedia, Wikimedia Commons and "
+       "the listed sources. Five pins moved by 2–4.5 km (Baradla, Csévi, Kis-Gerecse, Steinerne Rose, Blauer Stein), "
+       "four by under 1.5 km (Tohonya, Broadhaven, Lesvos, Teufelstisch). Kis-Gerecse rock age corrected from 'Jurassic' to 'Late Triassic–"
+       "Early Jurassic'.")
+bullet("Still to do: a geologist should confirm the Broadhaven 'thrust fault' annotation and the exact rock unit of the "
+       "Kis-Gerecse wall.")
 
 h("References")
 p("Hajdú, E., & Pál, M. (2024). What do people think about 3D geosite models? EGU General Assembly 2024. "

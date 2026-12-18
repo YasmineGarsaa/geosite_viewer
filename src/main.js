@@ -20,7 +20,7 @@ function aboutPage(root) {
       <p>All 3D models are published on Sketchfab under the Creative Commons Attribution licence (CC BY 4.0)
          and were compressed for the web without changing their shape. Map data © OpenStreetMap contributors.</p>
       <ul>${sites.map(s => `<li><a href="#/site/${s.id}">${esc(s.name)}</a></li>`).join('')}</ul>
-      <p class="note">Texts are drafts and site locations are approximate. They are being checked against the sources listed on each site page.</p>
+      <p class="note">Texts and locations were checked against the sources listed on each site page (December 2026). A review by a geologist is still to come.</p>
     </div>`;
 }
 
@@ -29,6 +29,7 @@ async function route() {
   const [page, id, step] = location.hash.replace(/^#\/?/, '').split('/');
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.page === (page === 'site' ? 'sites' : page || 'home')));
   document.body.classList.remove('menu-open');
+  burger.setAttribute('aria-expanded', 'false');
   document.body.dataset.page = page || 'home';
   scrollTo(0, 0);
   if (page === 'sites') cataloguePage(root, sites);
@@ -40,7 +41,10 @@ async function route() {
   document.title = h1 && page ? `${h1.childNodes[0].textContent.trim()} – Geosite Viewer` : 'Geosite Viewer';
 }
 
-document.querySelector('.burger').addEventListener('click', () => document.body.classList.toggle('menu-open'));
+const burger = document.querySelector('.burger');
+burger.addEventListener('click', () => burger.setAttribute('aria-expanded', document.body.classList.toggle('menu-open')));
+// skip link: move keyboard focus to the page content (the address bar's #… is used for page switching)
+document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); root.focus(); });
 
 fetch('data/sites.json').then(r => r.json()).then(all => {
   sites = all.filter(s => !s.reserve);

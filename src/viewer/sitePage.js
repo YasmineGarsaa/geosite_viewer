@@ -25,8 +25,10 @@ export async function sitePage(root, id, startStep) {
     <div class="site">
       <section class="viewer-col">
         <div class="viewer" id="viewer">
-          <div class="stage"></div>
-          <div class="loading"><div class="bar"><i></i></div><span>Loading 3D model (${s.model.file_size_mb} MB)…</span></div>
+          <div class="stage" role="img" aria-label="Interactive 3D model of ${esc(s.name)}. The guided tour below describes the numbered points in text."></div>
+          <div class="loading"><img class="poster" src="images/${s.id}.jpg" alt="" onerror="this.remove()">
+            <div class="loading-box"><div class="bar"><i></i></div><span>Loading 3D model…</span></div></div>
+          <div class="detail-badge" hidden><span>Loading full detail…</span><div class="bar"><i></i></div></div>
           <div class="tools" role="toolbar" aria-label="Viewer tools">
             <button data-t="reset" title="Back to start view" aria-label="Back to start view">${ICON.reset}</button>
             <button data-t="labels" title="Hide points" aria-label="Show or hide points" aria-pressed="true">${ICON.labels}</button>
@@ -42,24 +44,27 @@ export async function sitePage(root, id, startStep) {
       </section>
       <aside class="info">
         <div class="tabs" role="tablist">
-          <button role="tab" data-tab="about" aria-selected="true">About</button>
-          <button role="tab" data-tab="geology" aria-selected="false">Geology</button>
-          <button role="tab" data-tab="data" aria-selected="false">Data &amp; licence</button>
+          <button role="tab" id="tab-about" aria-controls="panel-about" data-tab="about" aria-selected="true">About</button>
+          <button role="tab" id="tab-geology" aria-controls="panel-geology" data-tab="geology" aria-selected="false">Geology</button>
+          <button role="tab" id="tab-data" aria-controls="panel-data" data-tab="data" aria-selected="false">Data &amp; licence</button>
         </div>
-        <div class="tab" data-panel="about">
+        <div class="tab" role="tabpanel" id="panel-about" aria-labelledby="tab-about" data-panel="about">
           <p>${esc(s.text_public)}</p>
           <dl class="kv"><dt>Where</dt><dd>${esc(s.region)}, ${esc(s.country)}</dd>
             <dt>Protected</dt><dd>${s.protection.map(esc).join('<br>')}</dd></dl>
+          ${(s.photos || []).length ? `<div class="photos">${s.photos.map(ph => `
+            <figure><a href="${ph.source}" target="_blank" rel="noopener"><img src="${ph.file}" alt="${esc(ph.caption)}" loading="lazy"></a>
+              <figcaption>${esc(ph.caption)}<br><small>Photo: ${esc(ph.author)} · <a href="${ph.license_url}" target="_blank" rel="noopener">${esc(ph.license)}</a> · Wikimedia Commons</small></figcaption></figure>`).join('')}</div>` : ''}
           <div class="minimap"></div>
           <p class="muted small">${esc(s.location.note)}</p>
         </div>
-        <div class="tab" data-panel="geology" hidden>
+        <div class="tab" role="tabpanel" id="panel-geology" aria-labelledby="tab-geology" data-panel="geology" hidden>
           <dl class="kv"><dt>Rock</dt><dd>${esc(s.geology.rock)}</dd><dt>Age</dt><dd>${esc(s.geology.age)}</dd>
             <dt>Type</dt><dd>${esc(s.site_type)}</dd></dl>
           <h3>How it formed</h3><p>${esc(s.geology.process)}</p>
           <h3>In more depth</h3><p>${esc(s.text_student)}</p>
         </div>
-        <div class="tab" data-panel="data" hidden>
+        <div class="tab" role="tabpanel" id="panel-data" aria-labelledby="tab-data" data-panel="data" hidden>
           <dl class="kv">
             <dt>3D model</dt><dd>${esc(s.credit.author)}</dd>
             <dt>Licence</dt><dd><a href="${s.credit.license.url}" target="_blank" rel="noopener">${esc(s.credit.license.name)}</a></dd>
@@ -70,7 +75,7 @@ export async function sitePage(root, id, startStep) {
           </dl>
           <h3>Sources</h3>
           <ul class="sources">${s.sources.map(u => `<li><a href="${u}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace('www.', ''))}</a></li>`).join('')}</ul>
-          <p class="note">Prototype: texts are drafts and locations approximate (updated ${esc(s.status.updated)}).</p>
+          <p class="note">Prototype: texts checked against the sources above, not yet reviewed by a geologist (updated ${esc(s.status.updated)}).</p>
         </div>
       </aside>
     </div>`;
@@ -92,23 +97,41 @@ export async function sitePage(root, id, startStep) {
     onMeasure: m => { vEl.querySelector('.measure-bar span').textContent = m ? 'Click a new point to measure again.' : 'Now click the second point.'; },
   });
   const t0 = performance.now();
-  viewer.load(s, (got, total) => {
-    const tot = total || s.model.file_size_mb * 1e6;
-    bar.style.width = `${Math.min(100, got / tot * 100)}%`;
-    loadText.textContent = `Loading 3D model… ${(got / 1e6).toFixed(1)} of ${(tot / 1e6).toFixed(1)} MB`;
-  }).then(() => {
-    vEl.querySelector('.loading').remove();
+  const badge = vEl.querySelector('.detail-badge'), badgeBar = badge.querySelector('.bar i');
+  const measureBtn = vEl.querySelector('[data-t=measure]');
+  if (measurable) { measureBtn.disabled = true; measureBtn.title = 'Measuring is available when the full model has loaded'; }
+  let shown = false;
+  const firstView = () => {            // the model (preview or full) is visible: hide the loading screen
+    if (shown) return;
+    shown = true;
+    vEl.querySelector('.loading')?.remove();
     vEl.classList.add('ready');
-    window.__geoLoadMs = Math.round(performance.now() - t0);   // for the performance tests
+    window.__geoFirstViewMs = Math.round(performance.now() - t0);   // for the performance tests
     if (startStep) go(startStep);
+  };
+  viewer.load(s, {
+    onProgress: (stage, got, total) => {
+      const tot = total || (stage === 'preview' ? s.model.preview_size_mb : s.model.file_size_mb) * 1e6;
+      const pct = `${Math.min(100, got / tot * 100)}%`;
+      if (!shown) { bar.style.width = pct; loadText.textContent = `Loading 3D model… ${(got / 1e6).toFixed(1)} of ${(tot / 1e6).toFixed(1)} MB`; }
+      else badgeBar.style.width = pct;
+    },
+    onPreview: () => { firstView(); badge.hidden = false; },
+  }).then(() => {
+    firstView();
+    badge.hidden = true;
+    window.__geoLoadMs = Math.round(performance.now() - t0);   // full model shown
+    if (measurable) { measureBtn.disabled = false; measureBtn.title = 'Measure a distance'; }
   }).catch(e => {
-    loadText.textContent = 'The 3D model could not be loaded. Check the connection and reload the page.';
+    (shown ? badge.querySelector('span') : loadText).textContent = 'The 3D model could not be loaded. Check the connection and reload the page.';
     console.error(e);
   });
 
   // ---- guided tour
   const tour = root.querySelector('.tour');
   function go(k) {
+    // the tour box is redrawn below; remember whether a keyboard user was inside it
+    const hadFocus = tour.contains(document.activeElement);
     step = Math.max(0, Math.min(n, k));
     viewer.setActive(step - 1);
     if (step === 0) {
@@ -123,6 +146,10 @@ export async function sitePage(root, id, startStep) {
         <div class="row"><button class="btn" data-go="${step - 1}">‹ ${step === 1 ? 'Overview' : 'Previous'}</button>
           ${step < n ? `<button class="btn solid" data-go="${step + 1}">Next ›</button>` : `<button class="btn solid" data-go="0">Finish</button>`}</div>`;
       viewer.focus(step - 1);
+    }
+    if (hadFocus) {
+      // keep focus in the tour: on the main button (Next / Finish / Start tour)
+      (tour.querySelector('.btn.solid') || tour.querySelector('button')).focus();
     }
     if (step === 0 && k === 0) viewer.reset();
     history.replaceState(null, '', `#/site/${id}${step ? '/' + step : ''}`);

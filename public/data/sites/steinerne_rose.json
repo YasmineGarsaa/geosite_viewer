@@ -5,12 +5,13 @@
   "country": "Germany",
   "region": "Saalburg-Ebersdorf, Thuringia",
   "location": {
-    "lat": 50.5,
-    "lon": 11.71,
-    "note": "Approximate: about 700 m north of Kloster, Saalburg-Ebersdorf – verify"
+    "lat": 50.5208,
+    "lon": 11.7347,
+    "note": "Steinerne Rose natural monument (Wikipedia and Wikimedia Commons, 18 Dec 2026)"
   },
   "protection": [
-    "Natural monument (Naturdenkmal)"
+    "Natural monument (Naturdenkmal)",
+    "Thuringian Slate Mountains / Upper Saale Nature Park"
   ],
   "site_type": "pillow lava",
   "geology": {
@@ -39,6 +40,8 @@
     "note": "Model has no real-world scale (about 2 cm across in the file)",
     "format": "glTF 2.0 binary, Meshopt + WebP",
     "file_size_mb": 8.4,
+    "preview": "models/preview/steinerne_rose.glb",
+    "preview_size_mb": 2.3,
     "units": null,
     "size_m": null,
     "measurable": false,
@@ -85,10 +88,28 @@
       "position_check": "placed by hand"
     }
   ],
+  "photos": [
+    {
+      "file": "photos/steinerne_rose_1.jpg",
+      "caption": "The 'rose': lava pillows with onion-like layers",
+      "author": "Lapplaender",
+      "license": "CC BY-SA 2.0 de",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/de/",
+      "source": "https://commons.wikimedia.org/wiki/File:Steinerne_Rose.jpg"
+    },
+    {
+      "file": "photos/steinerne_rose_2.jpg",
+      "caption": "The Steinerne Rose in 1975",
+      "author": "Jörg Blobelt",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:19750526300UR_Kloster_(Saalburg)_Steinerne_Rose.jpg"
+    }
+  ],
   "status": {
-    "texts": "draft – check against sources",
-    "coordinates": "approximate – verify",
-    "updated": "2026-12-17"
+    "texts": "checked against the listed sources (not yet reviewed by a geologist)",
+    "coordinates": "checked (see location note)",
+    "updated": "2026-12-18"
   },
   "reserve": false
 }

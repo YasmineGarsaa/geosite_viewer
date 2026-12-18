@@ -5,9 +5,9 @@
   "country": "United Kingdom",
   "region": "Pembrokeshire, Wales",
   "location": {
-    "lat": 51.782,
-    "lon": -5.104,
-    "note": "Approximate: north end of Broad Haven beach – verify"
+    "lat": 51.787,
+    "lon": -5.1045,
+    "note": "North end of Broad Haven beach, near Den's Door and Sleek Stone (checked in OpenStreetMap, 18 Dec 2026)"
   },
   "protection": [
     "Geological Society: one of the '100 Great Geosites'",
@@ -39,6 +39,8 @@
     "method": "Photogrammetry (Agisoft PhotoScan)",
     "format": "glTF 2.0 binary, Meshopt + WebP",
     "file_size_mb": 12.3,
+    "preview": "models/preview/broadhaven_folds.glb",
+    "preview_size_mb": 1.7,
     "units": "m",
     "size_m": [
       75.04,
@@ -89,10 +91,28 @@
       "position_check": "placed by hand"
     }
   ],
+  "photos": [
+    {
+      "file": "photos/broadhaven_folds_1.jpg",
+      "caption": "Rock stacks on the beach at Broad Haven",
+      "author": "Wici Rhuthun 1",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Broad_Haven_13.JPG"
+    },
+    {
+      "file": "photos/broadhaven_folds_2.jpg",
+      "caption": "Broad Haven beach at low tide",
+      "author": "Wici Rhuthun 1",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Broad_Haven_19.JPG"
+    }
+  ],
   "status": {
-    "texts": "draft – check against sources",
-    "coordinates": "approximate – verify",
-    "updated": "2026-12-17"
+    "texts": "checked against the listed sources (not yet reviewed by a geologist)",
+    "coordinates": "checked (see location note)",
+    "updated": "2026-12-18"
   },
   "reserve": false
 }

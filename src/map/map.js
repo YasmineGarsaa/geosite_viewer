@@ -12,7 +12,7 @@ export function mapPage(root, sites) {
   root.innerHTML = `
     <h1>Map</h1>
     <p class="legend"><span class="pin hu small"></span> Hungary <span class="pin small"></span> other countries
-      <span class="muted">· locations are approximate</span></p>
+      <span class="muted">· pins show the site or the nearest access point</span></p>
     <div class="bigmap"><div id="map"></div><div class="sheet" hidden></div></div>`;
   const map = L.map(root.querySelector('#map'), { scrollWheelZoom: true });
   L.tileLayer(TILES, { maxZoom: 18, attribution: ATTR }).addTo(map);

@@ -1,0 +1,12 @@
+# Progressive loading test, 18 Dec 2026. Production build served locally by a speed-limited server (scratch slow_server.py),
+# Chrome on the development laptop, empty cache (new origin per speed). first_view = preview (or full model if no preview)
+# is visible and can be turned; full = full-detail model swapped in. Times in seconds.
+site,preview_mb,full_mb,first_view_20mbit,full_20mbit,first_view_2.5mbit,full_2.5mbit
+baradla_dragonhead,0.8,4.4,0.41,3.06,2.54,18.06
+tohonya_niche,1.2,7.8,0.69,5.13,4.07,30.32
+csevi_shelter,0.7,4.9,0.45,3.47,2.38,19.79
+kisgerecse_wall,none,8.8,4.98,4.98,30.63,30.63
+broadhaven_folds,1.7,12.3,0.90,7.73,5.80,47.19
+lesvos_olympus,1.4,13.1,0.72,7.83,4.53,48.66
+steinerne_rose,2.3,8.4,1.17,5.96,7.54,36.67
+teufelstisch,0.7,4.2,0.43,3.09,2.49,17.07

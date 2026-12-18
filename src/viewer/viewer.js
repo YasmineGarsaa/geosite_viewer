@@ -9,6 +9,15 @@ import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer
 
 const rad = d => d * Math.PI / 180;
 
+/** Free the GPU memory of a loaded model (geometry, materials, textures). */
+function disposeTree(root) {
+  root.traverse(o => {
+    if (o.geometry) o.geometry.dispose();
+    const mats = o.material ? [].concat(o.material) : [];
+    mats.forEach(m => { Object.values(m).forEach(v => v && v.isTexture && v.dispose()); m.dispose(); });
+  });
+}
+
 export class GeoViewer {
   constructor(el, { onMarker, onMeasure } = {}) {
     this.el = el;
@@ -63,17 +72,36 @@ export class GeoViewer {
     this.camera.updateProjectionMatrix();
   }
 
-  /** Load the model of a site (site JSON object). onProgress(loadedBytes, totalBytes). */
-  load(site, onProgress = () => {}) {
+  /**
+   * Load the model of a site (site JSON object).
+   * If the site has a small preview model, it is shown first (onPreview), then the full model is loaded
+   * in the background and swapped in without moving the camera. Resolves when the full model is shown.
+   * onProgress(stage, loadedBytes, totalBytes) with stage 'preview' or 'full'.
+   */
+  async load(site, { onProgress = () => {}, onPreview = () => {} } = {}) {
     this.site = site;
-    return new Promise((resolve, reject) => {
-      new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load(site.model.file, gltf => {
-        this.model = gltf.scene;
+    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+    const get = (url, stage) => new Promise((resolve, reject) =>
+      loader.load(url, g => resolve(g.scene), e => onProgress(stage, e.loaded, e.total), reject));
+
+    if (site.model.preview) {
+      try {
+        this.model = await get(site.model.preview, 'preview');
+        if (this.disposed) return;
+        this.detail = 'preview';
         this.scene.add(this.model);
         this.setup();
-        resolve();
-      }, e => onProgress(e.loaded, e.total), reject);
-    });
+        onPreview();
+      } catch (e) { console.warn('preview failed, loading full model', e); }
+    }
+    const full = await get(site.model.file, 'full');
+    if (this.disposed) { disposeTree(full); return; }
+    if (this.model) { this.scene.remove(this.model); disposeTree(this.model); }
+    this.model = full;
+    this.scene.add(full);
+    if (this.detail !== 'preview') this.setup();   // no preview: first time the camera is set up
+    this.detail = 'full';
+    this.scheduleOcclusion();
   }
 
   setup() {
@@ -192,7 +220,7 @@ export class GeoViewer {
   }
 
   click(e) {
-    if (!this.measureOn || !this.model) return;
+    if (!this.measureOn || this.detail !== 'full') return;   // measure only on the full-detail model
     const r = this.renderer.domElement.getBoundingClientRect();
     const ray = new THREE.Raycaster();
     ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), this.camera);
@@ -231,16 +259,13 @@ export class GeoViewer {
   }
 
   dispose() {
+    this.disposed = true;
     clearTimeout(this.occTimer);
     this.renderer.setAnimationLoop(null);
     this.ro.disconnect();
     this.controls.dispose();
     this.clearMeasure();
-    this.scene.traverse(o => {
-      if (o.geometry) o.geometry.dispose();
-      const mats = o.material ? [].concat(o.material) : [];
-      mats.forEach(m => { Object.values(m).forEach(v => v && v.isTexture && v.dispose()); m.dispose(); });
-    });
+    disposeTree(this.scene);
     this.markers.forEach(m => m.element.remove());
     this.renderer.dispose();
     this.renderer.forceContextLoss();

@@ -5,9 +5,9 @@
   "country": "Hungary",
   "region": "Aggtelek Karst, Borsod-Abaúj-Zemplén",
   "location": {
-    "lat": 48.471,
-    "lon": 20.497,
-    "note": "Approximate: Aggtelek entrance of Baradla Cave – verify"
+    "lat": 48.4718,
+    "lon": 20.5372,
+    "note": "Vörös-tó entrance of Baradla Cave, where the tour that passes the Dragon's Head starts; the formation itself is inside the cave (checked in OpenStreetMap, 18 Dec 2026)"
   },
   "protection": [
     "UNESCO World Heritage: Caves of Aggtelek Karst and Slovak Karst (1995)",
@@ -19,7 +19,7 @@
     "age": "Host limestone: Middle Triassic (Ladinian), about 230 million years",
     "process": "Dripstone grows where water rich in dissolved calcium carbonate drips into the cave, releases carbon dioxide and leaves a thin layer of calcite behind – layer by layer, over thousands of years."
   },
-  "text_public": "Deep inside Baradla Cave, dripping water has built a rock that looks like a dragon's head. Baradla is one of the longest caves of the Aggtelek Karst (about 25 km in Hungary) and continues into Slovakia as Domica Cave. Together they are a UNESCO World Heritage site.",
+  "text_public": "Deep inside Baradla Cave, dripping water has built a rock that looks like a dragon's head. Baradla continues into Slovakia as Domica Cave; together they are more than 25 km long and part of a UNESCO World Heritage site. The Dragon's Head is seen on the tour from the Vörös-tó entrance.",
   "text_student": "The cave is dissolved in Middle Triassic Wetterstein-type lagoon limestone. Speleothems such as this composite stalagmite form by calcite precipitation when CO2 degasses from drip water. Shapes like the 'Dragon's Head' result from changing drip points and flow over time.",
   "credit": {
     "author": "Országos Barlangnyilvántartás (Hungarian national cave registry)",
@@ -32,7 +32,8 @@
   "sources": [
     "https://en.wikipedia.org/wiki/Baradla_cave",
     "https://www.mindat.org/loc-67276.html",
-    "https://worldheritageoutlook.iucn.org/node/1066"
+    "https://worldheritageoutlook.iucn.org/node/1066",
+    "https://anp.hu/content/images/az-aggteleki-karszt-barlangjai-leporello-bQyLWHBSa.pdf"
   ],
   "model": {
     "file": "models/baradla_dragonhead.glb",
@@ -40,6 +41,8 @@
     "method": "Phone LiDAR scan (Scaniverse)",
     "format": "glTF 2.0 binary, Meshopt + WebP",
     "file_size_mb": 4.4,
+    "preview": "models/preview/baradla_dragonhead.glb",
+    "preview_size_mb": 0.8,
     "units": "m",
     "size_m": [
       1.87,
@@ -90,10 +93,28 @@
       "position_check": "placed by hand"
     }
   ],
+  "photos": [
+    {
+      "file": "photos/baradla_dragonhead_1.jpg",
+      "caption": "The 'Dragon's Head' dripstone in Baradla Cave",
+      "author": "Borzsák Péter",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Sarkanyfej.jpg"
+    },
+    {
+      "file": "photos/baradla_dragonhead_2.jpg",
+      "caption": "Another view of the Dragon's Head",
+      "author": "Torma József",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:S%C3%A1rk%C3%A1nyfej_-_panoramio.jpg"
+    }
+  ],
   "status": {
-    "texts": "draft – check against sources",
-    "coordinates": "approximate – verify",
-    "updated": "2026-12-17"
+    "texts": "checked against the listed sources (not yet reviewed by a geologist)",
+    "coordinates": "checked (see location note)",
+    "updated": "2026-12-18"
   },
   "reserve": false
 }

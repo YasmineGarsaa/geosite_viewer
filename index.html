@@ -7,9 +7,10 @@
   <title>Geosite Viewer</title>
 </head>
 <body>
+  <a class="skip" href="#/">Skip to content</a>
   <header class="top">
     <a class="brand" href="#/"><span class="logo" aria-hidden="true"></span>Geosite Viewer</a>
-    <button class="burger" aria-label="Menu">☰</button>
+    <button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
     <nav class="nav">
       <a href="#/" data-page="home">Home</a>
       <a href="#/sites" data-page="sites">Geosites</a>
@@ -17,7 +18,7 @@
       <a href="#/about" data-page="about">About</a>
     </nav>
   </header>
-  <main id="app"></main>
+  <main id="app" tabindex="-1"></main>
   <footer class="foot">Prototype · thesis project · 3D models CC BY 4.0 (credits on each site page) · map © OpenStreetMap contributors</footer>
   <script type="module" src="/src/main.js"></script>
 </body>

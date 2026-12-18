@@ -5,9 +5,9 @@
     "country": "Hungary",
     "region": "Aggtelek Karst, Borsod-Abaúj-Zemplén",
     "location": {
-      "lat": 48.471,
-      "lon": 20.497,
-      "note": "Approximate: Aggtelek entrance of Baradla Cave – verify"
+      "lat": 48.4718,
+      "lon": 20.5372,
+      "note": "Vörös-tó entrance of Baradla Cave, where the tour that passes the Dragon's Head starts; the formation itself is inside the cave (checked in OpenStreetMap, 18 Dec 2026)"
     },
     "site_type": "cave / dripstone",
     "reserve": false,
@@ -24,9 +24,9 @@
     "country": "Hungary",
     "region": "Aggtelek Karst (near Jósvafő), Borsod-Abaúj-Zemplén",
     "location": {
-      "lat": 48.484,
-      "lon": 20.553,
-      "note": "Approximate: Jósvafő area – verify exact niche position"
+      "lat": 48.4901,
+      "lon": 20.5479,
+      "note": "Tohonya Gorge, stop 7 of the Tohonya–Kuriszlán trail; exact position of the niche in the gorge not known (checked in OpenStreetMap, 18 Dec 2026)"
     },
     "site_type": "karst landform / rock niche",
     "reserve": false,
@@ -41,16 +41,16 @@
     "id": "csevi_shelter",
     "name": "Csévi Cliffs rock shelter",
     "country": "Hungary",
-    "region": "Pilis Mountains (Piliscsév), Komárom-Esztergom",
+    "region": "Pilis Mountains (above Piliscsév), Komárom-Esztergom",
     "location": {
-      "lat": 47.677,
-      "lon": 18.818,
-      "note": "Approximate: Csévi Cliffs near Piliscsév – verify"
+      "lat": 47.6996,
+      "lon": 18.8453,
+      "note": "Csévi Cliffs, north-west side of Pilis peak (checked in OpenStreetMap, 18 Dec 2026)"
     },
     "site_type": "rock shelter / cliff",
     "reserve": false,
     "rock": "Limestone (Dachstein Limestone reported for the Csévi Cliffs section)",
-    "age": "Late Triassic (to verify for this exact spot)",
+    "age": "Late Triassic, about 210 million years",
     "rock_group": "Limestone",
     "era": "Mesozoic",
     "model_mb": 4.9,
@@ -62,14 +62,14 @@
     "country": "Hungary",
     "region": "Gerecse Mountains, Komárom-Esztergom",
     "location": {
-      "lat": 47.69,
-      "lon": 18.52,
-      "note": "Approximate: Kis-Gerecse – verify"
+      "lat": 47.6893,
+      "lon": 18.4931,
+      "note": "Kis-Gerecse climbing wall in the old quarry (checked in OpenStreetMap, 18 Dec 2026)"
     },
     "site_type": "quarry wall / bedded limestone",
     "reserve": false,
     "rock": "Layered limestone",
-    "age": "Jurassic",
+    "age": "Late Triassic to Early Jurassic, about 210–180 million years (exact unit of the wall: to verify)",
     "rock_group": "Limestone",
     "era": "Mesozoic",
     "model_mb": 8.8,
@@ -81,9 +81,9 @@
     "country": "United Kingdom",
     "region": "Pembrokeshire, Wales",
     "location": {
-      "lat": 51.782,
-      "lon": -5.104,
-      "note": "Approximate: north end of Broad Haven beach – verify"
+      "lat": 51.787,
+      "lon": -5.1045,
+      "note": "North end of Broad Haven beach, near Den's Door and Sleek Stone (checked in OpenStreetMap, 18 Dec 2026)"
     },
     "site_type": "folds and thrusts in a sea cliff",
     "reserve": false,
@@ -100,9 +100,9 @@
     "country": "Greece",
     "region": "Lesvos island, North Aegean",
     "location": {
-      "lat": 39.06,
-      "lon": 26.35,
-      "note": "Approximate: Mount Olympus, Lesvos – verify"
+      "lat": 39.0724,
+      "lon": 26.3534,
+      "note": "Summit of Mount Olympus, 967 m (checked in OpenStreetMap, 18 Dec 2026)"
     },
     "site_type": "tectonic window / mountain landscape",
     "reserve": false,
@@ -119,9 +119,9 @@
     "country": "Germany",
     "region": "Saalburg-Ebersdorf, Thuringia",
     "location": {
-      "lat": 50.5,
-      "lon": 11.71,
-      "note": "Approximate: about 700 m north of Kloster, Saalburg-Ebersdorf – verify"
+      "lat": 50.5208,
+      "lon": 11.7347,
+      "note": "Steinerne Rose natural monument (Wikipedia and Wikimedia Commons, 18 Dec 2026)"
     },
     "site_type": "pillow lava",
     "reserve": false,
@@ -138,9 +138,9 @@
     "country": "Germany",
     "region": "Palatinate Forest (Hinterweidenthal), Rhineland-Palatinate",
     "location": {
-      "lat": 49.2,
-      "lon": 7.75,
-      "note": "Approximate: Hinterweidenthal – verify"
+      "lat": 49.195,
+      "lon": 7.7439,
+      "note": "Teufelstisch rock (Wikipedia and Wikimedia Commons photo positions, 18 Dec 2026)"
     },
     "site_type": "erosion landform / rock pillar",
     "reserve": false,
@@ -157,9 +157,9 @@
     "country": "Germany",
     "region": "Windeck (Rhein-Sieg district), North Rhine-Westphalia",
     "location": {
-      "lat": 50.78,
-      "lon": 7.6,
-      "note": "Approximate: west of Kuchhausen, Windeck – verify"
+      "lat": 50.7495,
+      "lon": 7.5602,
+      "note": "Blauer Stein, Windeck-Kuchhausen (checked in OpenStreetMap, 18 Dec 2026)"
     },
     "site_type": "columnar basalt / former quarry",
     "reserve": true,

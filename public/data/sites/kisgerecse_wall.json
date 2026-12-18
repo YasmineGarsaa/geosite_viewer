@@ -5,21 +5,21 @@
   "country": "Hungary",
   "region": "Gerecse Mountains, Komárom-Esztergom",
   "location": {
-    "lat": 47.69,
-    "lon": 18.52,
-    "note": "Approximate: Kis-Gerecse – verify"
+    "lat": 47.6893,
+    "lon": 18.4931,
+    "note": "Kis-Gerecse climbing wall in the old quarry (checked in OpenStreetMap, 18 Dec 2026)"
   },
   "protection": [
-    "Gerecse Landscape Protection Area (to verify)"
+    "Gerecse Landscape Protection Area"
   ],
   "site_type": "quarry wall / bedded limestone",
   "geology": {
     "rock": "Layered limestone",
-    "age": "Jurassic",
+    "age": "Late Triassic to Early Jurassic, about 210–180 million years (exact unit of the wall: to verify)",
     "process": "Limestone deposited in a sea in layers; the wall was exposed by quarrying, and blasting left fractured surfaces."
   },
-  "text_public": "This former quarry wall shows limestone laid down in layers at the bottom of a Jurassic sea. Today it is one of Hungary's best-known climbing crags – the coloured lines on the model are climbing routes.",
-  "text_student": "The Gerecse belongs to the Transdanubian Range. The Kis-Gerecse wall exposes bedded Jurassic limestone in an abandoned quarry; nearby quarries (e.g. Tardos) are known for red, ammonite-bearing Jurassic limestone. Note: climbing routes are painted onto the model texture.",
+  "text_public": "This former quarry wall shows limestone laid down in layers at the bottom of a sea, about 200 million years ago. Today it is one of Hungary's best-known climbing crags – the coloured lines on the model are climbing routes.",
+  "text_student": "The Gerecse belongs to the Transdanubian Range and consists mainly of Late Triassic Dachstein Limestone, covered in places by Jurassic beds. The Kis-Gerecse quarry is the type section of the Early Jurassic (Toarcian) Kisgerecse Marl; nearby Tardos is known for red, ammonite-bearing Jurassic limestone. Note: climbing routes are painted onto the model texture.",
   "credit": {
     "author": "Nagyteso",
     "source": "https://sketchfab.com/3d-models/ff21f9e32359409e8085bbe34779fbcf",
@@ -89,10 +89,11 @@
       "position_check": "placed by hand"
     }
   ],
+  "photos": [],
   "status": {
-    "texts": "draft – check against sources",
-    "coordinates": "approximate – verify",
-    "updated": "2026-12-17"
+    "texts": "checked against the listed sources (not yet reviewed by a geologist)",
+    "coordinates": "checked (see location note)",
+    "updated": "2026-12-18"
   },
   "reserve": false
 }
