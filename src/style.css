@@ -143,9 +143,20 @@ main { max-width: 1240px; margin: 0 auto; padding: 16px 20px 40px; min-height: c
 
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1f2a2e; color: #fff; padding: 8px 18px; border-radius: 999px; z-index: 2000; max-width: 90vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+/* open your own model */
+.lead { color: var(--muted); max-width: 760px; }
+.dropzone { border: 2px dashed var(--line); border-radius: 12px; background: var(--panel); padding: 42px 20px; text-align: center; cursor: pointer; margin: 14px 0 22px; }
+.dropzone:hover, .dropzone.over { border-color: var(--accent); background: var(--accent-2); }
+.dropzone b { font-size: 1.1rem; }
+.dropzone p { margin: 10px auto 0; max-width: 520px; }
+.own { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 20px; margin-bottom: 22px; }
+.own[hidden] { display: none; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-weight: 600; margin: 10px 0 4px; cursor: pointer; }
+.check input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--accent); }
+
 /* tablet / phone */
 @media (max-width: 900px) {
-  .site { grid-template-columns: 1fr; }
+  .site, .own { grid-template-columns: 1fr; }
   .hero { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr 1fr; }
 }

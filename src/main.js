@@ -15,7 +15,8 @@ function aboutPage(root) {
       <h2>How to use it</h2>
       <ul><li>Drag to turn the model, scroll or pinch to zoom, right-drag or two fingers to move.</li>
           <li>Numbered points explain what you see; use <b>Start tour</b> or the arrow keys.</li>
-          <li>The ruler measures distances on models that have a real scale.</li></ul>
+          <li>The ruler measures distances on models that have a real scale.</li>
+          <li><a href="#/open">Open your own model</a> views a .glb file from your computer with the same tools; the file is not uploaded.</li></ul>
       <h2>Data and licences</h2>
       <p>All 3D models are published on Sketchfab under the Creative Commons Attribution licence (CC BY 4.0)
          and were compressed for the web without changing their shape. Map data © OpenStreetMap contributors.</p>
@@ -35,6 +36,7 @@ async function route() {
   if (page === 'sites') cataloguePage(root, sites);
   else if (page === 'map') cleanup = (await import('./map/map.js')).mapPage(root, sites);   // Leaflet loads only when needed
   else if (page === 'about') aboutPage(root);
+  else if (page === 'open') cleanup = (await import('./viewer/openPage.js')).openPage(root);   // view your own file (nothing is uploaded)
   else if (page === 'site' && id) cleanup = await (await import('./viewer/sitePage.js')).sitePage(root, id, +step || 0);   // three.js loads only when needed
   else homePage(root, sites);
   const h1 = root.querySelector('h1');

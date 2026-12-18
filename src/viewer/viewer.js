@@ -5,9 +5,15 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
 const rad = d => d * Math.PI / 180;
+
+// Draco-compressed files (common in photogrammetry exports): three.js brings its own decoder files,
+// which are only downloaded when a model actually uses Draco.
+let draco = null;
+const dracoLoader = () => draco || (draco = new DRACOLoader());
 
 /** Free the GPU memory of a loaded model (geometry, materials, textures). */
 function disposeTree(root) {
@@ -80,7 +86,7 @@ export class GeoViewer {
    */
   async load(site, { onProgress = () => {}, onPreview = () => {} } = {}) {
     this.site = site;
-    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setDRACOLoader(dracoLoader());
     const get = (url, stage) => new Promise((resolve, reject) =>
       loader.load(url, g => resolve(g.scene), e => onProgress(stage, e.loaded, e.total), reject));
 
@@ -117,8 +123,18 @@ export class GeoViewer {
     this.camera.position.copy(this.home.pos);
     this.controls.target.copy(this.home.target);
     this.controls.update();
-    this.site.annotations.forEach((a, i) => this.addMarker(a, i));
+    (this.site.annotations || []).forEach((a, i) => this.addMarker(a, i));
     this.scheduleOcclusion();
+  }
+
+  /** Size of the model's bounding box [x, y, z] in model units. */
+  size() { return new THREE.Box3().setFromObject(this.model).getSize(new THREE.Vector3()).toArray(); }
+
+  /** Number of triangles in the model. */
+  triangles() {
+    let n = 0;
+    this.model.traverse(o => { if (o.isMesh) n += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; });
+    return Math.round(n);
   }
 
   /** Camera distance at which the whole model fits the view (works for portrait phones too). */
