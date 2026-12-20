@@ -323,6 +323,19 @@ MANUAL = {
     "teufelstisch":       {1: [4.5515, 3.9398, 7.3962], 2: [2.5031, -1.2845, 6.1589], 3: [2.0289, -4.255, 6.9894]},
     "blauer_stein":       {1: [3.129, 13.5442, -5.4695], 2: [17.9914, 11.1322, -11.2306], 3: [-9.1592, 9.1091, -4.3439]},
 }
+# Tour viewpoint per point: [dx, dy, dz, distance as share of the model radius], direction from the point to the camera.
+# Found with viewer.findView() from the starting view so that the rock does not hide the point (see docs/add-a-geosite.md, step 5).
+ANN_VIEWS = {
+    "baradla_dragonhead": {1: [0, 0.174, -0.985, 0.9], 2: [0, 0.174, -0.985, 0.9], 3: [0, 0.174, -0.985, 0.9]},
+    "tohonya_niche":      {1: [0.966, 0.259, 0, 0.9], 2: [0.966, 0.259, 0, 0.9], 3: [0.966, 0.259, 0, 0.9]},
+    "csevi_shelter":      {1: [-0.856, 0.149, 0.494, 0.9], 2: [-0.856, 0.149, 0.494, 0.9], 3: [-0.494, 0.149, 0.856, 0.9]},
+    "kisgerecse_wall":    {1: [0, 0.149, 0.989, 0.9], 2: [0, 0.149, 0.989, 0.9], 3: [0, 0.149, 0.989, 0.9]},
+    "broadhaven_folds":   {1: [0.492, 0.174, 0.853, 0.9], 2: [0, 0.174, 0.985, 0.9], 3: [0, 0.174, 0.985, 0.9]},
+    "lesvos_olympus":     {1: [0, 0.5, 0.866, 0.9], 2: [0, 0.5, 0.866, 0.9], 3: [0, 0.5, 0.866, 0.9]},
+    "steinerne_rose":     {1: [0, 0.174, 0.985, 0.9], 2: [0, 0.174, 0.985, 0.9], 3: [0, 0.174, 0.985, 0.9]},
+    "teufelstisch":       {1: [0, 0.174, 0.985, 0.9], 2: [0, 0.174, 0.985, 0.9], 3: [0, 0.174, 0.985, 0.9]},
+    "blauer_stein":       {1: [0, 0.259, 0.966, 0.9], 2: [0, 0.259, 0.966, 0.9], 3: [0, 0.259, 0.966, 0.9]},
+}
 # Interpretations that a geologist should confirm (site id -> annotation numbers)
 UNCERTAIN = {"broadhaven_folds": {2}}
 
@@ -372,6 +385,7 @@ def build(site):
         manual = MANUAL.get(site["id"], {}).get(i)
         p = manual if manual is not None else anchor(v, where)
         anns.append(dict(id=i, title=title, text=text, position=[round(float(x), 4) for x in p],
+                         **({"view": ANN_VIEWS[site["id"]][i]} if i in ANN_VIEWS.get(site["id"], {}) else {}),
                          position_check=("placed by hand – interpretation to be confirmed by a geologist"
                                          if i in UNCERTAIN.get(site["id"], set()) else "placed by hand")
                          if manual is not None else f"auto-placed ({where}) – adjust in viewer"))

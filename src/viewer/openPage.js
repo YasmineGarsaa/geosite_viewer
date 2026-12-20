@@ -1,6 +1,5 @@
 // "Open your own model": view a 3D file from your own computer with the same viewer and tools.
 // The file is read in the browser only (object URL) – nothing is uploaded, so no server is needed.
-import { GeoViewer } from './viewer.js';
 import { esc, toast } from '../components/ui.js';
 
 const MAX_MB = 300;   // larger files usually crash phone and laptop browsers
@@ -77,6 +76,7 @@ export function openPage(root) {
     if (!vEl.querySelector('.loading')) vEl.insertAdjacentHTML('afterbegin', '<div class="loading"><div class="loading-box"><div class="bar"><i></i></div><span>Opening model…</span></div></div>');
     vEl.classList.remove('ready');
     url = URL.createObjectURL(file);
+    const { GeoViewer } = await import('./viewer.js');   // three.js loads only when a file is opened
     viewer = new GeoViewer(vEl.querySelector('.stage'), {
       onMeasure: m => { mbar.querySelector('span').textContent = m ? 'Click a new point to measure again.' : 'Now click the second point.'; },
     });

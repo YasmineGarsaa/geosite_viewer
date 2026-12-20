@@ -1,0 +1,20 @@
+# Time to draw one frame of each model while the camera turns once around it (60 frames, forced to finish with readPixels).
+# Laptop (Windows 11, Chrome), viewer 1012x606 px, built app on a local server, 20 Dec 2026. 16.7 ms = 60 frames per second.
+# Values vary between runs by a few ms on this laptop; Teufelstisch was repeated because the first run had outliers.
+site,version,triangles,median_ms,slowest_5pct_ms
+baradla_dragonhead,full,621933,4.1,6.4
+baradla_dragonhead,mobile,310965,6.7,8.4
+tohonya_niche,full,874162,7.2,13.5
+tohonya_niche,mobile,437080,3.7,6.1
+csevi_shelter,full,532934,2.4,5.9
+csevi_shelter,mobile,266467,7.8,9.9
+kisgerecse_wall,full,324191,8.4,10.8
+kisgerecse_wall,mobile,162031,5.5,7.7
+broadhaven_folds,full,914638,6.2,9.1
+broadhaven_folds,mobile,457307,5.0,9.4
+lesvos_olympus,full,1587075,6.8,13.3
+lesvos_olympus,mobile,793534,10.3,13.4
+steinerne_rose,full,486512,6.3,8.9
+steinerne_rose,mobile,243266,5.7,7.5
+teufelstisch,full,261572,2.5,3.2
+teufelstisch,mobile,130783,4.7,20.5

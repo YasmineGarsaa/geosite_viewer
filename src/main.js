@@ -1,10 +1,11 @@
 // Geosite Viewer – entry point: loads the site index and switches pages by the address (#/...).
 import './style.css';
+import { listSites } from './data/store.js';
 import { homePage, cataloguePage } from './catalogue/catalogue.js';
 import { esc } from './components/ui.js';
 
 const root = document.getElementById('app');
-let sites = [], cleanup = null;
+let sites = [], cleanup = null, routeId = 0;
 
 function aboutPage(root) {
   root.innerHTML = `
@@ -27,6 +28,9 @@ function aboutPage(root) {
 
 async function route() {
   if (cleanup) { cleanup(); cleanup = null; }
+  const id_ = ++routeId;
+  // a page that finishes loading after the user has already moved on is closed at once
+  const keep = fn => { if (id_ === routeId) cleanup = fn; else fn?.(); };
   const [page, id, step] = location.hash.replace(/^#\/?/, '').split('/');
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.page === (page === 'site' ? 'sites' : page || 'home')));
   document.body.classList.remove('menu-open');
@@ -34,11 +38,12 @@ async function route() {
   document.body.dataset.page = page || 'home';
   scrollTo(0, 0);
   if (page === 'sites') cataloguePage(root, sites);
-  else if (page === 'map') cleanup = (await import('./map/map.js')).mapPage(root, sites);   // Leaflet loads only when needed
+  else if (page === 'map') { const m = await import('./map/map.js'); if (id_ === routeId) keep(m.mapPage(root, sites)); }   // Leaflet loads only when needed
   else if (page === 'about') aboutPage(root);
-  else if (page === 'open') cleanup = (await import('./viewer/openPage.js')).openPage(root);   // view your own file (nothing is uploaded)
-  else if (page === 'site' && id) cleanup = await (await import('./viewer/sitePage.js')).sitePage(root, id, +step || 0);   // three.js loads only when needed
+  else if (page === 'open') { const m = await import('./viewer/openPage.js'); if (id_ === routeId) keep(m.openPage(root)); }   // view your own file (nothing is uploaded)
+  else if (page === 'site' && id) { const m = await import('./viewer/sitePage.js'); if (id_ === routeId) keep(await m.sitePage(root, id, step || '', () => id_ === routeId)); }   // three.js loads only when needed
   else homePage(root, sites);
+  if (id_ !== routeId) return;
   const h1 = root.querySelector('h1');
   document.title = h1 && page ? `${h1.childNodes[0].textContent.trim()} – Geosite Viewer` : 'Geosite Viewer';
 }
@@ -48,7 +53,7 @@ burger.addEventListener('click', () => burger.setAttribute('aria-expanded', docu
 // skip link: move keyboard focus to the page content (the address bar's #… is used for page switching)
 document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); root.focus(); });
 
-fetch('data/sites.json').then(r => r.json()).then(all => {
+listSites().then(all => {
   sites = all.filter(s => !s.reserve);
   addEventListener('hashchange', route);
   route();

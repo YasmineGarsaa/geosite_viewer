@@ -24,19 +24,11 @@ function disposeTree(root) {
   });
 }
 
-/**
- * Which version of a model to load as the main model: 'mobile' on phones and tablets (touch screen as the main
- * pointer, or little memory), 'full' on computers. Can be forced with ?detail=full or ?detail=mobile in the address.
- */
-export function chooseDetail(model) {
-  const forced = new URLSearchParams(location.search).get('detail');
-  if (!model.mobile) return 'full';
-  if (forced === 'full' || forced === 'mobile') return forced;
-  return matchMedia('(pointer: coarse)').matches || (navigator.deviceMemory && navigator.deviceMemory <= 4) ? 'mobile' : 'full';
-}
+import { chooseDetail } from './detail.js';
+export { chooseDetail };
 
 export class GeoViewer {
-  constructor(el, { onMarker, onMeasure } = {}) {
+  constructor(el, { onMarker, onMeasure, onContextLost } = {}) {
     this.el = el;
     this.onMarker = onMarker || (() => {});
     this.onMeasure = onMeasure || (() => {});
@@ -48,6 +40,8 @@ export class GeoViewer {
     this.renderer = new THREE.WebGLRenderer({ antialias: true });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     this.renderer.domElement.className = 'gl';
+    // phones can drop the 3D drawing when they run out of graphics memory: tell the page instead of showing a frozen model
+    this.renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); onContextLost?.(); });
     el.appendChild(this.renderer.domElement);
     this.labels = new CSS2DRenderer();
     this.labels.domElement.className = 'labels';
@@ -63,7 +57,7 @@ export class GeoViewer {
     this.camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000);
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = true;
-    this.controls.addEventListener('start', () => { this.tween = null; this.el.classList.add('used'); });
+    this.controls.addEventListener('start', () => { this.tween = null; this.moved = true; this.el.classList.add('used'); });
     this.controls.addEventListener('end', () => this.scheduleOcclusion());
 
     // a click (not a drag) on the model is used by the measure tool
@@ -183,19 +177,71 @@ export class GeoViewer {
     this.markers.forEach(m => { m.visible = on; });
   }
 
-  /** Fly to annotation i, keeping the current viewing direction. */
+  /**
+   * Fly to annotation i. Uses the viewpoint stored with the point (annotation.view = [dx, dy, dz, distance], found in
+   * advance with findView so that the rock does not hide the point); without one, keeps the current viewing direction.
+   */
   focus(i) {
     if (!this.model) return;
-    const p = new THREE.Vector3().fromArray(this.site.annotations[i].position);
+    const a = this.site.annotations[i];
+    const p = new THREE.Vector3().fromArray(a.position);
+    if (a.view) {
+      const d = new THREE.Vector3(a.view[0], a.view[1], a.view[2]).normalize();
+      this.flyTo({ pos: p.clone().addScaledVector(d, this.radius * a.view[3]), target: p });
+      return;
+    }
     const dir = this.camera.position.clone().sub(this.controls.target).normalize();
-    // keep the camera above the ground-ish: never look from below the point
-    if (dir.y < 0.1) { dir.y = 0.15; dir.normalize(); }
+    if (dir.y < 0.1) { dir.y = 0.15; dir.normalize(); }   // never look from below the point
     this.flyTo({ pos: p.clone().addScaledVector(dir, this.radius * 0.9), target: p });
+  }
+
+  /**
+   * Authoring tool (slow: many ray tests): find a viewpoint from which point i is not hidden by the model,
+   * starting from direction fromDir and turning around the point, then coming closer.
+   * Prefers viewpoints that stay clear when the camera drifts a little. Returns [dx, dy, dz, distance] for annotation.view.
+   */
+  findView(i, fromDir) {
+    const p = new THREE.Vector3().fromArray(this.site.annotations[i].position);
+    const dir = fromDir.clone().normalize();
+    if (dir.y < 0.1) { dir.y = 0.15; dir.normalize(); }
+    const up = new THREE.Vector3(0, 1, 0);
+    const dirFor = (turn, lift) => { const d = dir.clone().applyAxisAngle(up, rad(turn)); d.y += lift; return d.normalize(); };
+    const posFor = (turn, lift, dist) => p.clone().addScaledVector(dirFor(turn, lift), this.radius * dist);
+    const steady = (turn, lift, dist) => [0, 8, -8].every(e => this.sees(posFor(turn + e, lift, dist), p))
+      && this.sees(posFor(turn, lift + 0.15, dist), p);
+    const cands = [];
+    for (const dist of [0.9, 0.5, 0.25])
+      for (const lift of [0, 0.5])
+        for (const turn of [0, 30, -30, 60, -60, 90, -90, 120, -120, 150, -150, 180]) cands.push([turn, lift, dist]);
+    const pick = cands.find(c => this.sees(posFor(...c), p) && steady(...c)) || cands.find(c => this.sees(posFor(...c), p));
+    if (!pick) return null;
+    const d = dirFor(pick[0], pick[1]);
+    return [+d.x.toFixed(3), +d.y.toFixed(3), +d.z.toFixed(3), pick[2]];
   }
 
   reset() { if (this.home) this.flyTo(this.home); }
 
+  /** The current view as 6 numbers (camera and target, relative to the model's centre and size), for links. */
+  getView() {
+    const rel = v => v.clone().sub(this.center).divideScalar(this.radius).toArray().map(x => +x.toFixed(3));
+    return [...rel(this.camera.position), ...rel(this.controls.target)].join(',');
+  }
+
+  /** Show a view from getView(); returns false if the text is not a valid view. */
+  setView(text) {
+    const n = String(text).split(',').map(Number);
+    if (n.length !== 6 || !n.every(Number.isFinite)) return false;
+    const abs = (x, y, z) => new THREE.Vector3(x, y, z).multiplyScalar(this.radius).add(this.center);
+    this.tween = null;
+    this.camera.position.copy(abs(n[0], n[1], n[2]));
+    this.controls.target.copy(abs(n[3], n[4], n[5]));
+    this.controls.update();
+    this.scheduleOcclusion();
+    return true;
+  }
+
   flyTo({ pos, target }, ms = 900) {
+    this.moved = false;   // the view is a tour point or the start view again
     this.tween = {
       t0: performance.now(), ms,
       p0: this.camera.position.clone(), p1: pos.clone(),
@@ -204,6 +250,13 @@ export class GeoViewer {
   }
 
   frame(now) {
+    // frame rate, counted per second (shown with ?timing=1); 'lowest' ignores the first 3 s after the model appears
+    const f = this.fps || (this.fps = { n: 0, t0: now, now: 0, low: Infinity, since: now });
+    f.n++;
+    if (now - f.t0 >= 1000) {
+      f.now = Math.round(f.n * 1000 / (now - f.t0)); f.n = 0; f.t0 = now;
+      if (now - f.since > 3000) f.low = Math.min(f.low, f.now);
+    }
     if (this.tween) {
       const tw = this.tween;
       const k = Math.min(1, (now - tw.t0) / tw.ms), s = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
@@ -216,20 +269,20 @@ export class GeoViewer {
     this.labels.render(this.scene, this.camera);
   }
 
+  /** True if nothing of the model lies between the camera position pos and the point p. */
+  sees(pos, p) {
+    const d = pos.distanceTo(p);
+    const ray = new THREE.Raycaster(pos, p.clone().sub(pos).normalize(), 0, d);
+    const hit = ray.intersectObject(this.model, true)[0];
+    return !hit || hit.distance > d - this.radius * 0.03;
+  }
+
   /** Dim markers that are hidden behind the rock. Runs once the camera has stopped. */
   scheduleOcclusion() {
     clearTimeout(this.occTimer);
     this.occTimer = setTimeout(() => {
       if (!this.model) return;
-      const ray = new THREE.Raycaster();
-      const cam = this.camera.position;
-      for (const m of this.markers) {
-        const d = cam.distanceTo(m.position);
-        ray.set(cam, m.position.clone().sub(cam).normalize());
-        ray.far = d;
-        const hit = ray.intersectObject(this.model, true)[0];
-        m.element.classList.toggle('behind', !!hit && hit.distance < d - this.radius * 0.03);
-      }
+      for (const m of this.markers) m.element.classList.toggle('behind', !this.sees(this.camera.position, m.position));
     }, 150);
   }
 

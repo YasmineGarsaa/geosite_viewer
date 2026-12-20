@@ -127,6 +127,12 @@ Open http://127.0.0.1:8766/platform_tests/testbench/threejs.html?model=geo:my_si
 - Copy the three points into `MANUAL` in `make_site_json.py`:
   `"my_site": {1: [x, y, z], 2: [...], 3: [...]},`
 - If a point is your own interpretation, add it to `UNCERTAIN`, so it is flagged for a geologist.
+- **Tour viewpoints:** after step 7 (the site page must exist), open the site with the full model,
+  http://127.0.0.1:5173/?detail=full#/site/my_site, press F12 → Console and run:
+  `copy(JSON.stringify([0, 1, 2].map(i => __viewer.findView(i, __viewer.home.pos.clone().sub(__viewer.home.target)))))`
+  This finds, for each point, a direction from which the rock does not hide it (takes a few seconds) and copies
+  the result. Paste it into `ANN_VIEWS` in `make_site_json.py` as `"my_site": {1: [...], 2: [...], 3: [...]},`
+  and run step 7 again. Without it, the tour keeps the current viewing direction, and a point can end up hidden.
 - Note from which side the model looks best and set `VIEWS` (azimuth 0 = front, 90 = right side,
   180 = back; elevation = how far from above).
 

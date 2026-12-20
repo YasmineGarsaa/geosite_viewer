@@ -130,7 +130,7 @@ table([
     ["N4", "Mobile", "Works on phone screens from 360 px wide; touch gestures", "User story T5"],
     ["N5", "Ease of use", "SUS score ≥ 68 (above average) in the usability study; first-time users complete core tasks without help",
      "Standard SUS benchmark"],
-    ["N6", "Accessibility", "Text alternative for each model, keyboard navigation, readable contrast (WCAG 2.1 AA basics)",
+    ["N6", "Accessibility", "Text alternative for each model, keyboard navigation, readable contrast (WCAG 2.2 AA basics)",
      "Public audience"],
     ["N7", "Correct scale", "Every model records its scale/units; measuring is disabled when unknown",
      "Tests: unscaled outcrop measured 34 m instead of ~5 m"],
@@ -153,16 +153,25 @@ table([
     ["Website", "Plain HTML, CSS, JavaScript + Vite (build tool)", "No heavy framework to learn; fast to build", "Plain files without Vite"],
     ["Site data", "One JSON file per geosite (text, geology, coordinates, licence, scale, annotations)",
      "No database or server needed; easy to edit", "–"],
-    ["Model preparation", "glTF/GLB, compressed with glTF-Transform (Meshopt + WebP textures, max 4096 px)", "Meets N1 and N3", "Blender export"],
+    ["Model preparation", "glTF/GLB, compressed with glTF-Transform (Meshopt + WebP textures). Three versions per model: full (4096 px), phone (2048 px, half the triangles), preview (1024 px, 10 %)", "Meets N1 and N3; phones load the lighter version", "Blender export"],
     ["Hosting", "GitHub Pages", "Free, linked to the existing repository, HTTPS", "Netlify (free)"],
-    ["Testing", "Chrome DevTools + our benchmark pages; phone test on a real device", "Checks N1, N2, N4", "–"],
+    ["Testing", "Chrome DevTools, Lighthouse, our benchmark pages, the app's test view (?timing=1: load times and frame rate); phone test on a real device", "Checks N1, N2, N4, N6", "–"],
 ], [2.8, 4.4, 5.6, 3.2])
 
-h("6. Status (17 December 2026)")
-bullet(" 8 geosites + 1 reserve chosen and prepared (Geosite_Selection.docx).", "Step 9 done:")
-bullet(" wireframes of home, catalogue, map and site page (Wireframes.docx).", "Step 10 done:")
-bullet(" usability study plan (Usability_Study_Plan.docx).", "Step 11 done:")
-bullet(" a first working app with all Must and Should features except photos (F5) is running locally. "
-       "Not started: point clouds (F11) and AR (F12).", "Phase 3 started:")
+h("6. Status (20 December 2026)")
+bullet(" geosites (Geosite_Selection.docx), wireframes (Wireframes.docx) and the usability study plan "
+       "(Usability_Study_Plan.docx) are done.", "Steps 9–11:")
+bullet(" the app is online on GitHub Pages with all Must and Should features. Not started: point clouds (F11) and AR (F12); "
+       "uploading (F13) stays out of scope – users can open their own model locally instead. F10 is complete: a "
+       "copied link keeps the exact view after the model was turned.", "App:")
+bullet(" first view 0.5–1.6 s and phone version 2–7 s at 10 Mbit/s (lab test); Lighthouse site page "
+       "93/100. Real phone times still to measure.", "N1 Speed:")
+bullet(" 2–10 ms per frame on a laptop for every model (limit for 60 frames/s: 16.7 ms). Phone still to measure.",
+       "N2 Smooth movement:")
+bullet(" Lighthouse accessibility 100/100 on all page types; keyboard use and screen-reader texts added.",
+       "N6 Accessibility:")
+bullet(" tested in Chrome (Edge uses the same engine); Firefox and Safari still to test.", "N10 Browsers:")
 d.save(OUT)
+from thesis_style import restyle
+restyle(OUT)
 print("written", OUT)

@@ -1,6 +1,6 @@
 // Site page: 3D viewer + guided tour + tools + information tabs (About / Geology / Data & licence).
-import { GeoViewer, chooseDetail } from './viewer.js';
-import { miniMap } from '../map/map.js';
+import { chooseDetail } from './detail.js';
+import { getSite } from '../data/store.js';
 import { esc, toast } from '../components/ui.js';
 
 const ICON = {
@@ -11,11 +11,14 @@ const ICON = {
   share: '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
 };
 
-export async function sitePage(root, id, startStep) {
+export async function sitePage(root, id, startPart, isCurrent = () => true) {
+  // the last part of the address: a tour point (2), optionally with a saved view (2@0.12,0.4,…; see viewer.getView)
+  const [stepText, startView] = String(startPart).split('@');
+  const startStep = parseInt(stepText) || 0;
   root.innerHTML = '<p class="muted">Loading…</p>';
-  const res = await fetch(`data/sites/${id}.json`);
-  if (!res.ok) { root.innerHTML = `<h1>Site not found</h1><p><a href="#/sites">Back to all geosites</a></p>`; return () => {}; }
-  const s = await res.json();
+  const s = await getSite(id);
+  if (!isCurrent()) return () => {};   // the user has already moved on
+  if (!s) { root.innerHTML = `<h1>Site not found</h1><p><a href="#/sites">Back to all geosites</a></p>`; return () => {}; }
   const n = s.annotations.length;
   const measurable = s.model.measurable;
   const version = chooseDetail(s.model);   // 'mobile' (lighter model) on phones and tablets, 'full' on computers
@@ -28,7 +31,7 @@ export async function sitePage(root, id, startStep) {
       <section class="viewer-col">
         <div class="viewer" id="viewer">
           <div class="stage" role="img" aria-label="Interactive 3D model of ${esc(s.name)}. The guided tour below describes the numbered points in text."></div>
-          <div class="loading"><img class="poster" src="images/${s.id}.jpg" alt="" onerror="this.remove()">
+          <div class="loading"><img class="poster" src="${s.poster}" alt="" onerror="this.remove()">
             <div class="loading-box"><div class="bar"><i></i></div><span>Loading 3D model…</span></div></div>
           <div class="detail-badge" hidden><span>Loading more detail…</span><div class="bar"><i></i></div></div>
           <div class="tools" role="toolbar" aria-label="Viewer tools">
@@ -88,16 +91,40 @@ export async function sitePage(root, id, startStep) {
     tabs.forEach(o => o.setAttribute('aria-selected', o === t));
     root.querySelectorAll('.tab').forEach(p => { p.hidden = p.dataset.panel !== t.dataset.tab; });
   }));
-  const cleanMap = miniMap(root.querySelector('.minimap'), s);
+  // the page is shown first; the map library and the 3D library load right after it
+  let cleanMap = () => {}, gone = false;
+  const mapEl = root.querySelector('.minimap');
+  import('../map/map.js').then(m => { if (!gone && isCurrent() && mapEl.isConnected) cleanMap = m.miniMap(mapEl, s); });
+  const { GeoViewer } = await import('./viewer.js');
+  if (!isCurrent()) { gone = true; cleanMap(); return () => {}; }
 
   // ---- viewer
   const vEl = root.querySelector('#viewer');
   const bar = vEl.querySelector('.bar i'), loadText = vEl.querySelector('.loading span');
   let step = 0;
-  const viewer = new GeoViewer(vEl.querySelector('.stage'), {
-    onMarker: i => go(i + 1),
-    onMeasure: m => { vEl.querySelector('.measure-bar span').textContent = m ? 'Click a new point to measure again.' : 'Now click the second point.'; },
-  });
+  // a message over the viewer, with a button that opens this page again (no full reload, so the app stays loaded)
+  const problem = text => {
+    vEl.querySelector('.loading, .problem')?.remove();
+    vEl.insertAdjacentHTML('beforeend', `<div class="loading problem" role="alert"><img class="poster" src="${s.poster}" alt="" onerror="this.remove()">
+      <div class="loading-box"><span>${text}</span> <button class="btn small solid" data-t="retry">Try again</button></div></div>`);
+    vEl.querySelector('[data-t=retry]').onclick = () => dispatchEvent(new HashChangeEvent('hashchange'));
+  };
+  let viewer;
+  try {
+    viewer = new GeoViewer(vEl.querySelector('.stage'), {
+      onMarker: i => go(i + 1),
+      onMeasure: m => { vEl.querySelector('.measure-bar span').textContent = m ? 'Click a new point to measure again.' : 'Now click the second point.'; },
+      onContextLost: () => problem('The 3D view stopped, probably because the device ran low on graphics memory.'),
+    });
+  } catch (e) {
+    // no WebGL (switched off, very old device or browser): the texts, tour and photos still work
+    console.error(e);
+    viewer = { load: () => new Promise(() => {}), dispose() {}, focus() {}, reset() {}, setActive() {}, setLabels() {}, setMeasure() {} };
+    vEl.querySelector('.loading-box').innerHTML = '<span>This browser or device cannot show 3D models (WebGL is off or not supported).<br>You can still read about the site and follow the tour below.</span>';
+    vEl.querySelector('.tools').style.display = 'none';
+    viewer.noWebGL = true;
+  }
+  window.__viewer = viewer;   // for automated tests
   const t0 = performance.now();
   const badge = vEl.querySelector('.detail-badge'), badgeBar = badge.querySelector('.bar i');
   const measureBtn = vEl.querySelector('[data-t=measure]');
@@ -109,7 +136,8 @@ export async function sitePage(root, id, startStep) {
     vEl.querySelector('.loading')?.remove();
     vEl.classList.add('ready');
     window.__geoFirstViewMs = Math.round(performance.now() - t0);   // for the performance tests
-    if (startStep) go(startStep);
+    if (startView) { go(startStep, false); if (!viewer.setView(startView)) go(startStep); }   // a damaged view: normal tour point
+    else if (startStep) go(startStep);
   };
   viewer.load(s, {
     onProgress: (stage, got, total) => {
@@ -126,8 +154,13 @@ export async function sitePage(root, id, startStep) {
     showTiming();
     if (measurable) { measureBtn.disabled = false; measureBtn.title = 'Measure a distance'; }
   }).catch(e => {
-    (shown ? badge.querySelector('span') : loadText).textContent = 'The 3D model could not be loaded. Check the connection and reload the page.';
     console.error(e);
+    if (!isCurrent()) return;
+    if (shown) {   // the simpler preview is on screen, only the detailed model failed
+      badge.querySelector('span').innerHTML = 'More detail could not be loaded. <button class="linkbtn" data-t="retry">Try again</button>';
+      badge.querySelector('.bar').hidden = true;
+      badge.querySelector('[data-t=retry]').onclick = () => dispatchEvent(new HashChangeEvent('hashchange'));
+    } else problem('The 3D model could not be loaded. Check the internet connection.');
   });
 
   // ?timing=1 in the address: show load times on the page (for phone tests, where the console is hard to reach)
@@ -135,13 +168,20 @@ export async function sitePage(root, id, startStep) {
     if (!new URLSearchParams(location.search).has('timing')) return;
     const box = document.createElement('div');
     box.className = 'timing';
-    box.textContent = `First view ${(window.__geoFirstViewMs / 1000).toFixed(1)} s · ${version} model ${(window.__geoLoadMs / 1000).toFixed(1)} s (${mainMb} MB)`;
+    const load = `First view ${(window.__geoFirstViewMs / 1000).toFixed(1)} s · ${version} model ${(window.__geoLoadMs / 1000).toFixed(1)} s (${mainMb} MB)`;
     vEl.appendChild(box);
+    viewer.fps = null;   // start counting frames from the moment the main model is shown
+    const show = () => {
+      const f = viewer.fps;
+      box.textContent = load + (f && f.now ? ` · ${f.now} fps (lowest ${f.low === Infinity ? '–' : f.low})` : '');
+    };
+    show();
+    const timer = setInterval(() => { if (!box.isConnected) clearInterval(timer); else show(); }, 1000);
   }
 
   // ---- guided tour
   const tour = root.querySelector('.tour');
-  function go(k) {
+  function go(k, fly = true) {   // fly = false: only change the tour text, keep the camera
     // the tour box is redrawn below; remember whether a keyboard user was inside it
     const hadFocus = tour.contains(document.activeElement);
     step = Math.max(0, Math.min(n, k));
@@ -157,17 +197,17 @@ export async function sitePage(root, id, startStep) {
         <p>${esc(a.text)}</p>
         <div class="row"><button class="btn" data-go="${step - 1}">‹ ${step === 1 ? 'Overview' : 'Previous'}</button>
           ${step < n ? `<button class="btn solid" data-go="${step + 1}">Next ›</button>` : `<button class="btn solid" data-go="0">Finish</button>`}</div>`;
-      viewer.focus(step - 1);
+      if (fly) viewer.focus(step - 1);
     }
     if (hadFocus) {
       // keep focus in the tour: on the main button (Next / Finish / Start tour)
       (tour.querySelector('.btn.solid') || tour.querySelector('button')).focus();
     }
-    if (step === 0 && k === 0) viewer.reset();
+    if (step === 0 && k === 0 && fly) viewer.reset();
     history.replaceState(null, '', `#/site/${id}${step ? '/' + step : ''}`);
   }
   tour.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go); });
-  go(0);
+  go(viewer.noWebGL ? startStep : 0);   // without 3D a shared tour link still opens its point as text
 
   // ---- tools
   let labelsOn = true;
@@ -187,7 +227,11 @@ export async function sitePage(root, id, startStep) {
     if (t === 'measure') setMeasure(b.getAttribute('aria-pressed') !== 'true');
     if (t === 'measure-off') setMeasure(false);
     if (t === 'full') document.fullscreenElement ? document.exitFullscreen() : vEl.requestFullscreen?.();
-    if (t === 'share') navigator.clipboard?.writeText(location.href).then(() => toast('Link copied'), () => toast(location.href));
+    if (t === 'share') {
+      // after the user has turned the model, the link also keeps this exact view
+      const url = location.href.split('#')[0] + `#/site/${id}` + (viewer.moved ? `/${step}@${viewer.getView()}` : step ? `/${step}` : '');
+      navigator.clipboard?.writeText(url).then(() => toast(viewer.moved ? 'Link to this view copied' : 'Link copied'), () => toast(url));
+    }
   });
   if (!document.fullscreenEnabled) vEl.querySelector('[data-t=full]').remove();
 
@@ -199,5 +243,5 @@ export async function sitePage(root, id, startStep) {
   };
   addEventListener('keydown', onKey);
 
-  return () => { removeEventListener('keydown', onKey); viewer.dispose(); cleanMap(); };
+  return () => { gone = true; removeEventListener('keydown', onKey); viewer.dispose(); cleanMap(); };
 }

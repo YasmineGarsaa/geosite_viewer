@@ -76,4 +76,6 @@ p.add_run("Documents available on request: literature review draft, platform tes
           "requirements and tech stack, geosite selection, wireframes, usability study plan.").italic = True
 
 d.save(OUT)
+from thesis_style import restyle
+restyle(OUT)
 print("saved", OUT)

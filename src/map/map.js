@@ -36,6 +36,6 @@ export function miniMap(el, site) {
   const map = L.map(el, { zoomControl: true, scrollWheelZoom: false, attributionControl: true })
     .setView([site.location.lat, site.location.lon], 9);
   L.tileLayer(TILES, { maxZoom: 18, attribution: ATTR }).addTo(map);
-  L.marker([site.location.lat, site.location.lon], { icon: pin(site.country === 'Hungary'), alt: site.name }).addTo(map);
+  L.marker([site.location.lat, site.location.lon], { icon: pin(site.country === 'Hungary'), alt: site.name, interactive: false, keyboard: false }).addTo(map);
   return () => map.remove();
 }

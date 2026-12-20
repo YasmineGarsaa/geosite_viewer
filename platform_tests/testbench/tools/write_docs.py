@@ -124,6 +124,8 @@ def matrix():
               "measuring, geological information, a map) under our own control. model-viewer is the fallback. "
               "If LiDAR data is used, Potree's streaming format is needed. Full results: Platform_Testing_Report.docx.")
     d.save(OUT / "Platform_Comparison_Matrix.docx")
+    from thesis_style import restyle
+    restyle(OUT / "Platform_Comparison_Matrix.docx")
     print("matrix written")
 
 
@@ -196,6 +198,8 @@ def report():
     bullet(d, "Smoothness with the real data could not be measured (the browser window was in the background).")
     para(d, "Test pages, tools and all screenshots: project/platform_tests (GitHub: geosite_viewer).", size=9, italic=True)
     d.save(OUT / "Platform_Testing_Report.docx")
+    from thesis_style import restyle
+    restyle(OUT / "Platform_Testing_Report.docx")
     print("report written")
 
 
@@ -205,42 +209,64 @@ def plan():
     t = d.add_paragraph(); r = t.add_run("Thesis Action Plan — Progress and Next Steps"); r.bold = True
     r.font.size = Pt(18); r.font.color.rgb = RGBColor(0x2B, 0x6A, 0x4A)
     para(d, "Garsaa Yasmine")
-    para(d, "Updated 17 December 2026", italic=True)
+    para(d, "Updated 20 December 2026, after the supervisor's feedback", italic=True)
 
     h(d, "Status at a glance")
     table(d, [
         ["Phase", "Period", "Status"],
         ["0  Thesis proposal", "7–15 Oct 2026", "✓ Done – submitted in Neptun"],
         ["1  Literature review & platform survey", "Mid-Oct – Dec 2026", "✓ Done"],
-        ["2  Requirements, design, study planning", "17 Dec 2026 – 10 Jan 2027", "✓ Steps 7–11 done; Step 12 around 10 Jan"],
-        ["3  Implementation", "Jan – end Feb 2027", "▶ Started early – first app version runs locally"],
+        ["2  Requirements, design, study planning", "17 Dec 2026 – 10 Jan 2027", "✓ Done – supervisor answered 20 Dec"],
+        ["3  Implementation", "Jan – end Feb 2027", "▶ Mostly done early – app online, tested on a phone"],
         ["4  Usability evaluation", "March 2027", "Planned"],
-        ["5  Writing", "March – mid-April 2027", "Planned – first full draft by mid-April"],
+        ["5  Writing", "March – mid-April 2027", "▶ Started – methodology draft, literature updated"],
         ["6  Revision & submission", "Mid-April – May 2027", "Planned"],
     ], widths=[6.0, 4.6, 6.4])
 
     h(d, "Decisions taken")
     bullet(d, " Free, openly licensed data is used (CC BY models from Sketchfab for the geosites; Zenodo and USGS for the platform tests) instead of "
               "asking the supervisor for a model.", "Test data:")
-    bullet(d, " The supervisor receives a short summary of the progress; full documents only if he asks for them.",
-           "Communication:")
-    bullet(d, " three.js as main platform, model-viewer as fallback, Potree only for LiDAR.", "Platform:")
+    bullet(d, " I send each chapter on its own when it is ready (supervisor's wish, 20 Dec).", "Feedback:")
+    bullet(d, " three.js as main platform, model-viewer as fallback, Potree only for LiDAR. The supervisor agrees; "
+              "the thesis must show the comparison with explicit criteria, measured values and test conditions.",
+           "Platform:")
+    bullet(d, " users open their own model locally for now. The loading code is kept separate so a server "
+              "option can be added later; the supervisor will decide on uploads.", "Uploading:")
+
+    h(d, "Chapter schedule (agreed to send one by one)")
+    table(d, [
+        ["Chapter", "Send to supervisor", "What is still needed"],
+        ["3  Methodology", "early January 2027", "Read through; phone values are added later"],
+        ["2  Literature review", "mid-January 2027", "Plain-language pass, check references"],
+        ["4  Platform comparison (results)", "mid-February 2027", "Phone measurements in January"],
+        ["1  Introduction", "end of February 2027", "Write"],
+        ["5  Usability study (results)", "early April 2027", "Study in March, then analysis"],
+        ["6  Discussion and conclusion", "mid-April 2027", "Write after chapter 5"],
+        ["Full draft", "end of April 2027", "Revise with all comments; submission in May"],
+    ], widths=[5.5, 4.0, 7.5])
+
+    h(d, "Supervisor's other ideas (to decide together)")
+    bullet(d, " QR code on site that opens the right model – about 1 day. My suggestion: do it in January.",
+           "QR codes:")
+    bullet(d, " offline use for sites with poor mobile signal (progressive web app) – about 2–3 days. "
+              "My suggestion: after the study, if time allows.", "Offline:")
+    bullet(d, " Hungarian texts for the Hungarian sites – about 2 days plus a native speaker's check.", "Hungarian version:")
+    bullet(d, " the supervisor will check the geology texts (open points: Broadhaven thrust, Kis-Gerecse rock unit).",
+           "Geology check:")
 
     h(d, "Phase 1 — Literature review & platform survey  ✓ DONE")
     for lead, txt in [
-        ("Step 1 – Tools: ", "GitHub repository (geosite_viewer), folders, Zotero (33 references added 17 Dec)."),
+        ("Step 1 – Tools: ", "GitHub repository (geosite_viewer), folders, Zotero (65 items by 18 Dec)."),
         ("Step 2 – Starting papers: ", "Buckley 2022, Nesbit 2020 and Virtual Geosites 2021 read and noted."),
         ("Step 3 – Literature search: ", "10 verified papers (2014–2024) with reading notes."),
         ("Step 4 – Platforms hands-on: ", "All 5 platforms tested with free test data, real photogrammetry and real LiDAR "
                                           "(see Platform_Testing_Report)."),
         ("Step 5 – Comparison matrix: ", "Filled from the tests (see Platform_Comparison_Matrix)."),
-        ("Step 6 – Literature review: ", "First draft written; it will be revised during the writing phase."),
+        ("Step 6 – Literature review: ", "First draft written; updated 18 Dec with 12 more sources (phones, web 3D delivery, usability methods, accessibility) – 22 references."),
     ]:
         bullet(d, txt, "✓ " + lead)
-    para(d, "Optional later: expand the literature from 10 towards 20 papers (e.g. usability of 3D/geo web apps).",
-         size=9.5, italic=True)
 
-    h(d, "Phase 2 — Requirements, design & study planning  ✓ STEPS 7–11 DONE")
+    h(d, "Phase 2 — Requirements, design & study planning  ✓ DONE")
     for lead, txt in [
         ("Steps 7–8 – Users, requirements, tech stack: ", "3 user groups, 12 user stories, features F1–F13, quality "
             "targets N1–N10; three.js + Leaflet + Vite, hosting on GitHub Pages (Requirements_and_Tech_Stack)."),
@@ -251,20 +277,30 @@ def plan():
             "materials and consent form (Usability_Study_Plan)."),
     ]:
         bullet(d, txt, "✓ " + lead)
-    h(d, "Step 12 – Progress summary to supervisor (around 10 Jan)", 2)
-    bullet(d, "One page: what was done, what comes next, open questions (ethics approval for the study, "
-              "hosting of the 3D models). Attach documents only if requested.")
+    bullet(d, " sent in December; the supervisor answered on 20 Dec (see decisions and chapter schedule above). "
+              "Still open: ethics approval for the study.", "✓ Step 12 – Progress summary:")
 
     h(d, "Phase 3 — Implementation (January – end of February 2027)")
     bullet(d, " home, catalogue with filters, map, site page with 3D viewer, guided tour, measuring, "
-              "information tabs; works on phones.", "✓ Done early (17 Dec):")
-    bullet(d, " photos per site, check texts and coordinates, accessibility, speed test on a real phone, "
-              "frame-rate test.", "January–February:")
-    bullet(d, " put the app online, quick feedback from 2–3 people, pilot sessions of the study.", "February:")
-    para(d, "Milestone: working prototype online (GitHub Pages) by the end of February.", italic=True)
+              "information tabs; works on phones.", "✓ Done (17 Dec):")
+    bullet(d, " app online on GitHub Pages; site photos; texts and locations checked; accessibility "
+              "(keyboard, screen reader, reduced motion); preview + phone versions of every model (phone test: "
+              "clearly faster); tour points never hidden by the rock; \u201cYour model\u201d page; guide for adding a "
+              "geosite.", "✓ Done (18 Dec):")
+    bullet(d, " Lighthouse check of all pages (site page performance 65 → 93, accessibility 100 everywhere); page "
+              "shows before the 3D code loads; frame-rate test on the laptop (all models smooth); clear messages with "
+              "\u201cTry again\u201d when a model cannot load; session form and analysis script for the usability "
+              "study; links that keep the exact view (F10 complete).", "✓ Done (20 Dec):")
+    bullet(d, " phone measurements for the app and the five platforms (load time, frame rate), Firefox and Safari check, "
+              "loading code in its own module, a credits file for all models, quick feedback from 2–3 people, "
+              "geologist check of 2 points (Broadhaven thrust, Kis-Gerecse rock unit).", "January:")
+    bullet(d, " pilot sessions of the study, last fixes.", "February:")
+    para(d, "Milestone: working prototype online – reached early (18 Dec).", italic=True)
 
     h(d, "Phases 4–6 (March – May 2027)")
     bullet(d, "March: usability sessions, analysis, fixes of critical problems.")
+    bullet(d, "Already written: Chapter 3 Methodology (draft, 7 pages, 18 Dec). Next while waiting: "
+              "Chapter 1 Introduction and the platform-test part of the results.")
     bullet(d, "March – mid-April: write results, discussion and conclusions; first full draft by mid-April.")
     bullet(d, "Mid-April – May: revise with supervisor feedback, final formatting, submission.")
 
@@ -283,10 +319,20 @@ def plan():
         ["Usability study plan + consent form", "✓"],
         ["References in Zotero", "✓"],
         ["First app version (local)", "✓"],
-        ["App online", "☐"],
-        ["Progress summary sent to supervisor", "☐"],
+        ["App online", "✓ (18 Dec)"],
+        ["Phone versions of models, tested on a phone", "✓"],
+        ["Literature review updated (22 references)", "✓"],
+        ["Chapter 3 Methodology draft", "✓"],
+        ["Lighthouse audit + frame rate on laptop", "✓"],
+        ["Study session form + analysis script", "✓"],
+        ["Exact phone load times + frame rate", "☐"],
+        ["Pilot sessions", "☐"],
+        ["Progress summary sent to supervisor", "✓ (answered 20 Dec)"],
+        ["Reply to supervisor with chapter schedule", "☐"],
     ], widths=[11.0, 5.0])
     d.save(OUT / "Thesis_Plan.docx")
+    from thesis_style import restyle
+    restyle(OUT / "Thesis_Plan.docx")
     print("plan written")
 
 

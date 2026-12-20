@@ -53,3 +53,11 @@ See [docs/add-a-geosite.md](docs/add-a-geosite.md): from finding a model with a 
 ## Supervisor
 
 (Add supervisor name and contact)
+
+## Usability study
+Tools for the March 2027 sessions (session form and analysis script) are in [`study/`](study/README.md). Study data stays in `study/data/`, which is never committed.
+
+Sources and licences of all models and photos: [CREDITS.md](CREDITS.md).
+
+## Where data is loaded
+All site data and file addresses go through `src/data/store.js`. Today the files are part of the website; a server (for example for uploaded models) can later replace that one module without changing the pages or the viewer.

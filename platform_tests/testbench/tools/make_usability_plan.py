@@ -54,7 +54,7 @@ def page_break():
 
 # ------------------------------------------------------------------ plan
 doc.add_heading("Usability Study Plan – Geosite Viewer", 0)
-p("Phase 2, Step 11 · prepared 17 December 2026 · sessions planned for March 2027", italic=True)
+p("Phase 2, Step 11 · prepared 17 December 2026, updated 20 December · sessions planned for March 2027", italic=True)
 
 doc.add_heading("1. Goal", 1)
 p("Find out whether the people the app is made for can use it without help, and what stops them:")
@@ -95,7 +95,7 @@ table(["#", "Task (as read to the participant)", "Correct result", "Tests"], [
     ["5", "How old are the rocks at Broadhaven?", "About 310 million years (Late Carboniferous)", "T4, S3 · F5"],
     ["6", "At the Teufelstisch, measure roughly how tall the whole rock is.", "About 14 m for the table rock; the scan with its base is up to ~18 m (accept 10–20 m)", "S2 · F8"],
     ["7", "Who made the 3D model of the Lesvos site, and are you allowed to reuse it?", "Lesvos Natural History Museum; yes, CC BY with credit", "R1 · F6"],
-    ["8", "Send a friend a link that opens the Steinerne Rose at point 2 of the tour.", "Link copied that ends in /steinerne_rose/2", "R2 · F10"],
+    ["8", "Send a friend a link that opens the Steinerne Rose at point 2 of the tour.", "Link copied that ends in /steinerne_rose/2 (or /steinerne_rose/2@… if the model was turned)", "R2 · F10"],
 ], widths=[0.8, 7.5, 4.5, 2.6])
 
 doc.add_heading("5. What is measured", 1)
@@ -106,7 +106,7 @@ table(["Measure", "How", "Used for"], [
     ["SUS", "10 standard statements, 1–5 scale, converted to a 0–100 score (Appendix C)", "Q2"],
     ["Learning value", "2 extra statements, 1–5 scale (Appendix C)", "Q2"],
     ["Opinions", "3 open questions: best thing, most annoying thing, what is missing", "Q3"],
-    ["Loading", "Seconds until the first model is visible on the participant's device and connection", "Requirement N1"],
+    ["Loading", "Seconds until the first model is visible and frame rate while turning it, read from the app's test view (?timing=1) on the participant's device", "Requirements N1, N2"],
 ], widths=[3, 9.5, 3])
 
 doc.add_heading("6. Session plan (about 30 minutes)", 1)
@@ -125,6 +125,7 @@ bullets([
     "SUS: average with a 95 % confidence interval, compared with 68 and published benchmarks (Lewis & Sauro, 2018; Sauro & Lewis, 2016). "
     "Group differences are only a tendency with 5–7 people per group.",
     "Problems: rated 1 (cosmetic) to 4 (prevents the task) and counted. Problems rated 3–4 are fixed; if time allows, 3–5 new people check the fixes.",
+    "All three are calculated by a script (project/study/analyse.py) from the session files; pilot sessions are left out.",
 ])
 
 doc.add_heading("8. Ethics and data", 1)
@@ -141,8 +142,10 @@ table(["When", "What"], [
     ["March, weeks 1–3", "15–20 sessions"],
     ["March, week 4", "Analysis, fix critical problems, optional second round"],
 ], widths=[4, 11.5])
-p("Needed: the app online, a laptop and a phone with the app open, printed task cards, observation sheets "
-  "and questionnaires (or an online form), consent forms, a stopwatch.")
+p("Needed: the app online, a laptop and a phone with the app open, printed task cards, consent forms, and the "
+  "session form on the researcher's laptop (project/study/session.html: task timer, success, problems, SUS with "
+  "automatic score; saved only on that laptop). Paper observation sheets, questionnaires and a stopwatch are the "
+  "backup; the choice is made after the two pilot sessions.")
 
 doc.add_heading("References", 1)
 for ref in [
@@ -235,4 +238,6 @@ p("Researcher: ______________________    Contact: ______________________")
 
 OUT.parent.mkdir(exist_ok=True)
 doc.save(OUT)
+from thesis_style import restyle
+restyle(OUT)
 print("saved", OUT)

@@ -104,4 +104,6 @@ bullets([
 
 OUT.parent.mkdir(exist_ok=True)
 doc.save(OUT)
+from thesis_style import restyle
+restyle(OUT)
 print("saved", OUT)

@@ -68,6 +68,12 @@
         -2.8017,
         13.3947
       ],
+      "view": [
+        0.492,
+        0.174,
+        0.853,
+        0.9
+      ],
       "position_check": "placed by hand"
     },
     {
@@ -79,6 +85,12 @@
         -9.5917,
         2.3031
       ],
+      "view": [
+        0,
+        0.174,
+        0.985,
+        0.9
+      ],
       "position_check": "placed by hand – interpretation to be confirmed by a geologist"
     },
     {
@@ -89,6 +101,12 @@
         -7.0302,
         -24.3553,
         7.4285
+      ],
+      "view": [
+        0,
+        0.174,
+        0.985,
+        0.9
       ],
       "position_check": "placed by hand"
     }

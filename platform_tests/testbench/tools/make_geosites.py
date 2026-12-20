@@ -144,3 +144,5 @@ p("Hajdú, E., & Pál, M. (2024). What do people think about 3D geosite models? 
   "https://doi.org/10.5194/egusphere-egu24-1370", size=9)
 p("3D models: see the credits on each site page and the Zotero library (tag '3D model').", size=9, italic=True)
 d.save(OUT); print("written", OUT)
+from thesis_style import restyle
+restyle(OUT)

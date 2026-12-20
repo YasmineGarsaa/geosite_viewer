@@ -9,3 +9,6 @@ platform_tests/testbench/tools/gltf/node_modules/
 node_modules/
 dist/
 # public/models/*.glb (compressed geosite models, 4-13 MB, CC BY) ARE committed: GitHub Pages serves them
+
+# usability study data: personal data, never on GitHub
+study/data/

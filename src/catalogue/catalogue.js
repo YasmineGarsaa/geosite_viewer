@@ -7,7 +7,7 @@ export function homePage(root, sites) {
   const other = sites.filter(s => s.country !== 'Hungary');
   root.innerHTML = `
     <section class="hero">
-      <a class="hero-img" href="#/site/${featured.id}" aria-label="Open ${esc(featured.name)}"><img src="${featured.thumbnail}" alt=""></a>
+      <a class="hero-img" href="#/site/${featured.id}" aria-label="Open ${esc(featured.name)}"><img src="${featured.thumbnail}" alt="" width="1000" height="750"></a>
       <div class="hero-text">
         <h1>Explore geosites in 3D</h1>
         <p>Turn real rock formations from Hungary and Europe in your browser, follow short guided tours
@@ -43,6 +43,7 @@ export function cataloguePage(root, sites) {
       <a class="btn" href="#/map">Show on map</a>
     </form>
     <p class="muted" id="count"></p>
+    <h2 class="sr-only">Results</h2>
     <div class="grid" id="results"></div>`;
   const form = root.querySelector('form');
   form.q.value = state.q; form.country.value = state.country; form.rock.value = state.rock; form.era.value = state.era;
