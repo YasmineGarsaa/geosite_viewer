@@ -7,36 +7,27 @@ from thesis_style import WRITING, restyle
 OUT = WRITING / "Reply_to_Supervisor_draft.docx"
 d = Document()
 d.add_heading("Reply to supervisor – draft", 1)
-p = d.add_paragraph(); r = p.add_run("Edit freely before sending. Attach: Usability_Study_Plan.docx."); r.italic = True; r.font.size = Pt(9.5)
 d.add_paragraph("Subject: Re: Thesis progress – thank you, and my plan")
 
 body = [
     "Dear Professor,",
-    "Thank you very much for your kind words and for the detailed answers. They help me a lot.",
-    "I will send the chapters one by one, as you suggested. My rough plan is:",
-    ("list", ["Chapter 3, Methodology: early January",
-              "Chapter 2, Literature review: mid-January",
-              "Chapter 4, Platform comparison: mid-February",
-              "Chapter 1, Introduction: end of February",
-              "Chapter 5, Usability study results: early April",
-              "Chapter 6, Discussion and conclusion: mid-April",
-              "Full draft: end of April, so there is time to revise before submission in May"]),
-    "Platform comparison: I have now written down the six criteria (loading time, frame rate, file size, behaviour "
-    "on a phone, features for visitors, control and cost) and the exact test conditions. In January I will repeat "
-    "the measurements on a mid-range phone, so the choice of three.js is backed by numbers.",
-    "Usability study: I had already prepared a plan, and I attach it. In short, participants do eight short tasks "
-    "(among them finding a site, following the guided tour and taking a measurement), think aloud while doing "
-    "them, and then fill in the SUS questionnaire. I plan 15–20 participants in three groups: geography and "
-    "geology students, people without a geology background, and teachers or researchers. If you prefer, I can "
-    "focus more on students. Could you also tell me whether the faculty needs ethics approval for such a study?",
-    "Uploading: thank you, I will keep the loading part of the code separate, so a server option can be added later.",
-    "Your other ideas: QR codes that open the right model on site are quick to add, so I would do them in January. "
-    "Offline use would take a few more days; I would look at it after the study if there is time. For a Hungarian "
-    "version I would need a native speaker to check the texts. I am happy to discuss which of these fit.",
-    "Geology: thank you for offering to check it. Two points I am not sure about are the thrust fault at Broadhaven "
-    "and the exact rock unit of the Kis-Gerecse wall.",
-    "The code is public on GitHub with a README, and the source and licence of every model are listed in the app "
-    "and in the repository.",
+    "Thank you very much for your kind words and your answers.",
+    "I will send the chapters one by one. I would write the introduction after the methodology, as it summarises the whole thesis:",
+    ("list", ["Chapter 2, Literature review: early January",
+              "Chapter 3, Methodology: mid-January",
+              "Chapter 1, Introduction: end of January",
+              "Chapter 4, Platform comparison and prototype: mid-February",
+              "Chapter 5, Usability study: mid-March",
+              "Chapter 6, Discussion and conclusion, and the full draft: end of March",
+              ]),
+    "This leaves April and May for your comments and the final changes.",
+    "I attach the usability study plan. To make it easy to take part, the study is online: participants open a "
+    "link on their phone or computer and, in about 10 minutes, do five short tasks (such as finding a site, "
+    "following the tour and taking a measurement) and fill in the SUS questionnaire. I aim for 20 people: "
+    "students, people without a geology background, and teachers or researchers. The study will be open in early January.",
+    "The platform comparison will list the criteria, the measured values and the test conditions. The loading "
+    "part of the code is already kept separate, and the code and the source and licence of every model are on GitHub.",
+    "I would be happy to discuss your other ideas (QR codes, offline use, a Hungarian version) when we meet.",
     "Thank you again, and happy holidays.",
     "Best regards,",
     "Yasmine",

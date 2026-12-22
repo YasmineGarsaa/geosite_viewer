@@ -1,4 +1,4 @@
-"""Writes writing/Wireframes.docx (Step 10) from the screenshots in project/docs/wireframes/screens."""
+"""Writes working_docs/Wireframes.docx (Step 10) from the screenshots in project/docs/wireframes/screens."""
 from pathlib import Path
 from docx import Document
 from docx.shared import Cm, Pt
@@ -6,7 +6,7 @@ from docx.enum.section import WD_ORIENT
 
 ROOT = Path(__file__).resolve().parents[4]          # thesis/
 SHOTS = ROOT / "project/docs/wireframes/screens"
-OUT = ROOT / "writing/Wireframes.docx"
+OUT = ROOT / "working_docs/Wireframes.docx"
 
 doc = Document()
 st = doc.styles["Normal"]; st.font.name = "Calibri"; st.font.size = Pt(11)

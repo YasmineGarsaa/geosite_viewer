@@ -1,19 +1,27 @@
-# Usability study tools
+# Usability study (online)
 
-For the sessions in March 2027 (see `writing/Usability_Study_Plan.docx`). Not part of the published app.
+Participants open one link, do 5 short tasks in the app and answer the 10 SUS questions – about 10 minutes, alone, on their own phone or computer. The page is `public/study.html`, published with the app:
 
-## During a session – `session.html`
-1. Double-click `study/session.html` to open it in Chrome on the researcher's laptop.
-2. **+ New participant** → the next code is suggested (P01, P02 …). Tick **Pilot session** for the 2 pilots.
-3. Fill in setup and background, then for each task: **▶ Start** when you have finished reading the task, **■ Stop** at the answer, and click **Done alone / With hint / partly / Failed**. Add problems with a severity (1 cosmetic … 4 prevents the task) and notes.
-4. Tick the SUS and learning answers (or type them in afterwards from the paper form); the SUS score appears at once.
-5. **Export this session** after every session → save the file in `study/data/`.
+- Study link: https://yasminegarsaa.github.io/geosite_viewer/study.html
+- Pilot link (answers are marked as pilot and left out of the analysis): https://yasminegarsaa.github.io/geosite_viewer/study.html?pilot
 
-Everything is kept only in this browser on this computer; nothing is sent anywhere. Always use the same browser, and export after each session as a backup. `study/data/` is excluded from git: the data never goes to GitHub.
+The page records the time and answer of every task, checks the answers, and sends everything at the end as one anonymous text to a Google Form. No names or e-mail addresses are collected.
 
-## After all sessions – `analyse.py`
-In the project folder:
+## One-time setup: the Google Form
+1. In Google Forms create a blank form, e.g. "Geosite Viewer study". Add **one** question of type **Paragraph**, titled `data`.
+2. Settings → Responses: **Collect email addresses: Do not collect**; turn off "Limit to 1 response" (no sign-in needed).
+3. ⋮ menu → **Get pre-filled link** → type `test` in the question → **Get link** → copy it.
+   The link looks like `https://docs.google.com/forms/d/e/<FORM_ID>/viewform?usp=pp_url&entry.123456789=test`.
+4. In `public/study.html`, at the top of the script, set
+   - `FORM_ACTION = 'https://docs.google.com/forms/d/e/<FORM_ID>/formResponse'`
+   - `FORM_FIELD = 'entry.123456789'`
+5. Push, open the pilot link once, and check that a response appears in the form.
+
+If sending fails, the page shows the answers so the participant can copy them and send them by hand; save such answers as `.txt` files in `study/data/`.
+
+## After the study – `analyse.py`
+Download the responses (Responses → ⋮ → Download responses (.csv)) into `study/data/`, then in the project folder:
 ```
 python study/analyse.py study/data
 ```
-It prints a summary and writes `tasks.csv`, `sus.csv`, `problems.csv` and `summary.txt` to `study/data/results/`: success rate and median time per task (all, per group, per device), SUS mean with 95 % confidence interval, problems by severity, first-model loading times. Pilot sessions are left out; add `--with-pilots` to include them.
+It writes `tasks.csv`, `sus.csv`, `comments.txt` and `summary.txt` to `study/data/results/`: success rate and median time per task (all, per group, per device), SUS mean with 95 % confidence interval compared with 68, loading times on the participants' devices, and the improvement comments. `study/data/` is excluded from git: the answers never go to GitHub.

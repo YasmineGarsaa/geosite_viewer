@@ -55,7 +55,7 @@ See [docs/add-a-geosite.md](docs/add-a-geosite.md): from finding a model with a 
 (Add supervisor name and contact)
 
 ## Usability study
-Tools for the March 2027 sessions (session form and analysis script) are in [`study/`](study/README.md). Study data stays in `study/data/`, which is never committed.
+An online study page (`public/study.html`, about 10 minutes: 5 tasks and the SUS questionnaire) and an analysis script; see [`study/`](study/README.md). Study data stays in `study/data/`, which is never committed.
 
 Sources and licences of all models and photos: [CREDITS.md](CREDITS.md).
 

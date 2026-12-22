@@ -19,6 +19,7 @@ n_tab = [0]
 def figure(path, caption, width=16.5):
     d.add_picture(str(path), width=Cm(width))
     d.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+    d.paragraphs[-1].paragraph_format.keep_with_next = True   # picture and caption stay on the same page
     n_fig[0] += 1
     c = d.add_paragraph()
     r = c.add_run(f"Figure 3.{n_fig[0]}. "); r.bold = True; r.font.size = Pt(9)
@@ -36,16 +37,15 @@ def tcaption(text):
 # ------------------------------------------------------------------ title
 t = d.add_paragraph()
 r = t.add_run("Chapter 3 – Methodology"); r.bold = True; r.font.size = Pt(20); r.font.color.rgb = RGBColor(0x2B, 0x6A, 0x4A)
-para(d, "Draft · December 2026", italic=True)
 
-para(d, "In this thesis I choose a platform, use it to build a web app for 3D geosites, and then test the app with "
+para(d, "In this thesis we choose a platform, use it to build a web app for 3D geosites, and then test the app with "
         "the people it is made for. The work has six steps (Figure 3.1), and each step builds on the one before. The "
-        "usability study in March 2027 checks the finished prototype.")
+        "usability study in January 2027 checks the finished prototype.")
 figure(FIG / "fig1_research_design.png", "The six steps of the research.")
 
 # ------------------------------------------------------------------ 3.1
 h(d, "3.1 Choosing the platform", 2)
-para(d, "I tested five platforms that are used for 3D models in geoscience (Table 3.1). They were picked from the "
+para(d, "We tested five platforms that are used for 3D models in geoscience (Table 3.1). They were picked from the "
         "literature (Nesbit et al., 2020; Buckley et al., 2022) and because they are free to use.")
 tcaption("Platforms tested.")
 table(d, [["Platform", "Type", "Why it was included"],
@@ -56,7 +56,7 @@ table(d, [["Platform", "Type", "Why it was included"],
           ["V3Geo", "Geoscience 3D archive", "Repository built for virtual outcrops"]],
       widths=[3, 4.5, 8.5])
 para(d, "")
-para(d, "So that the comparison can be repeated, every platform was judged on the same six criteria (Table 3.2) "
+para(d, "So that the comparison can be repeated, every platform was judged on the same five criteria (Table 3.2) "
         "and under the same conditions:")
 bullet(d, " a 28 m test outcrop (0.4 and 2.2 million triangles), a real photogrammetry model of a rhyolite outcrop "
           "(Zenodo, 1.2 million triangles) and a LiDAR scan of the Grand Canyon (USGS).", "Same test data:")
@@ -64,20 +64,18 @@ bullet(d, " MSI Cyborg 15 laptop (Intel Core i7-13620H, 16 GB RAM, Intel UHD and
           "Windows 11, Chrome.", "Same computer:")
 bullet(d, " the models came from a local server, each test was run three times, and the browser cache was not used.",
        "Same procedure:")
-bullet(d, " the same tests on a mid-range Android phone over 4G (added in January 2027).", "Phone:")
 tcaption("Criteria used to compare the platforms.")
 table(d, [["Criterion", "What was measured", "Unit"],
           ["Loading time", "From opening the page until the model can be turned", "seconds"],
           ["Smoothness", "Frame rate while the model turns", "frames per second"],
           ["File size", "Size of the model file the browser downloads", "MB"],
-          ["Mid-range phone", "Loading time and frame rate on a phone over 4G", "s, frames/s"],
           ["Features for visitors", "Guided tour, measuring, geology text, map", "yes / partly / no"],
           ["Control and cost", "Open source, own hosting, interface can be changed, price", "yes / no, € per month"]],
       widths=[3.6, 8.9, 3.5])
 para(d, "")
-figure(FIG / "fig2_platforms.jpg", "The five platforms during the tests (Phase 1 screenshots).")
-para(d, "I chose three.js as the main platform. It was among the fastest, and it is the only option where every "
-        "feature for visitors can be built and kept under my own control. model-viewer stays as a fallback. The "
+figure(FIG / "fig2_platforms.jpg", "The five platforms during the tests.")
+para(d, "We chose three.js as the main platform. It was among the fastest, and it is the only option where every "
+        "feature for visitors can be built and kept under our own control. model-viewer stays as a fallback. The "
         "measured values are given in Chapter 4.")
 
 # ------------------------------------------------------------------ 3.2
@@ -87,7 +85,7 @@ para(d, "Three user groups were defined: geotourists and the general public (mai
         "(12 in total). They were turned into 13 functional requirements, prioritised with the MoSCoW method "
         "(Must, Should, Could, Won't), and 10 non-functional requirements with measurable targets, for example: the "
         "model is visible within 5 s on a phone, and the SUS score is at least 68 (Table 3.3).")
-tcaption("Main requirements (shortened).")
+tcaption("Main requirements.")
 table(d, [["Priority", "Requirements"],
           ["Must", "Catalogue of sites · map · 3D viewer (turn, zoom, reset) · numbered points with a guided tour · "
                    "description and geology · source, author and licence of each model"],
@@ -127,7 +125,7 @@ para(d, "For each site, the following were collected: location, protection statu
 
 # ------------------------------------------------------------------ 3.4
 h(d, "3.4 Preparing the models for the web", 2)
-para(d, "The downloaded models were 14–79 MB, far too heavy for phones. I prepared every model in the same way with "
+para(d, "The downloaded models were 14–79 MB, far too heavy for phones. We prepared every model in the same way with "
         "the free tool glTF-Transform (Table 3.5, Figure 3.4). Anyone can repeat these steps with the guide in the "
         "project repository (docs/add-a-geosite.md).")
 tcaption("How the models were prepared.")
@@ -146,11 +144,11 @@ para(d, "")
 figure(FIG / "fig4_data_pipeline.png", "From the downloaded model to the web app.")
 para(d, "The app picks the version by device: phones and tablets get the phone version, computers the full one. "
         "The preview is shown first in both cases.")
-para(d, "On each model I placed three points of interest by hand, using a helper page that shows the coordinates of "
+para(d, "On each model we placed three points of interest by hand, using a helper page that shows the coordinates of "
         "a clicked spot (Figure 3.5). For every point a camera position was worked out in advance, so the rock never "
         "hides the point during the guided tour. The texts, points, start view and credits of each site sit in one "
         "data file (JSON), so the app needs no database or server.")
-figure(SHOTS / "annotations_teufelstisch.jpg", "Annotation points placed on the Teufelstisch model.", width=12)
+figure(FIG / "fig5_annotations.jpg", "The three points of interest on the Teufelstisch model.", width=9)
 
 # ------------------------------------------------------------------ 3.5
 h(d, "3.5 Building the prototype", 2)
@@ -177,50 +175,54 @@ figure(FIG / "fig6d_phone.jpg", "Phone layout: site page with tour, catalogue, a
 
 # ------------------------------------------------------------------ 3.6
 h(d, "3.6 Measuring speed and smoothness", 2)
-para(d, "I measured the finished app on the same laptop, with a test server that limits the download speed to "
+para(d, "We measured the finished app on the same laptop, with a test server that limits the download speed to "
         "2.5, 10 or 20 Mbit/s (slow mobile, average 4G, good 4G). For every site two times were recorded: until the "
         "first model can be turned, and until the main model is shown. The full and phone versions were measured "
         "separately, each time with an empty browser cache.")
 para(d, "Smoothness was measured as the time needed to draw one frame while the camera circles each model. At 60 "
         "frames per second there are 16.7 ms for each frame. Every page was also checked with Lighthouse (Google, "
-        "2026), a free tool that scores speed, accessibility and good practice on a simulated phone. For real phones, "
-        "the app has a test view that shows the loading times and the frame rate on screen; it is used in January "
-        "and during the usability study.")
+        "2026), a free tool that scores speed, accessibility and good practice on a simulated phone.")
 
 # ------------------------------------------------------------------ 3.7
 h(d, "3.7 Usability study", 2)
-para(d, "The prototype will be tested in March 2027 with short tasks, the think-aloud method and the System "
-        "Usability Scale (SUS). I plan 15–20 participants, 5–7 from each user group, about half on a phone and half on "
-        "a laptop. Around 10 participants usually find most problems (Hwang & Salvendy, 2010). Two pilot sessions come "
-        "first, and each session takes about 30 minutes (Figure 3.9). I record times, task success, problems and "
-        "answers in a simple form on my laptop, and a script calculates the results. The data never leaves that laptop.")
-figure(FIG / "fig7_usability_session.png", "Steps of one usability session.")
-tcaption("The eight tasks. Each one tests a user story.")
+para(d, "The prototype will be tested online in early January 2027. Participants open one link on their own phone or "
+        "computer and work alone, which takes about 10 minutes (Figure 3.9). A study page shows the app with one task at "
+        "a time (Table 3.7), measures the time of each task and checks the answer. Afterwards participants fill in the "
+        "System Usability Scale (SUS), ten standard statements that give a score from 0 to 100, and answer one open "
+        "question: what should we improve?")
+figure(FIG / "fig7_study_page.jpg", "The online study on a phone: welcome and consent, a task, and the SUS statements.", width=15)
+tcaption("The five tasks. Together they cover the main features of the app.")
 table(d, [["#", "Task", "Tests"],
-          ["1", "Find all geosites made of limestone. How many are there?", "Filters"],
-          ["2", "Using the map, find the geosite closest to Budapest and open it.", "Map"],
-          ["3", "Turn and zoom the Dragon's Head, then go back to the start view.", "3D viewer"],
-          ["4", "Follow the guided tour. What is shown at point 3?", "Guided tour"],
-          ["5", "How old are the rocks at Broadhaven?", "Geology information"],
-          ["6", "Measure roughly how tall the Teufelstisch is.", "Measuring"],
-          ["7", "Who made the Lesvos model, and may you reuse it?", "Data and licence"],
-          ["8", "Send a friend a link to point 2 of the Steinerne Rose tour.", "Sharing"]],
-      widths=[0.8, 11.7, 3.5])
+          ["1", "Using the map, find the geosite closest to Budapest and open it.", "Map"],
+          ["2", "How many geosites are made of limestone?", "Filters"],
+          ["3", "Open the Baradla Cave 'Dragon's Head' and follow its guided tour. What is shown at point 3?", "3D viewer, guided tour"],
+          ["4", "Open the Teufelstisch and use the measuring tool: roughly how tall is the rock?", "Measuring"],
+          ["5", "Who made the 3D model of the Lesvos site?", "Data and licence"]],
+      widths=[0.8, 11.2, 4.0])
 para(d, "")
-para(d, "Participants say aloud what they are looking for, and the researcher only reminds them to keep talking "
-        "(Alhadreti & Mayhew, 2018). The following data are collected:")
-bullet(d, " task success (1 = alone, 0.5 = with a hint, 0 = failed) and time on task;", "Performance:")
-bullet(d, " problems observed, rated from 1 (cosmetic) to 4 (prevents the task);", "Problems:")
-bullet(d, " SUS score from 0 to 100, compared with the average of 68 (Lewis, 2018), plus two questions on learning;", "Satisfaction:")
-bullet(d, " three open questions (best thing, most annoying thing, what is missing).", "Opinions:")
-para(d, "Results are analysed per task and per user group; with 5–7 people per group, group differences are reported "
-        "only as tendencies (Sauro & Lewis, 2016). Participants sign a consent form, can stop at any time and are "
-        "identified only by a code (P01, P02 …).")
+para(d, "We aim for about 20 participants from the three user groups; around 10 people usually find most usability "
+        "problems (Hwang & Salvendy, 2010). Two people test the study page first. For each task we report the success "
+        "rate and the median time, and we compare the mean SUS score, with its 95 % confidence interval, with the "
+        "average of 68 (Lewis, 2018; Sauro & Lewis, 2016). The answers are anonymous: the page asks only for the user "
+        "group and whether the person has used 3D models on websites before, and it sends the answers to a Google Form "
+        "only at the end.")
+
+# ------------------------------------------------------------------ 3.8 summary
+h(d, "3.8 Summary", 2)
+para(d, "This chapter described how the platform was chosen, how the prototype was built and how it will be "
+        "evaluated. Five platforms were compared on the same criteria, with the same test data and on the same "
+        "computer. three.js was chosen because it is fast and gives full control over the features visitors need.")
+para(d, "Eight geosites with openly licensed 3D models were selected and their texts checked against sources. The "
+        "models were prepared for the web in three levels of detail, so that a first view appears within about a "
+        "second and phones receive a lighter version. The prototype was built only with free tools and measured for "
+        "loading time, smoothness and accessibility.")
+para(d, "Finally, a short online usability study with five tasks and the SUS questionnaire was planned "
+        "for January 2027. Chapter 4 presents the results of the platform comparison and the speed tests, and "
+        "Chapter 5 the results of the usability study.")
 
 # ------------------------------------------------------------------ references
 h(d, "References", 2)
 refs = [
-    "Alhadreti, O., & Mayhew, P. (2018). Rethinking thinking aloud: A comparison of three think-aloud protocols. In Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems (pp. 1–12). ACM. https://doi.org/10.1145/3173574.3173618",
     "Buckley, S. J., Howell, J. A., Naumann, N., Lewis, C., Chmielewska, M., Ringdal, K., Vanbiervliet, J., Tong, B., Mulelid-Tynes, O. S., Foster, D., Maxwell, G., & Pugsley, J. (2022). V3Geo: A cloud-based repository for virtual 3D models in geoscience. Geoscience Communication, 5, 67–82. https://doi.org/10.5194/gc-5-67-2022",
     "Google. (2026). Lighthouse (Version 13.9.1) [Computer software]. https://github.com/GoogleChrome/lighthouse",
     "Hwang, W., & Salvendy, G. (2010). Number of people required for usability evaluation: The 10±2 rule. Communications of the ACM, 53(5), 130–133. https://doi.org/10.1145/1735223.1735255",

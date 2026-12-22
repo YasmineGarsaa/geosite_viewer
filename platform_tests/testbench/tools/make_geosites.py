@@ -1,11 +1,11 @@
-"""Phase 2 Step 9: geosite shortlist -> thesis/writing/Geosite_Selection.docx"""
+"""Phase 2 Step 9: geosite shortlist -> thesis/working_docs/Geosite_Selection.docx"""
 import docx
 from docx.enum.section import WD_ORIENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
-OUT = "C:/Users/Yasmine/Desktop/thesis/writing/Geosite_Selection.docx"
+OUT = "C:/Users/Yasmine/Desktop/thesis/working_docs/Geosite_Selection.docx"
 DARK, GREY, GREEN = "2B6A4A", "F2F2F2", "DCEFE3"
 d = docx.Document()
 d.styles["Normal"].font.name = "Calibri"; d.styles["Normal"].font.size = Pt(10.5)

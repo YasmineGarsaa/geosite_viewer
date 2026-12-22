@@ -1,11 +1,11 @@
-"""Phase 2, Steps 7-8: users, user stories, requirements, tech stack -> thesis/writing/Requirements_and_Tech_Stack.docx"""
+"""Phase 2, Steps 7-8: users, user stories, requirements, tech stack -> thesis/working_docs/Requirements_and_Tech_Stack.docx"""
 import docx
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
-OUT = "C:/Users/Yasmine/Desktop/thesis/writing/Requirements_and_Tech_Stack.docx"
+OUT = "C:/Users/Yasmine/Desktop/thesis/working_docs/Requirements_and_Tech_Stack.docx"
 DARK, GREY = "2B6A4A", "F2F2F2"
 
 d = docx.Document()
@@ -165,8 +165,8 @@ bullet(" the app is online on GitHub Pages with all Must and Should features. No
        "uploading (F13) stays out of scope – users can open their own model locally instead. F10 is complete: a "
        "copied link keeps the exact view after the model was turned.", "App:")
 bullet(" first view 0.5–1.6 s and phone version 2–7 s at 10 Mbit/s (lab test); Lighthouse site page "
-       "93/100. Real phone times still to measure.", "N1 Speed:")
-bullet(" 2–10 ms per frame on a laptop for every model (limit for 60 frames/s: 16.7 ms). Phone still to measure.",
+       "93/100.", "N1 Speed:")
+bullet(" 2–10 ms per frame on a laptop for every model (limit for 60 frames/s: 16.7 ms).",
        "N2 Smooth movement:")
 bullet(" Lighthouse accessibility 100/100 on all page types; keyboard use and screen-reader texts added.",
        "N6 Accessibility:")

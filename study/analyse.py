@@ -1,16 +1,16 @@
-"""Analyse the usability sessions exported from study/session.html.
+"""Analyse the online usability study (public/study.html).
 
 Usage (in the project folder):   python study/analyse.py study/data
-  study/data = folder with the exported .json files (one per session, or one "all sessions" file, or both).
-Pilot sessions are left out unless --with-pilots is given.
+  study/data = folder with
+    - the CSV downloaded from the Google Form (Responses -> Download responses (.csv)), and/or
+    - .json or .txt files with answers that participants copied by hand (one answer per file).
+Pilot answers (link opened with ?pilot) are left out unless --with-pilots is given.
 
 Writes to study/data/results/:
   tasks.csv     success rate and median time per task: all, per group, per device
   sus.csv       SUS score per participant
-  problems.csv  every problem with task, severity and participant, most severe first
-  summary.txt   the same in short, ready to read
-Follows section 7 of the study plan: success rate and median time per task; SUS mean with 95 % confidence interval
-compared with 68; problems by severity (3–4 are fixed).
+  comments.txt  the answers to "What should we improve?"
+  summary.txt   everything in short, ready to read
 """
 import csv
 import json
@@ -19,135 +19,109 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-# two-sided 95 % t values for n-1 degrees of freedom (n up to 30); larger n uses 1.96
+# two-sided 95 % t values for n-1 degrees of freedom; larger n uses 1.96
 T95 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228,
        11: 2.201, 12: 2.179, 13: 2.160, 14: 2.145, 15: 2.131, 16: 2.120, 17: 2.110, 18: 2.101, 19: 2.093, 20: 2.086,
        21: 2.080, 22: 2.074, 23: 2.069, 24: 2.064, 25: 2.060, 26: 2.056, 27: 2.052, 28: 2.048, 29: 2.045}
-TASKS = 8
+TASK_NAMES = ["Find a site on the map", "Filter by rock type", "Follow the guided tour", "Measure", "Find the model credit"]
+GROUPS = {"student": "Students", "public": "No geology background", "teacher": "Teachers / researchers"}
 
 
-def load(folder, with_pilots):
-    sessions = {}
-    for f in sorted(Path(folder).glob("*.json")):
-        data = json.loads(f.read_text(encoding="utf-8"))
-        for s in data if isinstance(data, list) else [data]:
-            if isinstance(s, dict) and s.get("code") and s.get("tasks"):
-                sessions[s["code"]] = s          # a later file replaces an earlier copy of the same participant
-    return [s for s in sessions.values() if with_pilots or not s.get("pilot")]
+def records(folder):
+    """Every answer found in the folder, as dicts (a later copy of the same id replaces an earlier one)."""
+    out = {}
+    for f in sorted(Path(folder).glob("*")):
+        texts = []
+        if f.suffix.lower() == ".csv":
+            with f.open(encoding="utf-8-sig", newline="") as fh:
+                for row in csv.reader(fh):
+                    texts += [c for c in row if c.strip().startswith("{")]
+        elif f.suffix.lower() in (".json", ".txt"):
+            texts.append(f.read_text(encoding="utf-8"))
+        for t in texts:
+            try:
+                r = json.loads(t)
+            except json.JSONDecodeError:
+                print(f"  skipped unreadable answer in {f.name}")
+                continue
+            if isinstance(r, dict) and r.get("tasks") and r.get("id"):
+                out[r["id"]] = r
+    return list(out.values())
 
 
-def sus(s):
-    if any(v is None for v in s["sus"]):
-        return None
-    return sum((v - 1) if i % 2 == 0 else (5 - v) for i, v in enumerate(s["sus"])) * 2.5
-
-
-def mean_ci(values):
-    n = len(values)
-    if n == 0:
-        return None, None, 0
-    m = st.mean(values)
-    if n == 1:
-        return m, None, 1
-    half = T95.get(n - 1, 1.96) * st.stdev(values) / n ** 0.5
-    return m, half, n
-
-
-def task_rows(sessions, label):
-    rows = []
-    for i in range(TASKS):
-        done = [s["tasks"][i] for s in sessions if s["tasks"][i]["success"] is not None]
-        if not done:
-            continue
-        rate = sum(t["success"] for t in done) / len(done)
-        times = [t["ms"] / 1000 for t in done if t["ms"] > 0]
-        rows.append({"who": label, "task": i + 1, "n": len(done), "success_rate_pct": round(rate * 100),
-                     "done_alone": sum(t["success"] == 1 for t in done),
-                     "with_hint": sum(t["success"] == 0.5 for t in done),
-                     "failed": sum(t["success"] == 0 for t in done),
-                     "median_time_s": round(st.median(times)) if times else "",
-                     "hints": sum(t["hints"] for t in done)})
-    return rows
-
-
-def write_csv(path, rows):
-    if not rows:
-        return
-    with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
-        w.writeheader()
-        w.writerows(rows)
+def mean_ci(xs):
+    m = st.mean(xs)
+    if len(xs) < 2:
+        return m, None
+    h = T95.get(len(xs) - 1, 1.96) * st.stdev(xs) / len(xs) ** 0.5
+    return m, (m - h, m + h)
 
 
 def main():
-    sys.stdout.reconfigure(encoding="utf-8")   # the Windows console cannot print ≥ and – otherwise
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    folder = Path(args[0] if args else Path(__file__).parent / "data")
-    sessions = load(folder, "--with-pilots" in sys.argv)
-    if not sessions:
-        sys.exit(f"No sessions found in {folder}")
-    out = folder / "results"
-    out.mkdir(exist_ok=True)
+    folder = Path(args[0] if args else "study/data")
+    rs = records(folder)
+    if "--with-pilots" not in sys.argv:
+        rs = [r for r in rs if not r.get("pilot")]
+    if not rs:
+        sys.exit(f"No answers found in {folder}")
+    res = folder / "results"
+    res.mkdir(exist_ok=True)
+    lines = [f"Participants: {len(rs)}"]
+    for key, names in (("group", GROUPS), ("device", None)):
+        counts = defaultdict(int)
+        for r in rs:
+            counts[r.get(key)] += 1
+        lines.append(f"  by {key}: " + ", ".join(f"{(names or {}).get(k, k)} {n}" for k, n in sorted(counts.items(), key=str)))
+    lines.append(f"  median time for the whole study: {st.median(r['minutes'] for r in rs if r.get('minutes')):.1f} min")
 
-    # tasks: everyone, then per group and per device
-    groups = defaultdict(list)
-    for s in sessions:
-        groups[s.get("group") or "no group"].append(s)
-        groups[s.get("device") or "no device"].append(s)
-    rows = task_rows(sessions, "all")
-    for key in sorted(groups):
-        rows += task_rows(groups[key], key)
-    write_csv(out / "tasks.csv", rows)
+    # tasks
+    rows = [["task", "name", "subset", "n", "success_rate", "skipped", "median_seconds"]]
+    lines.append("\nTasks (success rate, median time of successful attempts):")
+    subsets = [("all", lambda r: True)] + [(f"group={g}", lambda r, g=g: r.get("group") == g) for g in GROUPS] \
+        + [(f"device={d}", lambda r, d=d: r.get("device") == d) for d in ("phone", "tablet", "computer")]
+    for i, name in enumerate(TASK_NAMES, 1):
+        for label, keep in subsets:
+            ts = [t for r in rs if keep(r) for t in r["tasks"] if t["task"] == i]
+            if not ts:
+                continue
+            ok = [t for t in ts if t["ok"]]
+            med = st.median(t["seconds"] for t in ok) if ok else None
+            rows.append([i, name, label, len(ts), round(len(ok) / len(ts), 2), sum(t["skipped"] for t in ts), med])
+            if label == "all":
+                lines.append(f"  {i}. {name}: {len(ok)}/{len(ts)} = {len(ok) / len(ts):.0%}"
+                             + (f", median {med:.0f} s" if med is not None else ""))
+    with (res / "tasks.csv").open("w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh).writerows(rows)
 
     # SUS
-    sus_rows = [{"code": s["code"], "group": s.get("group", ""), "device": s.get("device", ""), "sus": sus(s),
-                 "L1": s["learn"][0], "L2": s["learn"][1]} for s in sorted(sessions, key=lambda s: s["code"])]
-    write_csv(out / "sus.csv", sus_rows)
+    scores = [(r["id"], r.get("group"), r.get("device"), r["sus_score"]) for r in rs if r.get("sus_score") is not None]
+    with (res / "sus.csv").open("w", newline="", encoding="utf-8") as fh:
+        csv.writer(fh).writerows([["id", "group", "device", "sus"], *scores])
+    m, ci = mean_ci([s[3] for s in scores])
+    lines.append(f"\nSUS: mean {m:.1f}" + (f" (95 % CI {ci[0]:.1f}–{ci[1]:.1f})" if ci else "")
+                 + f", n = {len(scores)}; target 68 → " + ("above" if (ci and ci[0] > 68) else "not clearly above" if m >= 68 else "below"))
+    for g, name in GROUPS.items():
+        xs = [s[3] for s in scores if s[1] == g]
+        if xs:
+            lines.append(f"  {name}: mean {st.mean(xs):.1f} (n = {len(xs)})")
 
-    # problems, most severe first
-    probs = [{"severity": p["sev"], "task": i + 1, "code": s["code"], "group": s.get("group", ""),
-              "device": s.get("device", ""), "problem": p["text"]}
-             for s in sessions for i, t in enumerate(s["tasks"]) for p in t["problems"] if p.get("text", "").strip()]
-    probs.sort(key=lambda p: (-p["severity"], p["task"], p["code"]))
-    write_csv(out / "problems.csv", probs)
+    # loading times of the first site each person opened
+    fv = [r["first_view_ms"] / 1000 for r in rs if r.get("first_view_ms")]
+    md = [r["model_ms"] / 1000 for r in rs if r.get("model_ms")]
+    if fv:
+        lines.append(f"\nLoading on the participants' devices: first view median {st.median(fv):.1f} s, "
+                     f"main model median {st.median(md):.1f} s (n = {len(md)})" if md else "")
 
-    # summary
-    lines = [f"Usability study – {len(sessions)} sessions"
-             + ("" if "--with-pilots" in sys.argv else " (pilots left out)"), ""]
-    for key in ("G1", "G2", "G3", "phone", "laptop"):
-        if key in groups:
-            lines.append(f"  {key}: {len(groups[key])}")
-    lines += ["", "Tasks (all participants)", "  task  success  median time  done alone / with hint / failed"]
-    for r in (r for r in rows if r["who"] == "all"):
-        t = f"{r['median_time_s']} s" if r["median_time_s"] != "" else "–"
-        lines.append(f"  {r['task']:>4}  {r['success_rate_pct']:>6} %  {t:>11}  {r['done_alone']} / {r['with_hint']} / {r['failed']}")
+    comments = [f"[{r.get('group')}, {r.get('device')}] {r['improve']}" for r in rs if r.get("improve")]
+    (res / "comments.txt").write_text("\n".join(comments) + "\n", encoding="utf-8")
+    lines.append(f"\n{len(comments)} improvement comments: see comments.txt")
 
-    lines += ["", "System Usability Scale (target ≥ 68)"]
-    for label, group in [("all", sessions)] + [(k, groups[k]) for k in ("G1", "G2", "G3", "phone", "laptop") if k in groups]:
-        vals = [v for v in (sus(s) for s in group) if v is not None]
-        m, half, n = mean_ci(vals)
-        if m is None:
-            continue
-        ci = f" (95 % CI {m - half:.1f}–{m + half:.1f})" if half is not None else ""
-        lines.append(f"  {label:<7} mean {m:.1f}{ci}, n = {n}")
-
-    for k, name in ((0, "L1 model helped to see the site"), (1, "L2 understand better how the rock formed")):
-        vals = [s["learn"][k] for s in sessions if s["learn"][k] is not None]
-        if vals:
-            lines.append(f"  {name}: mean {st.mean(vals):.1f} of 5")
-
-    lines += ["", "Problems by severity (fix 3 and 4)"]
-    for sev, name in ((4, "prevents task"), (3, "serious"), (2, "slows down"), (1, "cosmetic")):
-        lines.append(f"  {sev} {name}: {sum(p['severity'] == sev for p in probs)}")
-    first = [s.get("firstModelSec") for s in sessions if str(s.get("firstModelSec", "")).strip()]
-    if first:
-        vals = [float(v) for v in first]
-        lines += ["", f"First 3D model visible: median {st.median(vals):.1f} s, slowest {max(vals):.1f} s "
-                      f"(target ≤ 5 s), n = {len(vals)}"]
-    text = "\n".join(lines) + "\n"
-    (out / "summary.txt").write_text(text, encoding="utf-8")
+    text = "\n".join(lines)
+    (res / "summary.txt").write_text(text + "\n", encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8")
     print(text)
-    print(f"Files written to {out}")
+    print(f"\nFiles written to {res}")
 
 
 if __name__ == "__main__":

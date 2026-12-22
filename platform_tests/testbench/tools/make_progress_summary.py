@@ -4,7 +4,7 @@ from docx import Document
 from docx.shared import Pt, Cm, RGBColor
 
 ROOT = Path(__file__).resolve().parents[4]
-OUT = ROOT / "writing/Progress_Summary_Supervisor.docx"
+OUT = ROOT / "working_docs/Progress_Summary_Supervisor.docx"
 
 d = Document()
 d.styles["Normal"].font.name = "Calibri"

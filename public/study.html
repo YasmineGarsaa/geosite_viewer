@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geosite Viewer – short study</title>
+<link rel="icon" href="favicon.svg">
+<style>
+  :root { --ink:#1f2a2e; --muted:#5d6b70; --line:#d5dde0; --bg:#f6f8f8; --accent:#2b6a4a; --accent-2:#e8f1ec; --warn:#9a5b00; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  .page { max-width: 640px; margin: 0 auto; padding: 24px 18px 40px; }
+  h1 { font-size: 1.5rem; margin: 0 0 8px; } h2 { font-size: 1.15rem; margin: 22px 0 8px; }
+  .muted { color: var(--muted); } .small { font-size: .88rem; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 14px 0; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 18px; border-radius: 999px;
+         border: 2px solid var(--accent); background: #fff; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+  .btn.solid { background: var(--accent); color: #fff; } .btn:disabled { opacity: .45; cursor: default; }
+  .btn.link { border: 0; min-height: 36px; padding: 4px 8px; font-weight: 500; text-decoration: underline; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  label.opt { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; cursor: pointer; }
+  label.opt input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); }
+  input[type=text], textarea { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+  /* tasks: the app fills the screen, the task bar sits at the bottom */
+  #taskview { display: none; height: 100%; flex-direction: column; }
+  #taskview.on { display: flex; }
+  #app { flex: 1; width: 100%; border: 0; background: #fff; }
+  .bar { background: #fff; border-top: 3px solid var(--accent); padding: 10px 16px 12px; box-shadow: 0 -4px 14px rgba(0,0,0,.08); }
+  .bar .head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .bar .step { color: var(--accent); font-weight: 700; font-size: .9rem; }
+  .bar .text { font-weight: 600; margin: 2px 0 8px; }
+  .bar.small-bar .text, .bar.small-bar .answer { display: none; }
+  .answer { display: flex; gap: 8px; flex-wrap: wrap; }
+  .answer input { flex: 1 1 180px; }
+  .found { color: var(--accent); font-weight: 700; }
+  /* SUS */
+  .sus { border-top: 1px solid var(--line); padding: 12px 0; }
+  .sus:first-of-type { border-top: 0; }
+  .scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 6px; }
+  .scale label { text-align: center; border: 1px solid var(--line); border-radius: 8px; padding: 8px 0; cursor: pointer; font-weight: 600; }
+  .scale input { position: absolute; opacity: 0; pointer-events: none; }
+  .scale input:checked + span { color: #fff; }
+  .scale label:has(input:checked) { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .scale input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 6px; }
+  .ends { display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); margin-top: 2px; }
+  .progress { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin: 6px 0 0; }
+  .progress div { height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- 1. Welcome and consent -->
+<section class="page" id="s-welcome">
+  <h1>Help us test a 3D geosite app</h1>
+  <p>This short study takes about <b>10 minutes</b>. You will do 5 small tasks in a web app that shows rock formations
+     (geosites) in 3D, then answer 10 quick questions.</p>
+  <div class="card small">
+    <b>What happens with your answers</b><br>
+    We test the app, not you: if something is hard, that is useful for us. We do not ask for your name or e-mail.
+    The app records how long each task took and your answers, and sends them anonymously to a Google Form of the
+    study. The results are used only for a master's thesis and are reported only as group results.
+    You can stop at any time by closing the page; nothing is sent until the end.
+  </div>
+  <label class="opt"><input type="checkbox" id="consent"> <span>I am 18 or older and I agree to take part.</span></label>
+  <h2>Two questions about you</h2>
+  <p class="muted small" style="margin:0">Which describes you best?</p>
+  <div id="group">
+    <label class="opt"><input type="radio" name="group" value="student"> <span>Student of geography, geology or a related subject</span></label>
+    <label class="opt"><input type="radio" name="group" value="public"> <span>No geology background (interested visitor)</span></label>
+    <label class="opt"><input type="radio" name="group" value="teacher"> <span>Teacher, lecturer or researcher</span></label>
+  </div>
+  <p class="muted small" style="margin:10px 0 0">Have you used 3D models on websites before?</p>
+  <div class="row">
+    <label class="opt"><input type="radio" name="used3d" value="yes"> <span>Yes</span></label>
+    <label class="opt"><input type="radio" name="used3d" value="no"> <span>No</span></label>
+  </div>
+  <div class="card small">
+    <b>How it works:</b> the app opens with a task at the bottom of the screen. Do the task in the app, then type your
+    answer (if asked) and press <b>Done</b>. If you cannot find it, press <b>Skip</b> – that is fine too.
+  </div>
+  <button class="btn solid" id="start" disabled>Start the tasks</button>
+</section>
+
+<!-- 2. Tasks: the app in a frame, the task bar below -->
+<section id="taskview" aria-label="Tasks">
+  <iframe id="app" title="Geosite Viewer app" allow="fullscreen"></iframe>
+  <div class="bar" id="bar">
+    <div class="head">
+      <span class="step" id="t-step"></span>
+      <button class="btn link small" id="t-hide" aria-expanded="true">Hide task</button>
+    </div>
+    <div class="text" id="t-text"></div>
+    <div class="answer">
+      <input type="text" id="t-answer" aria-label="Your answer" autocomplete="off">
+      <button class="btn solid" id="t-done">Done</button>
+      <button class="btn link" id="t-skip">Skip</button>
+    </div>
+    <div class="progress" aria-hidden="true"><div id="t-prog"></div></div>
+  </div>
+</section>
+
+<!-- 3. SUS questionnaire and one open question -->
+<section class="page" id="s-sus" hidden>
+  <h1>Almost done: 10 quick questions</h1>
+  <p class="muted">For each statement, choose how much you agree (1 = strongly disagree, 5 = strongly agree).</p>
+  <div class="card" id="sus"></div>
+  <h2>What should we improve?</h2>
+  <textarea id="improve" rows="3" placeholder="Optional"></textarea>
+  <p class="row" style="margin-top:16px"><button class="btn solid" id="send" disabled>Send my answers</button>
+     <span class="muted small" id="missing">Please answer all 10 statements.</span></p>
+</section>
+
+<!-- 4. Thank you -->
+<section class="page" id="s-end" hidden>
+  <h1>Thank you!</h1>
+  <p id="end-msg">Your answers were sent. You can close this page now.</p>
+  <div id="fallback" hidden>
+    <p>Your answers could not be sent automatically. Please copy them and send them to the person who gave you the link:</p>
+    <textarea id="fallback-text" rows="6" readonly></textarea>
+    <p><button class="btn" id="copy">Copy answers</button></p>
+  </div>
+</section>
+
+<script>
+// ---------------------------------------------------------------- settings
+// Google Form that collects the answers: the form's "formResponse" address and the id of its one
+// paragraph question ("data"). See study/README.md for how to get both. Leave empty to test without sending.
+const FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSeVjtwVYOsWlcwsLQWBGeTQtlX2Kcm_-heB5T7FRlbu_iDrGA/formResponse';          // e.g. 'https://docs.google.com/forms/d/e/1FAIpQL.../formResponse'
+const FORM_FIELD = 'entry.756711975';           // e.g. 'entry.123456789'
+
+// the five tasks: text, whether an answer is typed, and how the answer is checked
+const TASKS = [
+  { text: 'Using the map, find the geosite closest to Budapest and open it.',
+    found: hash => hash.startsWith('#/site/csevi_shelter') },
+  { text: 'How many geosites are made of limestone?', ask: 'Number',
+    check: a => /^\s*(4|four)\s*$/i.test(a) },
+  { text: "Open the Baradla Cave 'Dragon's Head' and follow its guided tour. What is shown at point 3?", ask: 'Name of point 3',
+    check: a => /flow\s*stone/i.test(a) },
+  { text: "Open the Teufelstisch ('Devil's Table') and use the measuring tool: roughly how tall is the rock, in metres?", ask: 'Metres',
+    check: a => { const n = parseFloat(String(a).replace(',', '.')); return n >= 10 && n <= 20; } },
+  { text: 'Who made the 3D model of the Lesvos site?', ask: 'Name',
+    check: a => /lesvos|museum/i.test(a) },
+];
+const SUS = [
+  'I think that I would like to use this website frequently.',
+  'I found the website unnecessarily complex.',
+  'I thought the website was easy to use.',
+  'I think that I would need the support of a technical person to be able to use this website.',
+  'I found the various functions in this website were well integrated.',
+  'I thought there was too much inconsistency in this website.',
+  'I would imagine that most people would learn to use this website very quickly.',
+  'I found the website very cumbersome to use.',
+  'I felt very confident using the website.',
+  'I needed to learn a lot of things before I could get going with this website.',
+];
+
+// ---------------------------------------------------------------- state
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const R = {                                   // what is sent at the end
+  v: 1,
+  id: Math.random().toString(36).slice(2, 8),
+  pilot: params.has('pilot'),
+  date: new Date().toISOString().slice(0, 10),
+  device: !matchMedia('(pointer: coarse)').matches ? 'computer'
+    : Math.min(screen.width, screen.height) < 600 ? 'phone' : 'tablet',
+  screen: `${screen.width}x${screen.height}`,
+  browser: (navigator.userAgent.match(/(Firefox|Edg|OPR|Chrome|Safari)\/[\d.]+/) || ['other'])[0],
+  group: null, used3d: null, tasks: [], sus: Array(10).fill(null), sus_score: null, improve: '', minutes: null,
+  first_view_ms: null, model_ms: null,
+};
+const t0 = Date.now();
+
+// ---------------------------------------------------------------- 1. welcome
+function readyToStart() {
+  R.group = document.querySelector('input[name=group]:checked')?.value || null;
+  R.used3d = document.querySelector('input[name=used3d]:checked')?.value || null;
+  $('start').disabled = !($('consent').checked && R.group && R.used3d);
+}
+$('s-welcome').addEventListener('change', readyToStart);
+$('start').onclick = () => { $('s-welcome').hidden = true; $('taskview').classList.add('on'); showTask(0); };
+
+// ---------------------------------------------------------------- 2. tasks
+let k = 0, shownAt = 0, timer = null;
+function showTask(i) {
+  k = i; shownAt = performance.now();
+  const t = TASKS[i];
+  $('app').src = 'index.html#/';                       // every task starts on the home page
+  $('t-step').textContent = `Task ${i + 1} of ${TASKS.length}`;
+  $('t-text').textContent = t.text;
+  $('t-answer').hidden = !t.ask; $('t-answer').value = ''; $('t-answer').placeholder = t.ask || '';
+  $('t-prog').style.width = (i / TASKS.length * 100) + '%';
+  setBar(true);
+  clearInterval(timer);
+  if (t.found) timer = setInterval(() => {               // task 1 completes by itself when the right site is open
+    let hash = ''; try { hash = $('app').contentWindow.location.hash; } catch {}
+    if (t.found(hash)) { clearInterval(timer); $('t-step').innerHTML = '<span class="found">✓ Found it!</span>'; setTimeout(() => finish(false), 1200); }
+  }, 300);
+}
+function finish(skipped) {
+  clearInterval(timer);
+  const t = TASKS[k], answer = $('t-answer').value.trim();
+  let hash = ''; try { hash = $('app').contentWindow.location.hash; } catch {}
+  const ok = skipped ? false : t.found ? t.found(hash) : t.check(answer);
+  R.tasks.push({ task: k + 1, seconds: Math.round((performance.now() - shownAt) / 1000), answer, skipped, ok, page: hash });
+  try {                                                // loading times of the first site the person opened
+    const w = $('app').contentWindow;
+    if (R.first_view_ms == null && w.__geoFirstViewMs) R.first_view_ms = Math.round(w.__geoFirstViewMs);
+    if (R.model_ms == null && w.__geoLoadMs) R.model_ms = Math.round(w.__geoLoadMs);
+  } catch {}
+  if (k + 1 < TASKS.length) showTask(k + 1);
+  else { $('taskview').classList.remove('on'); $('app').src = 'about:blank'; $('s-sus').hidden = false; scrollTo(0, 0); }
+}
+$('t-done').onclick = () => {
+  if (TASKS[k].ask && !$('t-answer').value.trim()) { $('t-answer').focus(); $('t-answer').placeholder = 'Type your answer, or press Skip'; return; }
+  finish(false);
+};
+$('t-skip').onclick = () => finish(true);
+$('t-answer').addEventListener('keydown', e => { if (e.key === 'Enter') $('t-done').click(); });
+function setBar(open) {
+  $('bar').classList.toggle('small-bar', !open);
+  $('t-hide').textContent = open ? 'Hide task' : 'Show task';
+  $('t-hide').setAttribute('aria-expanded', open);
+}
+$('t-hide').onclick = () => setBar($('bar').classList.contains('small-bar'));
+
+// ---------------------------------------------------------------- 3. SUS
+$('sus').innerHTML = SUS.map((q, i) => `
+  <fieldset class="sus" style="border:0;margin:0;padding-left:0;padding-right:0">
+    <legend><b>${i + 1}.</b> ${q}</legend>
+    <div class="scale">${[1, 2, 3, 4, 5].map(v => `<label><input type="radio" name="sus${i}" value="${v}"><span>${v}</span></label>`).join('')}</div>
+    <div class="ends"><span>strongly disagree</span><span>strongly agree</span></div>
+  </fieldset>`).join('');
+$('sus').addEventListener('change', e => {
+  const m = e.target.name.match(/^sus(\d)$/); if (m) R.sus[+m[1]] = +e.target.value;
+  const left = R.sus.filter(v => v == null).length;
+  $('send').disabled = left > 0;
+  $('missing').textContent = left ? `Please answer all 10 statements (${left} left).` : '';
+});
+const susScore = a => 2.5 * a.reduce((s, v, i) => s + (i % 2 === 0 ? v - 1 : 5 - v), 0);
+
+// ---------------------------------------------------------------- 4. send
+$('send').onclick = async () => {
+  R.sus_score = susScore(R.sus);
+  R.improve = $('improve').value.trim();
+  R.minutes = Math.round((Date.now() - t0) / 6000) / 10;
+  const data = JSON.stringify(R);
+  $('send').disabled = true; $('send').textContent = 'Sending…';
+  let sent = false;
+  if (FORM_ACTION && FORM_FIELD) {
+    try {
+      await fetch(FORM_ACTION, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ [FORM_FIELD]: data }) });
+      sent = true;
+    } catch {}
+  }
+  $('s-sus').hidden = true; $('s-end').hidden = false; scrollTo(0, 0);
+  if (!sent) { $('end-msg').hidden = true; $('fallback').hidden = false; $('fallback-text').value = data; }
+};
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('fallback-text').value); $('copy').textContent = 'Copied ✓'; }
+  catch { $('fallback-text').select(); }
+};
+</script>
+</body>
+</html>

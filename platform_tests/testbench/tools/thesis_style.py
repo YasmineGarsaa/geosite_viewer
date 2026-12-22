@@ -16,7 +16,8 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[4]
-WRITING = ROOT / "writing"
+WRITING = ROOT / "writing"          # thesis chapters and what goes to the supervisor
+WORKING = ROOT / "working_docs"     # planning and background documents
 
 
 class C:
@@ -176,12 +177,12 @@ def use_matplotlib():
         "font.size": 10, "text.color": hexc(C.INK), "axes.labelcolor": hexc(C.INK),
         "axes.edgecolor": hexc(C.LINE), "xtick.color": hexc(C.GREY), "ytick.color": hexc(C.GREY),
         "axes.prop_cycle": mpl.cycler(color=[hexc(x) for x in (C.GREEN, C.BLUE, C.SAND, C.BROWN, C.GREY)]),
-        "figure.dpi": 200, "savefig.dpi": 200, "savefig.bbox": "tight", "savefig.pad_inches": 0.08,
+        "figure.dpi": 300, "savefig.dpi": 300, "savefig.bbox": "tight", "savefig.pad_inches": 0.08,
     })
 
 
 if __name__ == "__main__":
-    for f in sorted(WRITING.glob("*.docx")):
+    for f in sorted([*WRITING.glob("*.docx"), *WORKING.glob("*.docx")]):
         if f.name.startswith("~$"):
             continue
         restyle(f)

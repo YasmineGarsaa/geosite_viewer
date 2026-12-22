@@ -30,7 +30,7 @@ def arrow(ax, x1, y1, x2, y2):
 
 
 def canvas(w, h):
-    fig, ax = plt.subplots(figsize=(w, h), dpi=200)
+    fig, ax = plt.subplots(figsize=(w, h), dpi=300)
     ax.set_xlim(0, w); ax.set_ylim(0, h); ax.axis("off")
     return fig, ax
 
@@ -43,7 +43,7 @@ def research_design():
              ("Requirements", ["3 user groups,", "13 features"]),
              ("Data", ["8 geosites: models,", "texts, points"]),
              ("Prototype", ["three.js web app", "+ speed tests"]),
-             ("Usability study", ["tasks, think-aloud,", "SUS questionnaire"])]
+             ("Usability study", ["online: 5 tasks,", "SUS questionnaire"])]
     w, gap = 1.38, 0.3
     for i, (t, l) in enumerate(steps):
         x = 0.05 + i * (w + gap)
@@ -90,43 +90,44 @@ def session():
     fig.savefig(OUT / "fig7_usability_session.png", bbox_inches="tight"); plt.close(fig)
 
 
-def label(img, text):
+HQ = SHOTS / "hq"   # sharp screenshots (device scale 2–3), taken with tools/shoot.mjs
+
+
+def label(img, text, size=40):
     d = ImageDraw.Draw(img)
-    try: f = ImageFont.truetype("arialbd.ttf", 22)
+    try: f = ImageFont.truetype("calibrib.ttf", size)
     except OSError: f = ImageFont.load_default()
-    d.rectangle([0, 0, d.textlength(text, font=f) + 16, 34], fill=(31, 42, 46))
-    d.text((8, 5), text, fill="white", font=f)
+    w = d.textlength(text, font=f)
+    d.rounded_rectangle((16, 16, 16 + w + 28, 16 + size + 20), radius=10, fill=GREEN)
+    d.text((30, 24), text, font=f, fill="white")
     return img
 
 
-# Figure 2 – platforms tested (montage of Phase 1 screenshots)
 def platforms():
-    names = [("sketchfab_embed.jpg", "Sketchfab"), ("potree_measurements.jpg", "Potree"), ("modelviewer_outcrop.jpg", "model-viewer"),
-             ("v3geo_viewer.jpg", "V3Geo"), ("threejs_measurement.jpg", "three.js")]
-    ims = [label(Image.open(SHOTS / f).convert("RGB").resize((922, 383)), n) for f, n in names]
-    W, H, g = 922, 383, 12
+    names = [("platform_sketchfab.jpg", "Sketchfab"), ("platform_potree.jpg", "Potree"),
+             ("platform_modelviewer.jpg", "model-viewer"), ("platform_v3geo.jpg", "V3Geo"), ("platform_threejs.jpg", "three.js")]
+    W, H, g = 1200, 560, 16
+    ims = [label(Image.open(HQ / f).convert("RGB").resize((W, H), Image.LANCZOS), n) for f, n in names]
     m = Image.new("RGB", (2 * W + g, 3 * H + 2 * g), "white")
     for i, im in enumerate(ims):
         m.paste(im, ((i % 2) * (W + g), (i // 2) * (H + g)))
-    m.save(OUT / "fig2_platforms.jpg", quality=88)
-
-
-def crop(name, box_, out, size=None):
-    im = Image.open(APP / name).convert("RGB").crop(box_)
-    if size: im = im.resize(size)
-    im.save(OUT / out, quality=90)
-    return im
+    m.save(OUT / "fig2_platforms.jpg", quality=92)
 
 
 def app_shots():
-    crop("screenshot-1797630476675-1.jpg", (150, 80, 1370, 630), "fig3_map.jpg")
-    crop("screenshot-1797630476677-2.jpg", (150, 80, 1370, 540), "fig6a_catalogue.jpg")
-    a = crop("screenshot-1797630491871-3.jpg", (318, 50, 1200, 575), "fig6b_site_tour.jpg")
-    b = crop("screenshot-1797630505153-4.jpg", (325, 110, 917, 470), "fig6c_measure.jpg")
-    crop("screenshot-1797630545013-6.jpg", (5, 5, 1190, 685), "fig6d_phone.jpg")
+    for src, out in [("app_map.jpg", "fig3_map.jpg"), ("app_site_tour.jpg", "fig6b_site_tour.jpg"),
+                     ("app_measure.jpg", "fig6c_measure.jpg"), ("app_annotations.jpg", "fig5_annotations.jpg"),
+                     ("study_phone.jpg", "fig7_study_page.jpg")]:
+        Image.open(HQ / src).save(OUT / out, quality=92)
+    phones = [Image.open(HQ / f"phone_{n}.jpg") for n in ("site", "catalogue", "open")]
+    g = 60
+    m = Image.new("RGB", (sum(p.width for p in phones) + 2 * g, phones[0].height), "white")
+    x = 0
+    for p in phones:
+        m.paste(p, (x, 0)); x += p.width + g
+    m.save(OUT / "fig6d_phone.jpg", quality=92)
 
 
 if __name__ == "__main__":
-    research_design(); pipeline(); session(); platforms()
-    if APP: app_shots()
+    research_design(); pipeline(); platforms(); app_shots()
     print(sorted(p.name for p in OUT.iterdir()))
