@@ -70,7 +70,7 @@ bullets([
     "The study page shows the app with one task at a time at the bottom of the screen. It measures the time of "
     "each task and checks the answer automatically. A task can be skipped.",
     "After the 5 tasks: the 10 SUS statements and one open question (“What should we improve?”).",
-    "At the end the answers are sent anonymously to a Google Form. No names or e-mail addresses are collected.",
+    "At the end the answers are sent to a Google Form. Participants give only a nickname, no real names or e-mail addresses.",
 ])
 
 doc.add_heading("3. Participants", 1)
@@ -110,8 +110,8 @@ bullets([
 
 doc.add_heading("7. Consent and data", 1)
 bullets([
-    "The first screen explains the study; participants confirm that they are 18 or older and agree to take part.",
-    "Answers are anonymous, nothing is sent before the end, and people can stop at any time by closing the page.",
+    "The first screen explains the study. Participants choose a nickname so the answers can be told apart; by pressing Start they agree to take part.",
+    "Answers are anonymous (only a nickname), nothing is sent before the end, and people can stop at any time by closing the page.",
     "The data is used only for this thesis and is reported only as group results.",
 ])
 

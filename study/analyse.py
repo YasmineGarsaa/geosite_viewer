@@ -95,14 +95,14 @@ def main():
         csv.writer(fh).writerows(rows)
 
     # SUS
-    scores = [(r["id"], r.get("group"), r.get("device"), r["sus_score"]) for r in rs if r.get("sus_score") is not None]
+    scores = [(r["id"], r.get("nickname", ""), r.get("group"), r.get("device"), r["sus_score"]) for r in rs if r.get("sus_score") is not None]
     with (res / "sus.csv").open("w", newline="", encoding="utf-8") as fh:
-        csv.writer(fh).writerows([["id", "group", "device", "sus"], *scores])
-    m, ci = mean_ci([s[3] for s in scores])
+        csv.writer(fh).writerows([["id", "nickname", "group", "device", "sus"], *scores])
+    m, ci = mean_ci([s[4] for s in scores])
     lines.append(f"\nSUS: mean {m:.1f}" + (f" (95 % CI {ci[0]:.1f}–{ci[1]:.1f})" if ci else "")
                  + f", n = {len(scores)}; target 68 → " + ("above" if (ci and ci[0] > 68) else "not clearly above" if m >= 68 else "below"))
     for g, name in GROUPS.items():
-        xs = [s[3] for s in scores if s[1] == g]
+        xs = [s[4] for s in scores if s[2] == g]
         if xs:
             lines.append(f"  {name}: mean {st.mean(xs):.1f} (n = {len(xs)})")
 
@@ -113,7 +113,7 @@ def main():
         lines.append(f"\nLoading on the participants' devices: first view median {st.median(fv):.1f} s, "
                      f"main model median {st.median(md):.1f} s (n = {len(md)})" if md else "")
 
-    comments = [f"[{r.get('group')}, {r.get('device')}] {r['improve']}" for r in rs if r.get("improve")]
+    comments = [f"[{r.get('nickname') or r['id']}, {r.get('group')}, {r.get('device')}] {r['improve']}" for r in rs if r.get("improve")]
     (res / "comments.txt").write_text("\n".join(comments) + "\n", encoding="utf-8")
     lines.append(f"\n{len(comments)} improvement comments: see comments.txt")
 

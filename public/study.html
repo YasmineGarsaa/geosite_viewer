@@ -58,14 +58,15 @@
      (geosites) in 3D, then answer 10 quick questions.</p>
   <div class="card small">
     <b>What happens with your answers</b><br>
-    We test the app, not you: if something is hard, that is useful for us. We do not ask for your name or e-mail.
-    The app records how long each task took and your answers, and sends them anonymously to a Google Form of the
+    We test the app, not you: if something is hard, that is useful for us. We do not ask for your real name or e-mail, only a nickname so we can tell the answers apart.
+    The app records how long each task took and your answers, and sends them to a Google Form of the
     study. The results are used only for a master's thesis and are reported only as group results.
     You can stop at any time by closing the page; nothing is sent until the end.
   </div>
-  <label class="opt"><input type="checkbox" id="consent"> <span>I am 18 or older and I agree to take part.</span></label>
-  <h2>Two questions about you</h2>
-  <p class="muted small" style="margin:0">Which describes you best?</p>
+  <h2>About you</h2>
+  <label class="muted small" for="nick" style="display:block;margin:0 0 4px">Choose a nickname (not your real name)</label>
+  <input type="text" id="nick" maxlength="30" autocomplete="off" placeholder="e.g. RockFan22">
+  <p class="muted small" style="margin:12px 0 0">Which describes you best?</p>
   <div id="group">
     <label class="opt"><input type="radio" name="group" value="student"> <span>Student of geography, geology or a related subject</span></label>
     <label class="opt"><input type="radio" name="group" value="public"> <span>No geology background (interested visitor)</span></label>
@@ -80,6 +81,7 @@
     <b>How it works:</b> the app opens with a task at the bottom of the screen. Do the task in the app, then type your
     answer (if asked) and press <b>Done</b>. If you cannot find it, press <b>Skip</b> – that is fine too.
   </div>
+  <p class="muted small">By pressing Start you agree to take part.</p>
   <button class="btn solid" id="start" disabled>Start the tasks</button>
 </section>
 
@@ -151,7 +153,7 @@ const SUS = [
   'I found the various functions in this website were well integrated.',
   'I thought there was too much inconsistency in this website.',
   'I would imagine that most people would learn to use this website very quickly.',
-  'I found the website very cumbersome to use.',
+  'I found the website very awkward to use.',
   'I felt very confident using the website.',
   'I needed to learn a lot of things before I could get going with this website.',
 ];
@@ -168,7 +170,7 @@ const R = {                                   // what is sent at the end
     : Math.min(screen.width, screen.height) < 600 ? 'phone' : 'tablet',
   screen: `${screen.width}x${screen.height}`,
   browser: (navigator.userAgent.match(/(Firefox|Edg|OPR|Chrome|Safari)\/[\d.]+/) || ['other'])[0],
-  group: null, used3d: null, tasks: [], sus: Array(10).fill(null), sus_score: null, improve: '', minutes: null,
+  nickname: '', group: null, used3d: null, tasks: [], sus: Array(10).fill(null), sus_score: null, improve: '', minutes: null,
   first_view_ms: null, model_ms: null,
 };
 const t0 = Date.now();
@@ -177,9 +179,11 @@ const t0 = Date.now();
 function readyToStart() {
   R.group = document.querySelector('input[name=group]:checked')?.value || null;
   R.used3d = document.querySelector('input[name=used3d]:checked')?.value || null;
-  $('start').disabled = !($('consent').checked && R.group && R.used3d);
+  R.nickname = $('nick').value.trim().slice(0, 30);
+  $('start').disabled = !(R.nickname && R.group && R.used3d);
 }
 $('s-welcome').addEventListener('change', readyToStart);
+$('nick').addEventListener('input', readyToStart);
 $('start').onclick = () => { $('s-welcome').hidden = true; $('taskview').classList.add('on'); showTask(0); };
 
 // ---------------------------------------------------------------- 2. tasks

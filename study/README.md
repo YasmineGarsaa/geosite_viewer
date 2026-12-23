@@ -5,7 +5,7 @@ Participants open one link, do 5 short tasks in the app and answer the 10 SUS qu
 - Study link: https://yasminegarsaa.github.io/geosite_viewer/study.html
 - Pilot link (answers are marked as pilot and left out of the analysis): https://yasminegarsaa.github.io/geosite_viewer/study.html?pilot
 
-The page records the time and answer of every task, checks the answers, and sends everything at the end as one anonymous text to a Google Form. No names or e-mail addresses are collected.
+The page records the time and answer of every task, checks the answers, and sends everything at the end as one text to a Google Form. Participants give only a nickname (no real names or e-mail addresses), so the answers can be told apart.
 
 ## One-time setup: the Google Form
 1. In Google Forms create a blank form, e.g. "Geosite Viewer study". Add **one** question of type **Paragraph**, titled `data`.

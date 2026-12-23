@@ -203,7 +203,7 @@ para(d, "")
 para(d, "We aim for about 20 participants from the three user groups; around 10 people usually find most usability "
         "problems (Hwang & Salvendy, 2010). Two people test the study page first. For each task we report the success "
         "rate and the median time, and we compare the mean SUS score, with its 95 % confidence interval, with the "
-        "average of 68 (Lewis, 2018; Sauro & Lewis, 2016). The answers are anonymous: the page asks only for the user "
+        "average of 68 (Lewis, 2018; Sauro & Lewis, 2016). The answers are anonymous: the page asks only for a nickname, the user "
         "group and whether the person has used 3D models on websites before, and it sends the answers to a Google Form "
         "only at the end.")
 
