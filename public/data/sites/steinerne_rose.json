@@ -131,5 +131,41 @@
     "coordinates": "checked (see location note)",
     "updated": "2026-12-18"
   },
-  "reserve": false
+  "reserve": false,
+  "hu": {
+    "name": "Steinerne Rose („Kőrózsa”, párnaláva)",
+    "region": "Saalburg-Ebersdorf, Türingia",
+    "site_type": "párnaláva",
+    "protection": [
+      "Természeti emlék (Naturdenkmal)",
+      "Türingiai-palahegység / Felső-Saale Natúrpark"
+    ],
+    "geology": {
+      "rock": "Pikrit (párnaláva); egyes források szerint diabáz",
+      "age": "Középső devon, kb. 390 millió éves",
+      "process": "A láva a tengerfenéken tört a felszínre, és koncentrikus rétegű, párna alakú testekké hűlt. A mállás szétválasztja a rétegeket, így azok nyíló rózsabimbóra emlékeztetnek."
+    },
+    "text_public": "Ez a „Kőrózsa” egykor forró láva volt, amely mintegy 390 millió éve ömlött ki a tengerfenéken. A láva kerek párnákká hűlt, amelyek rétegei a hagymáéhoz hasonlók – a mállás rózsaként nyitotta szét őket.",
+    "text_student": "A középső devon tenger alatti láva (a türingiai földtani szolgálat szerint pikrit) koncentrikus belső szerkezetű párnatesteket alkotott, amelyeket később agyagpala zárt körül. 2013-ban Németország második legszebb természeti csodájának választották.",
+    "location_note": "Steinerne Rose természeti emlék (Wikipédia és Wikimedia Commons, 2026. dec. 18.)",
+    "method": "Fotogrammetria",
+    "annotations": [
+      {
+        "title": "Párna-„szirmok”",
+        "text": "Egy lávapárna koncentrikus rétegei, amelyeket a mállás nyitott szét."
+      },
+      {
+        "title": "A párna magja",
+        "text": "A lekerekített forma mutatja, hogyan hűlt a láva kívülről befelé."
+      },
+      {
+        "title": "Környező kőzet",
+        "text": "A párnákat fiatalabb agyagpala veszi körül."
+      }
+    ],
+    "photos": [
+      "A „rózsa”: hagymaszerűen rétegzett lávapárnák",
+      "A Steinerne Rose 1975-ben"
+    ]
+  }
 }

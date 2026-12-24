@@ -17,8 +17,9 @@ In the examples the new site is called `my_site`. Use a short id with lower-case
 | 4 | Write the site entry (texts, geology, credit) | `make_site_json.py` |
 | 5 | Place the annotation points and choose the starting view | `threejs.html?place=1` |
 | 6 | Add photos (optional) | `photos.json` |
-| 7 | Generate the site files and the thumbnail | `make_site_json.py`, `tools/thumbnails.html` |
-| 8 | Check, add sources to Zotero, publish | `npm.cmd run dev`, `git push` |
+| 7 | Add the Hungarian texts | `hungarian.json` |
+| 8 | Generate the site files, the thumbnail and the QR code | `make_site_json.py`, `tools/thumbnails.html`, `make_qr.py` |
+| 9 | Check, add sources to Zotero, publish | `npm.cmd run dev`, `git push` |
 
 ## 1. Find and download a model
 
@@ -152,20 +153,33 @@ Save a version about 960 px wide as `public/photos/my_site_1.jpg` and add an ent
 
 Add the photo to Zotero too.
 
-## 7. Generate the site files and the thumbnail
+## 7. Hungarian texts
+
+The app also has a Hungarian version. Add the site to `platform_tests/testbench/tools/hungarian.json` with the
+same fields as the other sites there (name, region, site type, protection, geology, the two texts, location note,
+method, the three tour points and the photo captions, in the same order as in English). Without this entry the
+site simply shows its English texts in the Hungarian version.
+
+## 8. Generate the site files, the thumbnail and the QR code
 
 ```
 python platform_tests/testbench/tools/make_site_json.py
 ```
 
 This writes `public/data/sites/my_site.json` and updates `public/data/sites.json` (catalogue and map).
+Then make the QR code for signs at the site:
+
+```
+python platform_tests/testbench/tools/make_qr.py
+```
+
 It prints one line per site; check that the new site appears with the right size and 3 annotations.
 
 For the catalogue picture, keep `npm.cmd run dev` running and open
 http://127.0.0.1:5173/tools/thumbnails.html once. It saves `public/images/my_site.jpg`
 (and renews the other thumbnails).
 
-## 8. Check and publish
+## 9. Check and publish
 
 With `npm.cmd run dev` running, check:
 
@@ -173,7 +187,8 @@ With `npm.cmd run dev` running, check:
 - the site page opens at a good view, the three points sit on the right features, the tour works
 - the phone version: add `?detail=mobile&timing=1` before the `#` in the address
   (for example http://127.0.0.1:5173/?detail=mobile&timing=1#/site/my_site); the box at the top left shows the load times
-- the **Data & licence** tab shows the right author and licence
+- the **Data & licence** tab shows the right author and licence, and the QR code
+- the Hungarian version (button **Magyar** in the menu)
 - on a phone-sized window (F12, then Ctrl+Shift+M)
 
 Then publish:

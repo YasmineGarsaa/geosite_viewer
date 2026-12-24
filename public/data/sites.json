@@ -16,7 +16,14 @@
     "rock_group": "Limestone",
     "era": "Mesozoic",
     "model_mb": 4.4,
-    "thumbnail": "images/baradla_dragonhead.jpg"
+    "thumbnail": "images/baradla_dragonhead.jpg",
+    "hu": {
+      "name": "Baradla-barlang – Sárkányfej",
+      "region": "Aggteleki-karszt, Borsod-Abaúj-Zemplén",
+      "site_type": "barlang / cseppkő",
+      "rock": "Mészkő (befoglaló kőzet); maga a cseppkő kalcit",
+      "age": "A befoglaló mészkő: középső triász (ladin), kb. 230 millió éves"
+    }
   },
   {
     "id": "tohonya_niche",
@@ -35,7 +42,14 @@
     "rock_group": "Limestone",
     "era": "Mesozoic",
     "model_mb": 7.8,
-    "thumbnail": "images/tohonya_niche.jpg"
+    "thumbnail": "images/tohonya_niche.jpg",
+    "hu": {
+      "name": "Tohonya-szurdoki kőfülke",
+      "region": "Aggteleki-karszt (Jósvafő mellett), Borsod-Abaúj-Zemplén",
+      "site_type": "karsztforma / kőfülke",
+      "rock": "Mészkő",
+      "age": "Triász (az Aggteleki-karszt alapkőzete)"
+    }
   },
   {
     "id": "csevi_shelter",
@@ -54,7 +68,14 @@
     "rock_group": "Limestone",
     "era": "Mesozoic",
     "model_mb": 4.9,
-    "thumbnail": "images/csevi_shelter.jpg"
+    "thumbnail": "images/csevi_shelter.jpg",
+    "hu": {
+      "name": "Csévi-szirti sziklaeresz",
+      "region": "Pilis (Piliscsév fölött), Komárom-Esztergom",
+      "site_type": "sziklaeresz / sziklafal",
+      "rock": "Mészkő (a Csévi-szirtek szelvényéből dachsteini mészkövet írtak le)",
+      "age": "Késő triász, kb. 210 millió éves"
+    }
   },
   {
     "id": "kisgerecse_wall",
@@ -73,7 +94,14 @@
     "rock_group": "Limestone",
     "era": "Mesozoic",
     "model_mb": 3.8,
-    "thumbnail": "images/kisgerecse_wall.jpg"
+    "thumbnail": "images/kisgerecse_wall.jpg",
+    "hu": {
+      "name": "Kis-Gerecse, Illúzió-fal",
+      "region": "Gerecse, Komárom-Esztergom",
+      "site_type": "kőfejtőfal / rétegzett mészkő",
+      "rock": "Rétegzett mészkő",
+      "age": "Késő triász – kora jura, kb. 210–180 millió éves (a fal pontos rétegtani egysége: ellenőrizendő)"
+    }
   },
   {
     "id": "broadhaven_folds",
@@ -92,7 +120,14 @@
     "rock_group": "Sandstone & shale",
     "era": "Palaeozoic",
     "model_mb": 12.3,
-    "thumbnail": "images/broadhaven_folds.jpg"
+    "thumbnail": "images/broadhaven_folds.jpg",
+    "hu": {
+      "name": "Broad Haven-i redők",
+      "region": "Pembrokeshire, Wales",
+      "site_type": "redők és feltolódások egy tengerparti sziklafalban",
+      "rock": "Homokkövek, aleurolitok, agyagpalák és vékony szénrétegek",
+      "age": "Késő karbon (kb. 310 millió éves)"
+    }
   },
   {
     "id": "lesvos_olympus",
@@ -111,7 +146,14 @@
     "rock_group": "Metamorphic",
     "era": "Palaeozoic–Mesozoic",
     "model_mb": 13.1,
-    "thumbnail": "images/lesvos_olympus.jpg"
+    "thumbnail": "images/lesvos_olympus.jpg",
+    "hu": {
+      "name": "Az Olümposz tektonikus ablaka, Leszbosz",
+      "region": "Leszbosz szigete, Észak-Égei-tenger",
+      "site_type": "tektonikus ablak / hegyvidéki táj",
+      "rock": "Az alsó egység metamorf kőzetei (kristályos palák, márványok) a rátolt ofiolitos kőzetek alatt",
+      "age": "Aljzatkőzetek: késő paleozoikum–triász; felszínre kerülés a késő eocénben–oligocénben"
+    }
   },
   {
     "id": "steinerne_rose",
@@ -130,7 +172,14 @@
     "rock_group": "Volcanic",
     "era": "Palaeozoic",
     "model_mb": 6.5,
-    "thumbnail": "images/steinerne_rose.jpg"
+    "thumbnail": "images/steinerne_rose.jpg",
+    "hu": {
+      "name": "Steinerne Rose („Kőrózsa”, párnaláva)",
+      "region": "Saalburg-Ebersdorf, Türingia",
+      "site_type": "párnaláva",
+      "rock": "Pikrit (párnaláva); egyes források szerint diabáz",
+      "age": "Középső devon, kb. 390 millió éves"
+    }
   },
   {
     "id": "teufelstisch",
@@ -149,7 +198,14 @@
     "rock_group": "Sandstone & shale",
     "era": "Mesozoic",
     "model_mb": 4.2,
-    "thumbnail": "images/teufelstisch.jpg"
+    "thumbnail": "images/teufelstisch.jpg",
+    "hu": {
+      "name": "Teufelstisch („Ördögasztal”)",
+      "region": "Pfalzi-erdő (Hinterweidenthal), Rajna-vidék-Pfalz",
+      "site_type": "eróziós forma / sziklaoszlop",
+      "rock": "Közepes és durva szemcséjű homokkő",
+      "age": "Kora triász (tarka homokkő, Buntsandstein), kb. 250 millió éves"
+    }
   },
   {
     "id": "blauer_stein",

@@ -117,5 +117,38 @@
     "coordinates": "checked (see location note)",
     "updated": "2026-12-18"
   },
-  "reserve": false
+  "reserve": false,
+  "hu": {
+    "name": "Tohonya-szurdoki kőfülke",
+    "region": "Aggteleki-karszt (Jósvafő mellett), Borsod-Abaúj-Zemplén",
+    "site_type": "karsztforma / kőfülke",
+    "protection": [
+      "Aggteleki Nemzeti Park",
+      "UNESCO világörökségi terület (Aggteleki-karszt)"
+    ],
+    "geology": {
+      "rock": "Mészkő",
+      "age": "Triász (az Aggteleki-karszt alapkőzete)",
+      "process": "Kis mélyedés a szurdok falában, amelyet a mészkő oldódása és a mállás tágított ki."
+    },
+    "text_public": "A Jósvafő melletti Tohonya-szurdok keskeny, meredek, sziklás falú völgy. Ez a kis kőfülke megmutatja, hogyan oldja lassan a víz a mészkövet, és hogyan váj bele üregeket.",
+    "text_student": "Az Aggteleki-karszt főként triász mészkőből és dolomitból épül fel. A kőfülkék a karsztvölgyek falában található sekély üregek, amelyeket az oldódás és a fagyaprózódás tágít. A szurdok a jósvafői források körüli karsztvízrendszerhez tartozik.",
+    "location_note": "Tohonya-szurdok, a Tohonya–Kuriszlán tanösvény 7. állomása; a fülke pontos helye a szurdokban nem ismert (OpenStreetMap alapján ellenőrizve, 2026. dec. 18.)",
+    "method": "Telefonos LiDAR-szkennelés (Scaniverse)",
+    "annotations": [
+      {
+        "title": "A fülke nyílása",
+        "text": "Az üreget a mészkövet oldó víz tágította ki."
+      },
+      {
+        "title": "Sziklaeresz",
+        "text": "A fülke fölötti keményebb kőzet kis tetőt alkot."
+      },
+      {
+        "title": "A fülke alja",
+        "text": "A fülke alján törmelék és talaj gyűlik össze."
+      }
+    ],
+    "photos": []
+  }
 }

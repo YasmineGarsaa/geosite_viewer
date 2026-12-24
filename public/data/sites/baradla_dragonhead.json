@@ -136,5 +136,41 @@
     "coordinates": "checked (see location note)",
     "updated": "2026-12-18"
   },
-  "reserve": false
+  "reserve": false,
+  "hu": {
+    "name": "Baradla-barlang – Sárkányfej",
+    "region": "Aggteleki-karszt, Borsod-Abaúj-Zemplén",
+    "site_type": "barlang / cseppkő",
+    "protection": [
+      "UNESCO világörökség: Az Aggteleki-karszt és a Szlovák-karszt barlangjai (1995)",
+      "Aggteleki Nemzeti Park"
+    ],
+    "geology": {
+      "rock": "Mészkő (befoglaló kőzet); maga a cseppkő kalcit",
+      "age": "A befoglaló mészkő: középső triász (ladin), kb. 230 millió éves",
+      "process": "Cseppkő ott nő, ahol oldott kalcium-karbonátban gazdag víz csepeg a barlangba, szén-dioxidot ad le, és vékony kalcitréteget hagy maga után – rétegről rétegre, több ezer év alatt."
+    },
+    "text_public": "A Baradla-barlang mélyén a csepegő víz egy sárkányfejre emlékeztető képződményt épített. A Baradla Szlovákiában Domica-barlangként folytatódik; együtt több mint 25 km hosszúak, és a UNESCO világörökség részei. A Sárkányfej a Vörös-tói bejárattól induló túrán látható.",
+    "text_student": "A barlang középső triász, wettersteini típusú lagúnamészkőben oldódott ki. Az olyan cseppkövek, mint ez az összetett állócseppkő, kalcitkiválással keletkeznek, amikor a csepegő vízből CO2 távozik. A „Sárkányfej”-hez hasonló formák a csepegési pontok és a vízfolyás időbeli változásából adódnak.",
+    "location_note": "A Baradla-barlang Vörös-tói bejárata, ahonnan a Sárkányfej mellett vezető túra indul; maga a képződmény a barlang belsejében van (OpenStreetMap alapján ellenőrizve, 2026. dec. 18.)",
+    "method": "Telefonos LiDAR-szkennelés (Scaniverse)",
+    "annotations": [
+      {
+        "title": "Állócseppkő-csúcsok",
+        "text": "Minden hegyes oszlop a saját csepegési pontja alatt nőtt felfelé."
+      },
+      {
+        "title": "A „sárkányfej”",
+        "text": "A felszínen lefolyó víz formálta a lekerekített „fejet” és „orrot”."
+      },
+      {
+        "title": "Cseppkőlefolyás az alján",
+        "text": "Ahol a víz elfolyt, vékony kalcitlemezek terültek szét az aljzaton."
+      }
+    ],
+    "photos": [
+      "A Sárkányfej cseppkő a Baradla-barlangban",
+      "A Sárkányfej másik nézetből"
+    ]
+  }
 }

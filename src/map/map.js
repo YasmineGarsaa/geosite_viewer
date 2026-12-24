@@ -2,6 +2,7 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { esc, shortRegion } from '../components/ui.js';
+import { t } from '../i18n.js';
 
 const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
@@ -10,9 +11,9 @@ const pin = hu => L.divIcon({ className: '', html: `<span class="pin ${hu ? 'hu'
 
 export function mapPage(root, sites) {
   root.innerHTML = `
-    <h1>Map</h1>
-    <p class="legend"><span class="pin hu small"></span> Hungary <span class="pin small"></span> other countries
-      <span class="muted">· pins show the site or the nearest access point</span></p>
+    <h1>${t('Map')}</h1>
+    <p class="legend"><span class="pin hu small"></span> ${t('Hungary')} <span class="pin small"></span> ${t('other countries')}
+      <span class="muted">${t('· pins show the site or the nearest access point')}</span></p>
     <div class="bigmap"><div id="map"></div><div class="sheet" hidden></div></div>`;
   const map = L.map(root.querySelector('#map'), { scrollWheelZoom: true });
   L.tileLayer(TILES, { maxZoom: 18, attribution: ATTR }).addTo(map);
@@ -21,11 +22,11 @@ export function mapPage(root, sites) {
     .addTo(map)
     .on('click', () => {
       sheet.hidden = false;
-      sheet.innerHTML = `<button class="close" aria-label="Close">×</button>
+      sheet.innerHTML = `<button class="close" aria-label="${t('Close')}">×</button>
         <img src="${s.thumbnail}" alt="" onerror="this.remove()">
-        <h3>${esc(s.name)}</h3><p class="muted">${esc(s.country)} · ${esc(shortRegion(s))}</p>
-        <p>${esc(s.site_type)} · ${esc(s.rock_group)}</p>
-        <a class="btn solid" href="#/site/${s.id}">Open 3D model</a>`;
+        <h3>${esc(s.name)}</h3><p class="muted">${esc(t(s.country))} · ${esc(shortRegion(s))}</p>
+        <p>${esc(s.site_type)} · ${esc(t(s.rock_group))}</p>
+        <a class="btn solid" href="#/site/${s.id}">${t('Open 3D model')}</a>`;
       sheet.querySelector('.close').onclick = () => { sheet.hidden = true; };
     }));
   map.fitBounds(L.featureGroup(markers).getBounds().pad(0.15));

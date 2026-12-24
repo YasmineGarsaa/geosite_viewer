@@ -117,5 +117,37 @@
     "coordinates": "checked (see location note)",
     "updated": "2026-12-18"
   },
-  "reserve": false
+  "reserve": false,
+  "hu": {
+    "name": "Kis-Gerecse, Illúzió-fal",
+    "region": "Gerecse, Komárom-Esztergom",
+    "site_type": "kőfejtőfal / rétegzett mészkő",
+    "protection": [
+      "Gerecsei Tájvédelmi Körzet"
+    ],
+    "geology": {
+      "rock": "Rétegzett mészkő",
+      "age": "Késő triász – kora jura, kb. 210–180 millió éves (a fal pontos rétegtani egysége: ellenőrizendő)",
+      "process": "A mészkő tengerben, rétegekben rakódott le; a falat a kőfejtés tárta fel, a robbantás töredezett felszíneket hagyott."
+    },
+    "text_public": "Ez az egykori kőfejtőfal tengerfenéken, rétegekben lerakódott, mintegy 200 millió éves mészkövet mutat. Ma Magyarország egyik legismertebb mászósziklája – a modellen látható színes vonalak mászóutak.",
+    "text_student": "A Gerecse a Dunántúli-középhegység része, és főként késő triász dachsteini mészkőből áll, amelyet helyenként jura rétegek fednek. A kis-gerecsei kőfejtő a kora jura (toarci) Kisgerecsei Márga Formáció típusszelvénye; a közeli Tardos vörös, ammoniteszes jura mészkövéről ismert. Megjegyzés: a mászóutak a modell textúrájára vannak festve.",
+    "location_note": "A Kis-Gerecse mászófala a régi kőfejtőben (OpenStreetMap alapján ellenőrizve, 2026. dec. 18.)",
+    "method": "Fotogrammetria",
+    "annotations": [
+      {
+        "title": "Mészkőrétegek",
+        "text": "Minden vízszintes réteg egy-egy időszak, amikor üledék ülepedett le a tengerfenéken."
+      },
+      {
+        "title": "A fal teteje",
+        "text": "A felső részen a kőfejtési robbantások okozta repedések látszanak."
+      },
+      {
+        "title": "A kőfejtő alja",
+        "text": "Itt a kőfejtés befejezéséig fejtették a kőzetet."
+      }
+    ],
+    "photos": []
+  }
 }

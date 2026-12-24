@@ -1,10 +1,13 @@
 // GeoViewer – three.js viewer for one geosite model.
 // Loads a compressed GLB (Meshopt + WebP), opens at the stored starting view, shows numbered
 // annotation markers, flies to them (guided tour), measures distances and cleans up after itself.
+import { t, num } from '../i18n.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+// unpack the compressed geometry in background threads, so the page stays responsive while a model loads
+MeshoptDecoder.useWorkers?.(Math.min(4, Math.max(1, (navigator.hardwareConcurrency || 2) - 1)));
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
@@ -108,7 +111,14 @@ export class GeoViewer {
     this.version = chooseDetail(site.model);
     const full = await get(this.version === 'mobile' ? site.model.mobile : site.model.file, 'full');
     if (this.disposed) { disposeTree(full); return; }
-    if (this.model) { this.scene.remove(this.model); disposeTree(this.model); }
+    if (this.model) {
+      this.scene.remove(this.model);
+      // keep the light preview (geometry only, no textures) for the label visibility checks:
+      // casting rays through 10 % of the triangles is much quicker and keeps the page responsive
+      this.occluder = this.model;
+      this.occluder.updateMatrixWorld(true);
+      disposeTree(this.occluder);   // frees the graphics memory; the geometry stays readable for the checks
+    }
     this.model = full;
     this.scene.add(full);
     if (this.detail !== 'preview') this.setup();   // no preview: first time the camera is set up
@@ -161,7 +171,7 @@ export class GeoViewer {
     const el = document.createElement('button');
     el.className = 'ann';
     el.innerHTML = `<b>${a.id}</b><span>${a.title}</span>`;
-    el.setAttribute('aria-label', `Point ${a.id}: ${a.title}`);
+    el.setAttribute('aria-label', t('Point {n}: {title}', { n: a.id, title: a.title }));
     el.addEventListener('click', ev => { ev.stopPropagation(); this.onMarker(i); });
     const o = new CSS2DObject(el);
     o.position.fromArray(a.position);
@@ -270,10 +280,10 @@ export class GeoViewer {
   }
 
   /** True if nothing of the model lies between the camera position pos and the point p. */
-  sees(pos, p) {
+  sees(pos, p, target = this.model) {
     const d = pos.distanceTo(p);
     const ray = new THREE.Raycaster(pos, p.clone().sub(pos).normalize(), 0, d);
-    const hit = ray.intersectObject(this.model, true)[0];
+    const hit = ray.intersectObject(target, true)[0];
     return !hit || hit.distance > d - this.radius * 0.03;
   }
 
@@ -282,7 +292,8 @@ export class GeoViewer {
     clearTimeout(this.occTimer);
     this.occTimer = setTimeout(() => {
       if (!this.model) return;
-      for (const m of this.markers) m.element.classList.toggle('behind', !this.sees(this.camera.position, m.position));
+      const target = this.occluder || this.model;
+      for (const m of this.markers) m.element.classList.toggle('behind', !this.sees(this.camera.position, m.position, target));
     }, 150);
   }
 
@@ -325,7 +336,7 @@ export class GeoViewer {
     const d = a.distanceTo(b), dh = Math.abs(b.y - a.y);
     const el = document.createElement('div');
     el.className = 'mlabel';
-    el.textContent = `${fmt(d)} (height difference ${fmt(dh)})`;
+    el.textContent = `${fmt(d)} (${t('height difference {d}', { d: fmt(dh) })})`;
     const lab = new CSS2DObject(el);
     lab.position.copy(a).lerp(b, 0.5);
     this.scene.add(lab); this.measureObjs.push(lab);
@@ -347,6 +358,7 @@ export class GeoViewer {
     this.controls.dispose();
     this.clearMeasure();
     disposeTree(this.scene);
+    this.occluder = null;
     this.markers.forEach(m => m.element.remove());
     this.renderer.dispose();
     this.renderer.forceContextLoss();
@@ -354,4 +366,4 @@ export class GeoViewer {
   }
 }
 
-export const fmt = m => m >= 1000 ? `${(m / 1000).toFixed(2)} km` : m >= 10 ? `${m.toFixed(1)} m` : `${m.toFixed(2)} m`;
+export const fmt = m => m >= 1000 ? `${num(m / 1000, 2)} km` : m >= 10 ? `${num(m, 1)} m` : `${num(m, 2)} m`;

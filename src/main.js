@@ -3,12 +3,30 @@ import './style.css';
 import { listSites } from './data/store.js';
 import { homePage, cataloguePage } from './catalogue/catalogue.js';
 import { esc } from './components/ui.js';
+import { lang, setLang, t } from './i18n.js';
+import { registerOffline } from './offline.js';
 
 const root = document.getElementById('app');
 let sites = [], cleanup = null, routeId = 0;
 
 function aboutPage(root) {
-  root.innerHTML = `
+  const list = `<ul>${sites.map(s => `<li><a href="#/site/${s.id}">${esc(s.name)}</a></li>`).join('')}</ul>`;
+  root.innerHTML = lang === 'hu' ? `
+    <h1>Névjegy</h1>
+    <div class="prose">
+      <p>A Geosite Viewer földtani értékeket (geotópokat) mutat be interaktív 3D modellként a böngészőben.
+         Prototípus, amely egy webes 3D geoörökség-megjelenítésről szóló mesterszakos szakdolgozathoz készült (2026–2027).</p>
+      <h2>Használat</h2>
+      <ul><li>Húzással forgatod a modellt, görgetéssel vagy két ujjal nagyítasz, jobb gombbal vagy két ujjal mozgatod.</li>
+          <li>A számozott pontok elmagyarázzák, mit látsz; használd a <b>Túra indítása</b> gombot vagy a nyílbillentyűket.</li>
+          <li>A vonalzóval távolságot mérhetsz a valódi méretű modelleken.</li>
+          <li>A <a href="#/open">Saját modell</a> oldalon a számítógépeden lévő .glb fájlt ugyanezekkel az eszközökkel nézheted meg; a fájl nem töltődik fel.</li></ul>
+      <h2>Adatok és licencek</h2>
+      <p>Minden 3D modell a Sketchfabon, Creative Commons Nevezd meg! licenccel (CC BY 4.0) jelent meg,
+         és alakjuk megváltoztatása nélkül tömörítettük őket a webre. Térképadatok © OpenStreetMap közreműködők.</p>
+      ${list}
+      <p class="note">A szövegeket és a helyeket az egyes oldalakon felsorolt forrásokkal vetettük össze (2026. december). A geológusi lektorálás még hátravan.</p>
+    </div>` : `
     <h1>About</h1>
     <div class="prose">
       <p>Geosite Viewer shows geological heritage sites as interactive 3D models in the web browser.
@@ -21,7 +39,7 @@ function aboutPage(root) {
       <h2>Data and licences</h2>
       <p>All 3D models are published on Sketchfab under the Creative Commons Attribution licence (CC BY 4.0)
          and were compressed for the web without changing their shape. Map data © OpenStreetMap contributors.</p>
-      <ul>${sites.map(s => `<li><a href="#/site/${s.id}">${esc(s.name)}</a></li>`).join('')}</ul>
+      ${list}
       <p class="note">Texts and locations were checked against the sources listed on each site page (December 2026). A review by a geologist is still to come.</p>
     </div>`;
 }
@@ -32,7 +50,7 @@ async function route() {
   // a page that finishes loading after the user has already moved on is closed at once
   const keep = fn => { if (id_ === routeId) cleanup = fn; else fn?.(); };
   const [page, id, step] = location.hash.replace(/^#\/?/, '').split('/');
-  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.page === (page === 'site' ? 'sites' : page || 'home')));
+  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.page === (page === 'site' || page === 'sign' ? 'sites' : page || 'home')));
   document.body.classList.remove('menu-open');
   burger.setAttribute('aria-expanded', 'false');
   document.body.dataset.page = page || 'home';
@@ -40,6 +58,7 @@ async function route() {
   if (page === 'sites') cataloguePage(root, sites);
   else if (page === 'map') { const m = await import('./map/map.js'); if (id_ === routeId) keep(m.mapPage(root, sites)); }   // Leaflet loads only when needed
   else if (page === 'about') aboutPage(root);
+  else if (page === 'sign' && id) { const m = await import('./sign/signPage.js'); if (id_ === routeId) await m.signPage(root, id); }   // printable sign with a QR code
   else if (page === 'open') { const m = await import('./viewer/openPage.js'); if (id_ === routeId) keep(m.openPage(root)); }   // view your own file (nothing is uploaded)
   else if (page === 'site' && id) { const m = await import('./viewer/sitePage.js'); if (id_ === routeId) keep(await m.sitePage(root, id, step || '', () => id_ === routeId)); }   // three.js loads only when needed
   else homePage(root, sites);
@@ -48,7 +67,30 @@ async function route() {
   document.title = h1 && page ? `${h1.childNodes[0].textContent.trim()} – Geosite Viewer` : 'Geosite Viewer';
 }
 
+// texts of the header and footer in the chosen language, and the switch to the other language
+document.documentElement.lang = lang;
+document.querySelector('meta[name=description]').content = t('Explore geological heritage sites from Hungary and Europe as interactive 3D models.');
+document.querySelector('.skip').textContent = t('Skip to content');
+document.querySelectorAll('.nav a').forEach(a => { a.textContent = t(a.textContent); });
+document.querySelector('.foot').textContent = t(document.querySelector('.foot').textContent);
+const other = lang === 'hu' ? 'en' : 'hu';
+const switcher = Object.assign(document.createElement('button'), { className: 'lang-switch', textContent: other === 'hu' ? 'Magyar' : 'English' });
+switcher.lang = other;
+switcher.setAttribute('aria-label', other === 'hu' ? 'Magyar nyelvű változat' : 'English version');
+switcher.addEventListener('click', () => setLang(other));
+if (window.top === window) document.querySelector('.nav').appendChild(switcher);   // not inside the study page, which stays in English
+
+// offline use: the app keeps what it has loaded; a note tells the visitor when there is no connection
+registerOffline();
+const offlineNote = Object.assign(document.createElement('div'), { className: 'offline-note', hidden: navigator.onLine });
+offlineNote.setAttribute('role', 'status');
+offlineNote.textContent = t('No internet connection – sites you have opened or saved still work.');
+document.body.prepend(offlineNote);
+addEventListener('online', () => { offlineNote.hidden = true; });
+addEventListener('offline', () => { offlineNote.hidden = false; });
+
 const burger = document.querySelector('.burger');
+burger.setAttribute('aria-label', t('Menu'));
 burger.addEventListener('click', () => burger.setAttribute('aria-expanded', document.body.classList.toggle('menu-open')));
 // skip link: move keyboard focus to the page content (the address bar's #… is used for page switching)
 document.querySelector('.skip').addEventListener('click', e => { e.preventDefault(); root.focus(); });
@@ -57,4 +99,4 @@ listSites().then(all => {
   sites = all.filter(s => !s.reserve);
   addEventListener('hashchange', route);
   route();
-}).catch(() => { root.innerHTML = '<p>Could not load the site list.</p>'; });
+}).catch(() => { root.innerHTML = `<p>${t('Could not load the site list.')}</p>`; });

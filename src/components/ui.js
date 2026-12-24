@@ -1,4 +1,5 @@
 // Small shared helpers for building the pages.
+import { t } from '../i18n.js';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -13,7 +14,7 @@ export function card(s) {
     <div class="card-body">
       <h3>${esc(s.name)}</h3>
       <p class="muted">${COUNTRY[s.country] || esc(s.country)} · ${esc(shortRegion(s))}</p>
-      <p><span class="chip">${esc(s.site_type.split('/')[0].trim())}</span><span class="chip">${esc(s.rock_group)}</span><span class="chip">${esc(s.era)}</span></p>
+      <p><span class="chip">${esc(s.site_type.split('/')[0].trim())}</span><span class="chip">${esc(t(s.rock_group))}</span><span class="chip">${esc(t(s.era))}</span></p>
     </div>
   </a>`;
 }

@@ -191,7 +191,7 @@ let k = 0, shownAt = 0, timer = null;
 function showTask(i) {
   k = i; shownAt = performance.now();
   const t = TASKS[i];
-  $('app').src = 'index.html#/';                       // every task starts on the home page
+  $('app').src = 'index.html?lang=en#/';   // the study is in English, whatever language was chosen before                       // every task starts on the home page
   $('t-step').textContent = `Task ${i + 1} of ${TASKS.length}`;
   $('t-text').textContent = t.text;
   $('t-answer').hidden = !t.ask; $('t-answer').value = ''; $('t-answer').placeholder = t.ask || '';

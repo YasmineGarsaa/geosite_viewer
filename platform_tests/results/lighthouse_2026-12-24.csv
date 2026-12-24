@@ -1,0 +1,15 @@
+# Lighthouse 13.9.1, default mobile settings, built app on a local server, 24 Dec 2026 (after Hungarian version, QR signs, offline mode)
+# Same day comparison of the site page with the version published on 23 Dec (old) shows the same score (old 71-72, new 71-79):
+# the lower site-page score than on 20 Dec comes from the test session, not from the new features.
+# map best_practices 96: OpenStreetMap tiles are 256 px (not sharp on high-density screens); outside the app's control.
+page,performance,accessibility,best_practices,FCP_s,LCP_s,TBT_ms,CLS
+home,99,100,100,0.8,2.2,0,0
+catalogue,99,100,100,0.8,2.3,21,0
+map,95,100,96,1.9,2.7,0,0
+site,78,100,100,0.8,1.5,1009,0.022
+site (3 more runs),71-84,,,0.8,1.8-4.8,412-740,0.022
+site (Hungarian),71,100,100,1.3,4.9,434,0.022
+yourmodel,100,100,100,0.8,1.7,7,0
+sign (QR),100,100,100,0.8,1.3,3,0
+# Fix (24 Dec): label visibility checks now use the light preview model instead of the full model (same result in 192/192 test views)
+site (after fix; 4 runs),73-89,,,0.8,1.7-4.8,327-564,0.022

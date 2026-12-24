@@ -1,0 +1,281 @@
+{
+  "baradla_dragonhead": {
+    "name": "Baradla-barlang – Sárkányfej",
+    "region": "Aggteleki-karszt, Borsod-Abaúj-Zemplén",
+    "site_type": "barlang / cseppkő",
+    "protection": [
+      "UNESCO világörökség: Az Aggteleki-karszt és a Szlovák-karszt barlangjai (1995)",
+      "Aggteleki Nemzeti Park"
+    ],
+    "geology": {
+      "rock": "Mészkő (befoglaló kőzet); maga a cseppkő kalcit",
+      "age": "A befoglaló mészkő: középső triász (ladin), kb. 230 millió éves",
+      "process": "Cseppkő ott nő, ahol oldott kalcium-karbonátban gazdag víz csepeg a barlangba, szén-dioxidot ad le, és vékony kalcitréteget hagy maga után – rétegről rétegre, több ezer év alatt."
+    },
+    "text_public": "A Baradla-barlang mélyén a csepegő víz egy sárkányfejre emlékeztető képződményt épített. A Baradla Szlovákiában Domica-barlangként folytatódik; együtt több mint 25 km hosszúak, és a UNESCO világörökség részei. A Sárkányfej a Vörös-tói bejárattól induló túrán látható.",
+    "text_student": "A barlang középső triász, wettersteini típusú lagúnamészkőben oldódott ki. Az olyan cseppkövek, mint ez az összetett állócseppkő, kalcitkiválással keletkeznek, amikor a csepegő vízből CO2 távozik. A „Sárkányfej”-hez hasonló formák a csepegési pontok és a vízfolyás időbeli változásából adódnak.",
+    "location_note": "A Baradla-barlang Vörös-tói bejárata, ahonnan a Sárkányfej mellett vezető túra indul; maga a képződmény a barlang belsejében van (OpenStreetMap alapján ellenőrizve, 2026. dec. 18.)",
+    "method": "Telefonos LiDAR-szkennelés (Scaniverse)",
+    "annotations": [
+      {
+        "title": "Állócseppkő-csúcsok",
+        "text": "Minden hegyes oszlop a saját csepegési pontja alatt nőtt felfelé."
+      },
+      {
+        "title": "A „sárkányfej”",
+        "text": "A felszínen lefolyó víz formálta a lekerekített „fejet” és „orrot”."
+      },
+      {
+        "title": "Cseppkőlefolyás az alján",
+        "text": "Ahol a víz elfolyt, vékony kalcitlemezek terültek szét az aljzaton."
+      }
+    ],
+    "photos": [
+      "A Sárkányfej cseppkő a Baradla-barlangban",
+      "A Sárkányfej másik nézetből"
+    ]
+  },
+  "broadhaven_folds": {
+    "name": "Broad Haven-i redők",
+    "region": "Pembrokeshire, Wales",
+    "site_type": "redők és feltolódások egy tengerparti sziklafalban",
+    "protection": [
+      "Geological Society: a „100 Great Geosites” egyike",
+      "Pembrokeshire Coast Nemzeti Park"
+    ],
+    "geology": {
+      "rock": "Homokkövek, aleurolitok, agyagpalák és vékony szénrétegek",
+      "age": "Késő karbon (kb. 310 millió éves)",
+      "process": "A variszkuszi hegységképződés során a rétegeket összenyomták, meggyűrték, és feltolódási vetők szabdalták fel."
+    },
+    "text_public": "Broad Havenben a sziklafal kőzetrétegei úgy hajlanak, mint egy összegyűrt szőnyeg. Akkor gyűrődtek meg, amikor két kontinens mintegy 300 millió éve összeütközött, és Európán át húzódó hegyláncot emelt.",
+    "text_student": "A variszkuszi orogén frontján a felső karbon folyóvízi-deltai homokkövek és agyagpalák aszimmetrikus redőket mutatnak, amelyeket észak felé terjedő feltolódások vágnak át (Williams & Chapman 1983; Smallwood 1985: vékonybőrű feltolódásos modell). Legjobban a strandtól kissé északra látható.",
+    "location_note": "A Broad Haven-i strand északi vége, a Den's Door és a Sleek Stone közelében (OpenStreetMap alapján ellenőrizve, 2026. dec. 18.)",
+    "method": "Fotogrammetria (Agisoft PhotoScan)",
+    "annotations": [
+      {
+        "title": "Aszimmetrikus redő",
+        "text": "A redő egyik szára meredekebb a másiknál – ez mutatja a nyomás irányát."
+      },
+      {
+        "title": "Feltolódás",
+        "text": "A feltolódások mentén idősebb rétegek tolódtak fiatalabbak fölé."
+      },
+      {
+        "title": "Abráziós terasz",
+        "text": "A hullámok koptatják a sziklafalat, és frissen, jól láthatóan tartják a szerkezeteket."
+      }
+    ],
+    "photos": [
+      "Sziklatornyok a Broad Haven-i strandon",
+      "A Broad Haven-i strand apálykor"
+    ]
+  },
+  "csevi_shelter": {
+    "name": "Csévi-szirti sziklaeresz",
+    "region": "Pilis (Piliscsév fölött), Komárom-Esztergom",
+    "site_type": "sziklaeresz / sziklafal",
+    "protection": [
+      "Duna–Ipoly Nemzeti Park (fokozottan védett terület)"
+    ],
+    "geology": {
+      "rock": "Mészkő (a Csévi-szirtek szelvényéből dachsteini mészkövet írtak le)",
+      "age": "Késő triász, kb. 210 millió éves",
+      "process": "A kiugró sziklafal (sziklaeresz) ott alakult ki, ahol a mállás egy ellenállóbb réteg alatt elhordta a kőzetet."
+    },
+    "text_public": "A Csévi-szirtek a Pilis-tető (756 m) meredek északnyugati oldalán mintegy 1 km hosszan húzódó sziklafalak, tele kis barlangokkal és sziklaereszekkel. Ez a sziklaeresz mészkőből álló természetes tető – az ilyen helyek több ezer éve nyújtanak menedéket embereknek és állatoknak.",
+    "text_student": "A Csévi-szirtek a Pilis dachsteini mészkövét tárják fel. A sziklaereszek egy ellenálló kőzetpad alatt mállással és karsztos oldódással jönnek létre. A közeli Csévi-barlang ismert régészeti lelőhely.",
+    "location_note": "Csévi-szirtek, a Pilis-tető északnyugati oldala (OpenStreetMap alapján ellenőrizve, 2026. dec. 18.)",
+    "method": "Telefonos LiDAR-szkennelés (Scaniverse)",
+    "annotations": [
+      {
+        "title": "Kiugró tető",
+        "text": "Egy ellenálló mészkőpad védi az alatta lévő teret."
+      },
+      {
+        "title": "Mállott sziklafal",
+        "text": "A fagy és a víz szögletes darabokra töri a kőzetet."
+      },
+      {
+        "title": "Az eresz alja",
+        "text": "Száraz, védett aljzat – a múltban emberek és állatok használták."
+      }
+    ],
+    "photos": [
+      "A Csévi-szirtek mészkősziklái télen",
+      "A Csévi-szirtek messziről"
+    ]
+  },
+  "kisgerecse_wall": {
+    "name": "Kis-Gerecse, Illúzió-fal",
+    "region": "Gerecse, Komárom-Esztergom",
+    "site_type": "kőfejtőfal / rétegzett mészkő",
+    "protection": [
+      "Gerecsei Tájvédelmi Körzet"
+    ],
+    "geology": {
+      "rock": "Rétegzett mészkő",
+      "age": "Késő triász – kora jura, kb. 210–180 millió éves (a fal pontos rétegtani egysége: ellenőrizendő)",
+      "process": "A mészkő tengerben, rétegekben rakódott le; a falat a kőfejtés tárta fel, a robbantás töredezett felszíneket hagyott."
+    },
+    "text_public": "Ez az egykori kőfejtőfal tengerfenéken, rétegekben lerakódott, mintegy 200 millió éves mészkövet mutat. Ma Magyarország egyik legismertebb mászósziklája – a modellen látható színes vonalak mászóutak.",
+    "text_student": "A Gerecse a Dunántúli-középhegység része, és főként késő triász dachsteini mészkőből áll, amelyet helyenként jura rétegek fednek. A kis-gerecsei kőfejtő a kora jura (toarci) Kisgerecsei Márga Formáció típusszelvénye; a közeli Tardos vörös, ammoniteszes jura mészkövéről ismert. Megjegyzés: a mászóutak a modell textúrájára vannak festve.",
+    "location_note": "A Kis-Gerecse mászófala a régi kőfejtőben (OpenStreetMap alapján ellenőrizve, 2026. dec. 18.)",
+    "method": "Fotogrammetria",
+    "annotations": [
+      {
+        "title": "Mészkőrétegek",
+        "text": "Minden vízszintes réteg egy-egy időszak, amikor üledék ülepedett le a tengerfenéken."
+      },
+      {
+        "title": "A fal teteje",
+        "text": "A felső részen a kőfejtési robbantások okozta repedések látszanak."
+      },
+      {
+        "title": "A kőfejtő alja",
+        "text": "Itt a kőfejtés befejezéséig fejtették a kőzetet."
+      }
+    ],
+    "photos": []
+  },
+  "lesvos_olympus": {
+    "name": "Az Olümposz tektonikus ablaka, Leszbosz",
+    "region": "Leszbosz szigete, Észak-Égei-tenger",
+    "site_type": "tektonikus ablak / hegyvidéki táj",
+    "protection": [
+      "Leszboszi UNESCO Globális Geopark (nyilvántartott geotóp: „Az Olümposz tektonikus ablaka”)"
+    ],
+    "geology": {
+      "rock": "Az alsó egység metamorf kőzetei (kristályos palák, márványok) a rátolt ofiolitos kőzetek alatt",
+      "age": "Aljzatkőzetek: késő paleozoikum–triász; felszínre kerülés a késő eocénben–oligocénben",
+      "process": "Tektonikus ablak: egy rátolt takaró lepusztulása „ablakot” nyit az alatta fekvő idősebb kőzetekre."
+    },
+    "text_public": "A leszboszi Olümposz-hegy (kb. 967 m) olyan, mint egy ablak a Föld belsejébe. A lepusztulás eltávolította egy hatalmas, a szigetre rátolódott kőzetlemez egy részét, így láthatók az alatta lévő idősebb kőzetek.",
+    "text_student": "Leszboszon az ofiolitok és metamorf talpuk perm–triász kontinentális peremi kőzetekre tolódtak rá. A későbbi extenzió és lepusztulás felszínre hozta az alsó egységet, amely az Olümposz tektonikus ablakában bukkan elő. A modell kb. 2 × 2,3 km-es területet fed le, mintegy 1 km szintkülönbséggel.",
+    "location_note": "Az Olümposz-hegy csúcsa, 967 m (OpenStreetMap alapján ellenőrizve, 2026. dec. 18.)",
+    "method": "Fotogrammetria (légi)",
+    "annotations": [
+      {
+        "title": "Az Olümposz csúcsa",
+        "text": "Az ablak legmagasabb része, kb. 967 m-rel a tengerszint felett."
+      },
+      {
+        "title": "Az alsó egység kőzetei",
+        "text": "Idősebb kőzetek, amelyek ott bukkannak elő, ahol a fedő takaró lepusztult."
+      },
+      {
+        "title": "Völgytalp",
+        "text": "A folyók bevágódnak az ablakba, és elszállítják a lepusztult anyagot."
+      }
+    ],
+    "photos": [
+      "Az Olümposz-hegy Leszboszon"
+    ]
+  },
+  "steinerne_rose": {
+    "name": "Steinerne Rose („Kőrózsa”, párnaláva)",
+    "region": "Saalburg-Ebersdorf, Türingia",
+    "site_type": "párnaláva",
+    "protection": [
+      "Természeti emlék (Naturdenkmal)",
+      "Türingiai-palahegység / Felső-Saale Natúrpark"
+    ],
+    "geology": {
+      "rock": "Pikrit (párnaláva); egyes források szerint diabáz",
+      "age": "Középső devon, kb. 390 millió éves",
+      "process": "A láva a tengerfenéken tört a felszínre, és koncentrikus rétegű, párna alakú testekké hűlt. A mállás szétválasztja a rétegeket, így azok nyíló rózsabimbóra emlékeztetnek."
+    },
+    "text_public": "Ez a „Kőrózsa” egykor forró láva volt, amely mintegy 390 millió éve ömlött ki a tengerfenéken. A láva kerek párnákká hűlt, amelyek rétegei a hagymáéhoz hasonlók – a mállás rózsaként nyitotta szét őket.",
+    "text_student": "A középső devon tenger alatti láva (a türingiai földtani szolgálat szerint pikrit) koncentrikus belső szerkezetű párnatesteket alkotott, amelyeket később agyagpala zárt körül. 2013-ban Németország második legszebb természeti csodájának választották.",
+    "location_note": "Steinerne Rose természeti emlék (Wikipédia és Wikimedia Commons, 2026. dec. 18.)",
+    "method": "Fotogrammetria",
+    "annotations": [
+      {
+        "title": "Párna-„szirmok”",
+        "text": "Egy lávapárna koncentrikus rétegei, amelyeket a mállás nyitott szét."
+      },
+      {
+        "title": "A párna magja",
+        "text": "A lekerekített forma mutatja, hogyan hűlt a láva kívülről befelé."
+      },
+      {
+        "title": "Környező kőzet",
+        "text": "A párnákat fiatalabb agyagpala veszi körül."
+      }
+    ],
+    "photos": [
+      "A „rózsa”: hagymaszerűen rétegzett lávapárnák",
+      "A Steinerne Rose 1975-ben"
+    ]
+  },
+  "teufelstisch": {
+    "name": "Teufelstisch („Ördögasztal”)",
+    "region": "Pfalzi-erdő (Hinterweidenthal), Rajna-vidék-Pfalz",
+    "site_type": "eróziós forma / sziklaoszlop",
+    "protection": [
+      "Természeti emlék (Naturdenkmal)",
+      "Németország nemzeti geotópja (2006)",
+      "Pfalzi-erdő–Északi-Vogézek Bioszféra-rezervátum"
+    ],
+    "geology": {
+      "rock": "Közepes és durva szemcséjű homokkő",
+      "age": "Kora triász (tarka homokkő, Buntsandstein), kb. 250 millió éves",
+      "process": "A homokkövet száraz éghajlaton folyók rakták le; a későbbi mállás és erózió egy keményebb fedőréteg alól elhordta a puhább kőzetet, így egy kb. 14 m magas, asztal alakú oszlop maradt."
+    },
+    "text_public": "Az „Ördögasztal” egy 14 m magas, óriási gombára vagy asztalra emlékeztető szikla. Homokköve mintegy 250 millió éve folyami homokból keletkezett; a szél, a víz és a fagy elhordta a kemény fedőlap alatti puhább kőzetet.",
+    "text_student": "A Pfalzi-erdő alsó tarka homokkő (Buntsandstein) korú folyóvízi homokkövei; a szelektív mállás egy ellenálló fedőkőzetet hagyott egy keskenyebb oszlopon (magasság kb. 14 m; Häfner & Böhler 1987 szerint 11 m). 2006-ban „nemzeti geotóp” címet kapott.",
+    "location_note": "Teufelstisch szikla (Wikipédia és a Wikimedia Commons fotóinak helyadatai, 2026. dec. 18.)",
+    "method": "Fotogrammetria",
+    "annotations": [
+      {
+        "title": "Az asztallap",
+        "text": "Keményebb homokkőréteg, amely védi az alatta lévő oszlopot."
+      },
+      {
+        "title": "Az oszlop",
+        "text": "Puhább homokkő, amelyet a mállás elvékonyított."
+      },
+      {
+        "title": "A szikla lába",
+        "text": "A mállott homok a talp körül gyűlik össze."
+      }
+    ],
+    "photos": [
+      "A Teufelstisch: kemény homokkőlap egy oszlopon",
+      "A rétegzett homokkőoszlop közelről"
+    ]
+  },
+  "tohonya_niche": {
+    "name": "Tohonya-szurdoki kőfülke",
+    "region": "Aggteleki-karszt (Jósvafő mellett), Borsod-Abaúj-Zemplén",
+    "site_type": "karsztforma / kőfülke",
+    "protection": [
+      "Aggteleki Nemzeti Park",
+      "UNESCO világörökségi terület (Aggteleki-karszt)"
+    ],
+    "geology": {
+      "rock": "Mészkő",
+      "age": "Triász (az Aggteleki-karszt alapkőzete)",
+      "process": "Kis mélyedés a szurdok falában, amelyet a mészkő oldódása és a mállás tágított ki."
+    },
+    "text_public": "A Jósvafő melletti Tohonya-szurdok keskeny, meredek, sziklás falú völgy. Ez a kis kőfülke megmutatja, hogyan oldja lassan a víz a mészkövet, és hogyan váj bele üregeket.",
+    "text_student": "Az Aggteleki-karszt főként triász mészkőből és dolomitból épül fel. A kőfülkék a karsztvölgyek falában található sekély üregek, amelyeket az oldódás és a fagyaprózódás tágít. A szurdok a jósvafői források körüli karsztvízrendszerhez tartozik.",
+    "location_note": "Tohonya-szurdok, a Tohonya–Kuriszlán tanösvény 7. állomása; a fülke pontos helye a szurdokban nem ismert (OpenStreetMap alapján ellenőrizve, 2026. dec. 18.)",
+    "method": "Telefonos LiDAR-szkennelés (Scaniverse)",
+    "annotations": [
+      {
+        "title": "A fülke nyílása",
+        "text": "Az üreget a mészkövet oldó víz tágította ki."
+      },
+      {
+        "title": "Sziklaeresz",
+        "text": "A fülke fölötti keményebb kőzet kis tetőt alkot."
+      },
+      {
+        "title": "A fülke alja",
+        "text": "A fülke alján törmelék és talaj gyűlik össze."
+      }
+    ],
+    "photos": []
+  }
+}

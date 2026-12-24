@@ -133,5 +133,40 @@
     "coordinates": "checked (see location note)",
     "updated": "2026-12-18"
   },
-  "reserve": false
+  "reserve": false,
+  "hu": {
+    "name": "Csévi-szirti sziklaeresz",
+    "region": "Pilis (Piliscsév fölött), Komárom-Esztergom",
+    "site_type": "sziklaeresz / sziklafal",
+    "protection": [
+      "Duna–Ipoly Nemzeti Park (fokozottan védett terület)"
+    ],
+    "geology": {
+      "rock": "Mészkő (a Csévi-szirtek szelvényéből dachsteini mészkövet írtak le)",
+      "age": "Késő triász, kb. 210 millió éves",
+      "process": "A kiugró sziklafal (sziklaeresz) ott alakult ki, ahol a mállás egy ellenállóbb réteg alatt elhordta a kőzetet."
+    },
+    "text_public": "A Csévi-szirtek a Pilis-tető (756 m) meredek északnyugati oldalán mintegy 1 km hosszan húzódó sziklafalak, tele kis barlangokkal és sziklaereszekkel. Ez a sziklaeresz mészkőből álló természetes tető – az ilyen helyek több ezer éve nyújtanak menedéket embereknek és állatoknak.",
+    "text_student": "A Csévi-szirtek a Pilis dachsteini mészkövét tárják fel. A sziklaereszek egy ellenálló kőzetpad alatt mállással és karsztos oldódással jönnek létre. A közeli Csévi-barlang ismert régészeti lelőhely.",
+    "location_note": "Csévi-szirtek, a Pilis-tető északnyugati oldala (OpenStreetMap alapján ellenőrizve, 2026. dec. 18.)",
+    "method": "Telefonos LiDAR-szkennelés (Scaniverse)",
+    "annotations": [
+      {
+        "title": "Kiugró tető",
+        "text": "Egy ellenálló mészkőpad védi az alatta lévő teret."
+      },
+      {
+        "title": "Mállott sziklafal",
+        "text": "A fagy és a víz szögletes darabokra töri a kőzetet."
+      },
+      {
+        "title": "Az eresz alja",
+        "text": "Száraz, védett aljzat – a múltban emberek és állatok használták."
+      }
+    ],
+    "photos": [
+      "A Csévi-szirtek mészkősziklái télen",
+      "A Csévi-szirtek messziről"
+    ]
+  }
 }

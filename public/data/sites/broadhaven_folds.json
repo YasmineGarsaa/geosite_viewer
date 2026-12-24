@@ -134,5 +134,41 @@
     "coordinates": "checked (see location note)",
     "updated": "2026-12-18"
   },
-  "reserve": false
+  "reserve": false,
+  "hu": {
+    "name": "Broad Haven-i redők",
+    "region": "Pembrokeshire, Wales",
+    "site_type": "redők és feltolódások egy tengerparti sziklafalban",
+    "protection": [
+      "Geological Society: a „100 Great Geosites” egyike",
+      "Pembrokeshire Coast Nemzeti Park"
+    ],
+    "geology": {
+      "rock": "Homokkövek, aleurolitok, agyagpalák és vékony szénrétegek",
+      "age": "Késő karbon (kb. 310 millió éves)",
+      "process": "A variszkuszi hegységképződés során a rétegeket összenyomták, meggyűrték, és feltolódási vetők szabdalták fel."
+    },
+    "text_public": "Broad Havenben a sziklafal kőzetrétegei úgy hajlanak, mint egy összegyűrt szőnyeg. Akkor gyűrődtek meg, amikor két kontinens mintegy 300 millió éve összeütközött, és Európán át húzódó hegyláncot emelt.",
+    "text_student": "A variszkuszi orogén frontján a felső karbon folyóvízi-deltai homokkövek és agyagpalák aszimmetrikus redőket mutatnak, amelyeket észak felé terjedő feltolódások vágnak át (Williams & Chapman 1983; Smallwood 1985: vékonybőrű feltolódásos modell). Legjobban a strandtól kissé északra látható.",
+    "location_note": "A Broad Haven-i strand északi vége, a Den's Door és a Sleek Stone közelében (OpenStreetMap alapján ellenőrizve, 2026. dec. 18.)",
+    "method": "Fotogrammetria (Agisoft PhotoScan)",
+    "annotations": [
+      {
+        "title": "Aszimmetrikus redő",
+        "text": "A redő egyik szára meredekebb a másiknál – ez mutatja a nyomás irányát."
+      },
+      {
+        "title": "Feltolódás",
+        "text": "A feltolódások mentén idősebb rétegek tolódtak fiatalabbak fölé."
+      },
+      {
+        "title": "Abráziós terasz",
+        "text": "A hullámok koptatják a sziklafalat, és frissen, jól láthatóan tartják a szerkezeteket."
+      }
+    ],
+    "photos": [
+      "Sziklatornyok a Broad Haven-i strandon",
+      "A Broad Haven-i strand apálykor"
+    ]
+  }
 }

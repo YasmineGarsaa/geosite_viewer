@@ -135,5 +135,42 @@
     "coordinates": "checked (see location note)",
     "updated": "2026-12-18"
   },
-  "reserve": false
+  "reserve": false,
+  "hu": {
+    "name": "Teufelstisch („Ördögasztal”)",
+    "region": "Pfalzi-erdő (Hinterweidenthal), Rajna-vidék-Pfalz",
+    "site_type": "eróziós forma / sziklaoszlop",
+    "protection": [
+      "Természeti emlék (Naturdenkmal)",
+      "Németország nemzeti geotópja (2006)",
+      "Pfalzi-erdő–Északi-Vogézek Bioszféra-rezervátum"
+    ],
+    "geology": {
+      "rock": "Közepes és durva szemcséjű homokkő",
+      "age": "Kora triász (tarka homokkő, Buntsandstein), kb. 250 millió éves",
+      "process": "A homokkövet száraz éghajlaton folyók rakták le; a későbbi mállás és erózió egy keményebb fedőréteg alól elhordta a puhább kőzetet, így egy kb. 14 m magas, asztal alakú oszlop maradt."
+    },
+    "text_public": "Az „Ördögasztal” egy 14 m magas, óriási gombára vagy asztalra emlékeztető szikla. Homokköve mintegy 250 millió éve folyami homokból keletkezett; a szél, a víz és a fagy elhordta a kemény fedőlap alatti puhább kőzetet.",
+    "text_student": "A Pfalzi-erdő alsó tarka homokkő (Buntsandstein) korú folyóvízi homokkövei; a szelektív mállás egy ellenálló fedőkőzetet hagyott egy keskenyebb oszlopon (magasság kb. 14 m; Häfner & Böhler 1987 szerint 11 m). 2006-ban „nemzeti geotóp” címet kapott.",
+    "location_note": "Teufelstisch szikla (Wikipédia és a Wikimedia Commons fotóinak helyadatai, 2026. dec. 18.)",
+    "method": "Fotogrammetria",
+    "annotations": [
+      {
+        "title": "Az asztallap",
+        "text": "Keményebb homokkőréteg, amely védi az alatta lévő oszlopot."
+      },
+      {
+        "title": "Az oszlop",
+        "text": "Puhább homokkő, amelyet a mállás elvékonyított."
+      },
+      {
+        "title": "A szikla lába",
+        "text": "A mállott homok a talp körül gyűlik össze."
+      }
+    ],
+    "photos": [
+      "A Teufelstisch: kemény homokkőlap egy oszlopon",
+      "A rétegzett homokkőoszlop közelről"
+    ]
+  }
 }

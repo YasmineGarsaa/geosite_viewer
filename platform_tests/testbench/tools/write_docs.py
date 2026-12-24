@@ -236,10 +236,10 @@ def plan():
     h(d, "Chapter schedule (agreed to send one by one)")
     table(d, [
         ["Chapter", "Send to supervisor", "What is still needed"],
-        ["2  Literature review", "early January 2027", "Plain-language pass, check references"],
-        ["3  Methodology", "mid-January 2027", "Final read-through"],
+        ["2  Literature review", "early January 2027", "Ready (24 Dec): your read-through, then send"],
+        ["3  Methodology", "mid-January 2027", "Ready (24 Dec): your read-through, then send"],
         ["1  Introduction", "end of January 2027", "Write (summarises the whole thesis)"],
-        ["4  Platform comparison and prototype", "mid-February 2027", "Write from the test results"],
+        ["4  Platform comparison and prototype", "mid-February 2027", "First draft ready (24 Dec)"],
         ["5  Usability study", "mid-March 2027", "Online study in early January, then analysis"],
         ["6  Discussion and conclusion + full draft", "end of March 2027", "Write after chapter 5"],
         ["Revision", "April – May 2027", "Changes from the supervisor's comments; submission in May"],
@@ -290,7 +290,10 @@ def plan():
               "\u201cTry again\u201d when a model cannot load; session form and analysis script for the usability "
               "study; links that keep the exact view (F10 complete); loading code in its own module; credits file for all "
               "models; sharp screenshots for the documents.", "✓ Done (20 Dec):")
-    bullet(d, " set up the Google Form, Firefox and Safari check, 2 pilot participants, share the study link.", "End of December:")
+    bullet(d, " online study page connected to the Google Form (nickname, simpler SUS wording); Hungarian version of "
+              "the whole app; QR code and printable sign for every site; offline use (save a site before a trip).",
+           "✓ Done (22–24 Dec):")
+    bullet(d, " 2 pilot participants, share the study link.", "End of December:")
     bullet(d, " geologist check of 2 points (Broadhaven thrust, Kis-Gerecse rock unit).", "January:")
     para(d, "Milestone: working prototype online – reached early (18 Dec).", italic=True)
 

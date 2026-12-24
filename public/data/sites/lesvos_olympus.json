@@ -127,5 +127,39 @@
     "coordinates": "checked (see location note)",
     "updated": "2026-12-18"
   },
-  "reserve": false
+  "reserve": false,
+  "hu": {
+    "name": "Az Olümposz tektonikus ablaka, Leszbosz",
+    "region": "Leszbosz szigete, Észak-Égei-tenger",
+    "site_type": "tektonikus ablak / hegyvidéki táj",
+    "protection": [
+      "Leszboszi UNESCO Globális Geopark (nyilvántartott geotóp: „Az Olümposz tektonikus ablaka”)"
+    ],
+    "geology": {
+      "rock": "Az alsó egység metamorf kőzetei (kristályos palák, márványok) a rátolt ofiolitos kőzetek alatt",
+      "age": "Aljzatkőzetek: késő paleozoikum–triász; felszínre kerülés a késő eocénben–oligocénben",
+      "process": "Tektonikus ablak: egy rátolt takaró lepusztulása „ablakot” nyit az alatta fekvő idősebb kőzetekre."
+    },
+    "text_public": "A leszboszi Olümposz-hegy (kb. 967 m) olyan, mint egy ablak a Föld belsejébe. A lepusztulás eltávolította egy hatalmas, a szigetre rátolódott kőzetlemez egy részét, így láthatók az alatta lévő idősebb kőzetek.",
+    "text_student": "Leszboszon az ofiolitok és metamorf talpuk perm–triász kontinentális peremi kőzetekre tolódtak rá. A későbbi extenzió és lepusztulás felszínre hozta az alsó egységet, amely az Olümposz tektonikus ablakában bukkan elő. A modell kb. 2 × 2,3 km-es területet fed le, mintegy 1 km szintkülönbséggel.",
+    "location_note": "Az Olümposz-hegy csúcsa, 967 m (OpenStreetMap alapján ellenőrizve, 2026. dec. 18.)",
+    "method": "Fotogrammetria (légi)",
+    "annotations": [
+      {
+        "title": "Az Olümposz csúcsa",
+        "text": "Az ablak legmagasabb része, kb. 967 m-rel a tengerszint felett."
+      },
+      {
+        "title": "Az alsó egység kőzetei",
+        "text": "Idősebb kőzetek, amelyek ott bukkannak elő, ahol a fedő takaró lepusztult."
+      },
+      {
+        "title": "Völgytalp",
+        "text": "A folyók bevágódnak az ablakba, és elszállítják a lepusztult anyagot."
+      }
+    ],
+    "photos": [
+      "Az Olümposz-hegy Leszboszon"
+    ]
+  }
 }

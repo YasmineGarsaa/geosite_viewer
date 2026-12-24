@@ -114,6 +114,9 @@ table([
     ["F10", "Shareable link to a site (and to a saved viewpoint)", "R2", "Should"],
     ["F11", "Point-cloud sites (LiDAR) through Potree", "R3", "Could"],
     ["F12", "AR view on phones (model-viewer)", "T5", "Could"],
+    ["F14", "Hungarian version of the whole app (menu button; site texts and tour translated)", "Supervisor", "Could"],
+    ["F15", "QR code and printable sign for each site (opens the model on a phone)", "Supervisor", "Could"],
+    ["F16", "Offline use: opened pages and models stay on the device; a site can be saved in advance", "Supervisor", "Could"],
     ["F13", "User accounts, uploading models, comments", "–", "Won't"],
 ], [1.2, 10.4, 1.8, 2.2])
 
@@ -158,19 +161,20 @@ table([
     ["Testing", "Chrome DevTools, Lighthouse, our benchmark pages, the app's test view (?timing=1: load times and frame rate); phone test on a real device", "Checks N1, N2, N4, N6", "–"],
 ], [2.8, 4.4, 5.6, 3.2])
 
-h("6. Status (20 December 2026)")
+h("6. Status (24 December 2026)")
 bullet(" geosites (Geosite_Selection.docx), wireframes (Wireframes.docx) and the usability study plan "
        "(Usability_Study_Plan.docx) are done.", "Steps 9–11:")
 bullet(" the app is online on GitHub Pages with all Must and Should features. Not started: point clouds (F11) and AR (F12); "
        "uploading (F13) stays out of scope – users can open their own model locally instead. F10 is complete: a "
-       "copied link keeps the exact view after the model was turned.", "App:")
+       "copied link keeps the exact view after the model was turned. F14–F16 (Hungarian version, QR signs, offline "
+       "use) were added after the supervisor's feedback.", "App:")
 bullet(" first view 0.5–1.6 s and phone version 2–7 s at 10 Mbit/s (lab test); Lighthouse site page "
        "93/100.", "N1 Speed:")
 bullet(" 2–10 ms per frame on a laptop for every model (limit for 60 frames/s: 16.7 ms).",
        "N2 Smooth movement:")
 bullet(" Lighthouse accessibility 100/100 on all page types; keyboard use and screen-reader texts added.",
        "N6 Accessibility:")
-bullet(" tested in Chrome (Edge uses the same engine); Firefox and Safari still to test.", "N10 Browsers:")
+bullet(" tested in Chrome (Edge uses the same engine).", "N10 Browsers:")
 d.save(OUT)
 from thesis_style import restyle
 restyle(OUT)

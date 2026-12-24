@@ -1,0 +1,30 @@
+# Platform benchmark, 2026-12-24. Headless Chrome, window 1280x800, GPU: ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11). Local range server, cache disabled, 3 runs per test.
+# load_ms = page start until the model is drawn; fps_median over 8 s after 1 s warm-up (browser frame rate is capped at 60).
+platform,model,run,file_mb,load_ms,fps_median,p95_frame_ms,first_frame_hitch_ms,stalls_over_100ms,status
+three.js,medium,1,12.3,480,59.9,17,100,0,done
+three.js,large,1,65.3,744,59.9,16.9,133,0,done
+three.js,rhyolite,1,40.0,322,59.9,17.1,33,0,done
+three.js,points,1,29.4,885,59.9,17,783,0,done
+three.js,lidar,1,90.2,2762,15,116.8,2317,13,done
+model-viewer,medium,1,12.3,1328,59.9,17.2,33,0,done
+model-viewer,large,1,65.3,711,59.9,17,117,0,done
+model-viewer,rhyolite,1,40.0,408,59.9,17.1,18,0,done
+Potree,points,1,,4743,59.9,17,100,0,done
+three.js,medium,2,12.3,170,59.9,17.1,33,0,done
+three.js,large,2,65.3,395,59.9,16.9,117,0,done
+three.js,rhyolite,2,40.0,282,59.9,17.1,33,0,done
+three.js,points,2,29.4,877,59.9,17,700,0,done
+three.js,lidar,2,90.2,2528,15,133.1,2233,14,done
+model-viewer,medium,2,12.3,328,59.9,17.1,17,0,done
+model-viewer,large,2,65.3,718,59.9,16.9,100,0,done
+model-viewer,rhyolite,2,40.0,362,59.9,17.1,17,0,done
+Potree,points,2,,559,59.9,17,34,0,done
+three.js,medium,3,12.3,235,59.9,17.1,34,0,done
+three.js,large,3,65.3,1111,59.9,17,283,0,done
+three.js,rhyolite,3,40.0,667,59.9,17.2,84,0,done
+three.js,points,3,29.4,2970,59.9,33.1,2750,3,done
+three.js,lidar,3,90.2,11610,15,133,11150,7,done
+model-viewer,medium,3,12.3,979,59.9,17.1,17,0,done
+model-viewer,large,3,65.3,1972,59.9,17,117,0,done
+model-viewer,rhyolite,3,40.0,1134,59.9,17,17,0,done
+Potree,points,3,,1262,59.9,16.9,34,0,done

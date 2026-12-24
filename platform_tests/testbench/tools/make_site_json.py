@@ -357,6 +357,8 @@ GROUPS = {
 
 PREVIEW = Path(__file__).resolve().parents[3] / "public/models/preview"
 PHOTOS = json.loads((Path(__file__).parent / "photos.json").read_text(encoding="utf-8"))
+# Hungarian texts of each site (name, texts, tour points, photo captions); the app shows them in its Hungarian version
+HUNGARIAN = json.loads((Path(__file__).parent / "hungarian.json").read_text(encoding="utf-8"))
 
 
 MOBILE = PREVIEW.parent / "mobile"
@@ -408,6 +410,8 @@ def build(site):
                     updated=str(date.today())),
     )
     site.setdefault("reserve", False)
+    if site["id"] in HUNGARIAN:
+        site["hu"] = HUNGARIAN[site["id"]]
     return site
 
 
@@ -421,7 +425,10 @@ def main():
                      | {"rock": site["geology"]["rock"], "age": site["geology"]["age"],
                         "rock_group": GROUPS[site["id"]][0], "era": GROUPS[site["id"]][1],
                         "model_mb": site["model"]["file_size_mb"],
-                        "thumbnail": f"images/{site['id']}.jpg"})
+                        "thumbnail": f"images/{site['id']}.jpg"}
+                     | ({"hu": {k: site["hu"][k] for k in ("name", "region", "site_type")}
+                               | {"rock": site["hu"]["geology"]["rock"], "age": site["hu"]["geology"]["age"]}}
+                        if "hu" in site else {}))
         print(f"{site['id']:20s} {site['model']['file_size_mb']:5.1f} MB  units={site['model']['units']}  "
               f"annotations={len(site['annotations'])}")
     (OUT.parent / "sites.json").write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")

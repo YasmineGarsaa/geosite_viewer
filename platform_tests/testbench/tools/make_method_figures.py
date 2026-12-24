@@ -126,6 +126,12 @@ def app_shots():
     for p in phones:
         m.paste(p, (x, 0)); x += p.width + g
     m.save(OUT / "fig6d_phone.jpg", quality=92)
+    # field use: Hungarian version on a phone + printable sign with QR code
+    ph, sign = Image.open(HQ / "hu_phone_site.jpg"), Image.open(HQ / "hu_sign.jpg")
+    sign = sign.resize((round(sign.width * ph.height * 0.62 / sign.height), round(ph.height * 0.62)), Image.LANCZOS)
+    m = Image.new("RGB", (ph.width + g + sign.width, ph.height), "white")
+    m.paste(ph, (0, 0)); m.paste(sign, (ph.width + g, (ph.height - sign.height) // 2))
+    m.save(OUT / "fig6e_field.jpg", quality=92)
 
 
 if __name__ == "__main__":
