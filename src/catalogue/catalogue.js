@@ -3,12 +3,18 @@ import { card, esc, COUNTRY } from '../components/ui.js';
 import { t } from '../i18n.js';
 
 export function homePage(root, sites) {
-  const featured = sites.find(s => s.id === 'baradla_dragonhead') || sites[0];
+  // Home picture: a real photo (not a model view, which the cards already show), Wikimedia Commons, CC BY-SA 4.0
+  const featured = sites.find(s => s.id === 'teufelstisch') || sites[0];
+  const photo = { file: 'photos/teufelstisch_1.jpg', author: 'Steffen 962', license: 'CC BY-SA 4.0',
+    url: 'https://commons.wikimedia.org/wiki/File:2013_Pf%C3%A4lzerwald_336_Hinterweidenthal_Teufelstisch_lmnr1.jpg' };
   const hu = sites.filter(s => s.country === 'Hungary');
   const other = sites.filter(s => s.country !== 'Hungary');
   root.innerHTML = `
     <section class="hero">
-      <a class="hero-img" href="#/site/${featured.id}" aria-label="${esc(t('Open {name}', { name: featured.name }))}"><img src="${featured.thumbnail}" alt="" width="1000" height="750"></a>
+      <figure class="hero-img">
+        <a href="#/site/${featured.id}" aria-label="${esc(t('Open {name}', { name: featured.name }))}"><img src="${photo.file}" alt="${esc(featured.name)}" width="960" height="720"></a>
+        <figcaption>${esc(featured.name)} · <a href="${photo.url}" target="_blank" rel="noopener">${esc(photo.author)}</a>, ${photo.license}</figcaption>
+      </figure>
       <div class="hero-text">
         <h1>${t('Explore geosites in 3D')}</h1>
         <p>${t('Turn real rock formations from Hungary and Europe in your browser, follow short guided tours and find out how they formed. Nothing to install.')}</p>

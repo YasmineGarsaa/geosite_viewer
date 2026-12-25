@@ -209,7 +209,7 @@ def plan():
     t = d.add_paragraph(); r = t.add_run("Thesis Action Plan — Progress and Next Steps"); r.bold = True
     r.font.size = Pt(18); r.font.color.rgb = RGBColor(0x2B, 0x6A, 0x4A)
     para(d, "Garsaa Yasmine")
-    para(d, "Updated 20 December 2026, after the supervisor's feedback", italic=True)
+    para(d, "Updated 25 December 2026", italic=True)
 
     h(d, "Status at a glance")
     table(d, [
@@ -217,9 +217,9 @@ def plan():
         ["0  Thesis proposal", "7–15 Oct 2026", "✓ Done – submitted in Neptun"],
         ["1  Literature review & platform survey", "Mid-Oct – Dec 2026", "✓ Done"],
         ["2  Requirements, design, study planning", "17 Dec 2026 – 10 Jan 2027", "✓ Done – supervisor answered 20 Dec"],
-        ["3  Implementation", "Jan – end Feb 2027", "▶ Mostly done early – app online, tested on a phone"],
+        ["3  Implementation", "Jan – end Feb 2027", "✓ Done early (Dec) – only fixes after the study"],
         ["4  Usability evaluation", "January 2027", "Planned"],
-        ["5  Writing", "January – end of March 2027", "▶ Started – methodology draft, literature updated"],
+        ["5  Writing", "January – end of March 2027", "▶ Chapters 1–4 drafted (25 Dec)"],
         ["6  Revision & submission", "April – May 2027", "Planned"],
     ], widths=[6.0, 4.6, 6.4])
 
@@ -238,19 +238,17 @@ def plan():
         ["Chapter", "Send to supervisor", "What is still needed"],
         ["2  Literature review", "early January 2027", "Ready (24 Dec): your read-through, then send"],
         ["3  Methodology", "mid-January 2027", "Ready (24 Dec): your read-through, then send"],
-        ["1  Introduction", "end of January 2027", "Write (summarises the whole thesis)"],
+        ["1  Introduction", "end of January 2027", "First draft ready (25 Dec); update after chapter 5"],
         ["4  Platform comparison and prototype", "mid-February 2027", "First draft ready (24 Dec)"],
         ["5  Usability study", "mid-March 2027", "Online study in early January, then analysis"],
         ["6  Discussion and conclusion + full draft", "end of March 2027", "Write after chapter 5"],
         ["Revision", "April – May 2027", "Changes from the supervisor's comments; submission in May"],
     ], widths=[5.5, 4.0, 7.5])
 
-    h(d, "Supervisor's other ideas (to decide together)")
-    bullet(d, " QR code on site that opens the right model – about 1 day, possible in January.",
-           "QR codes:")
-    bullet(d, " offline use for sites with poor mobile signal (progressive web app) – about 2–3 days. "
-              "Possible after the study, if time allows.", "Offline:")
-    bullet(d, " Hungarian texts for the Hungarian sites – about 2 days plus a native speaker's check.", "Hungarian version:")
+    h(d, "Supervisor's other ideas")
+    bullet(d, " QR code and printable sign for every site – done (24 Dec).", "QR codes:")
+    bullet(d, " pages and models stay on the device; a site can be saved before a trip – done (24 Dec).", "Offline:")
+    bullet(d, " the whole app in English and Hungarian – done (24 Dec).", "Hungarian version:")
     bullet(d, " the supervisor will check the geology texts (open points: Broadhaven thrust, Kis-Gerecse rock unit).",
            "Geology check:")
 
@@ -320,10 +318,10 @@ def plan():
         ["App online", "✓ (18 Dec)"],
         ["Phone versions of models, tested on a phone", "✓"],
         ["Literature review updated (22 references)", "✓"],
-        ["Chapter 3 Methodology draft", "✓"],
+        ["Chapters 1–4 drafted", "✓ (25 Dec)"],
         ["Lighthouse audit + frame rate on laptop", "✓"],
         ["Study session form + analysis script", "✓"],
-        ["Exact phone load times + frame rate", "☐"],
+        ["Loading times at 3 speeds + platform benchmark (stored results)", "✓ (24 Dec)"],
         ["Pilot sessions", "☐"],
         ["Progress summary sent to supervisor", "✓ (answered 20 Dec)"],
         ["Reply to supervisor with chapter schedule", "☐"],

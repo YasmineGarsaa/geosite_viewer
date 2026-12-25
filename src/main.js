@@ -78,7 +78,17 @@ const switcher = Object.assign(document.createElement('button'), { className: 'l
 switcher.lang = other;
 switcher.setAttribute('aria-label', other === 'hu' ? 'Magyar nyelvű változat' : 'English version');
 switcher.addEventListener('click', () => setLang(other));
-if (window.top === window) document.querySelector('.nav').appendChild(switcher);   // not inside the study page, which stays in English
+if (window.top === window) document.querySelector('.nav').after(switcher);   // in the top bar, also visible on phones; not inside the study page (English only)
+
+// After a new version is published, a page kept from before may ask for program files that no longer exist.
+// Vite reports this as 'vite:preloadError': reload once to get the new version (the flag prevents a reload loop).
+addEventListener('vite:preloadError', e => {
+  if (sessionStorage.getItem('geosite-reloaded')) return;
+  e.preventDefault();
+  sessionStorage.setItem('geosite-reloaded', '1');
+  location.reload();
+});
+addEventListener('load', () => setTimeout(() => sessionStorage.removeItem('geosite-reloaded'), 10000));
 
 // offline use: the app keeps what it has loaded; a note tells the visitor when there is no connection
 registerOffline();
