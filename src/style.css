@@ -83,12 +83,13 @@ main { max-width: 1240px; margin: 0 auto; padding: 16px 20px 40px; min-height: 1
 .pin { display: block; width: 22px; height: 22px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--accent); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
 .pin.hu { background: var(--hu); }
 .pin.small { display: inline-block; width: 13px; height: 13px; margin-left: 8px; box-shadow: none; }
-.map-search { position: absolute; z-index: 600; top: 10px; left: 56px; right: 10px; max-width: 340px; display: flex; align-items: center; gap: 8px; }
-.map-search input { flex: 1; min-width: 0; font: inherit; font-size: .95rem; padding: 8px 12px 8px 34px; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 2px 8px rgba(0,0,0,.18);
+.map-search { position: absolute; z-index: 600; top: 10px; left: 56px; right: 10px; max-width: 360px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; }
+.map-search input { flex: 1 1 100%; min-width: 0; font: inherit; font-size: .95rem; padding: 8px 12px 8px 34px; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 2px 8px rgba(0,0,0,.18);
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23667' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px 50%; }
 .map-search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .map-found:empty { display: none; }
-.map-found { flex: none; font-size: .85rem; background: #fff; border-radius: 12px; padding: 4px 10px; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+.map-found .linkish { font: inherit; color: var(--accent); font-weight: 600; text-decoration: underline; background: none; border: 0; padding: 0; cursor: pointer; }
+.map-found { flex: 0 1 auto; min-width: 0; font-size: .85rem; background: #fff; border-radius: 12px; padding: 4px 10px; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
 .sheet { position: absolute; z-index: 500; left: 14px; bottom: 14px; width: 290px; background: #fff; border-radius: 12px; padding: 12px; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
 .sheet img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; }
 .sheet h3 { margin: 8px 0 0; } .sheet p { margin: 2px 0 8px; font-size: .9rem; }

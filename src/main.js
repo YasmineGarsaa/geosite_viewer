@@ -23,7 +23,7 @@ function aboutPage(root) {
           <li>A <a href="#/open">Saját modell</a> oldalon a számítógépeden lévő .glb fájlt ugyanezekkel az eszközökkel nézheted meg; a fájl nem töltődik fel.</li></ul>
       <h2>Adatok és licencek</h2>
       <p>Minden 3D modell a Sketchfabon, Creative Commons Nevezd meg! licenccel (CC BY 4.0) jelent meg,
-         és alakjuk megváltoztatása nélkül tömörítettük őket a webre. Térképadatok © OpenStreetMap közreműködők.</p>
+         és alakjuk megváltoztatása nélkül tömörítettük őket a webre. Térképadatok © OpenStreetMap közreműködők. A térképen beírt helyneveket az OpenStreetMap Nominatim szolgáltatása keresi meg.</p>
       ${list}
       <p class="note">A szövegeket és a helyeket az egyes oldalakon felsorolt forrásokkal vetettük össze (2026. december). A geológusi lektorálás még hátravan.</p>
     </div>` : `
@@ -38,7 +38,7 @@ function aboutPage(root) {
           <li><a href="#/open">Open your own model</a> views a .glb file from your computer with the same tools; the file is not uploaded.</li></ul>
       <h2>Data and licences</h2>
       <p>All 3D models are published on Sketchfab under the Creative Commons Attribution licence (CC BY 4.0)
-         and were compressed for the web without changing their shape. Map data © OpenStreetMap contributors.</p>
+         and were compressed for the web without changing their shape. Map data © OpenStreetMap contributors. Place names typed in the map search are looked up with OpenStreetMap's Nominatim service.</p>
       ${list}
       <p class="note">Texts and locations were checked against the sources listed on each site page (December 2026). A review by a geologist is still to come.</p>
     </div>`;
