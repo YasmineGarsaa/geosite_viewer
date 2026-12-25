@@ -101,8 +101,9 @@ addEventListener('offline', () => { offlineNote.hidden = false; });
 
 // search box in the top bar, on every page: typing opens the Geosites list and filters it as you type
 const search = document.querySelector('.top-search');
-const small = matchMedia('(max-width: 640px)').matches;
-search.q.placeholder = small ? t('Search…') : t('Search sites, rocks, countries…');
+const small = matchMedia('(max-width: 640px)');
+const hint = () => { search.q.placeholder = small.matches ? t('Search…') : t('Search sites, rocks, countries…'); };
+hint(); small.addEventListener('change', hint);   // short hint on narrow screens
 search.q.setAttribute('aria-label', t('Search geosites by name, country, rock type or model creator'));
 search.q.addEventListener('input', () => {
   setQuery(search.q.value);

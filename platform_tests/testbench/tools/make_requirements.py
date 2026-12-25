@@ -108,7 +108,7 @@ table([
     ["F4", "Annotations: numbered labels on the model with a short text; next/previous as a guided tour", "T3, S4", "Must"],
     ["F5", "Site information panel: simple description + geology (rock type, age, process) + photos", "T4, S3", "Must"],
     ["F6", "Data information: source, author, licence, date, scale known yes/no", "R1", "Must"],
-    ["F7", "Search from the top bar of every page (name, place, country, rock type, age, model creator) and filter the catalogue by country, rock type and age", "S1", "Should"],
+    ["F7", "Search from the top bar of every page and inside the map (name, place, country, rock type, age, model creator) and filter the catalogue by country, rock type and age", "S1", "Should"],
     ["F8", "Measuring tool (distance, height) – only shown when the model's scale is known", "S2", "Should"],
     ["F9", "Labels on/off switch", "S4", "Should"],
     ["F10", "Shareable link to a site (and to a saved viewpoint)", "R2", "Should"],

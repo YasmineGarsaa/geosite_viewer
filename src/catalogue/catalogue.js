@@ -1,5 +1,5 @@
 // Home page and Geosites catalogue (search + filters).
-import { card, esc, COUNTRY } from '../components/ui.js';
+import { card, esc } from '../components/ui.js';
 import { t } from '../i18n.js';
 
 export function homePage(root, sites) {
@@ -84,4 +84,3 @@ export function cataloguePage(root, sites) {
   return () => removeEventListener('geosearch', render);
 }
 
-export { COUNTRY };
