@@ -14,7 +14,7 @@ src/
   offline.js          offline use: registers public/sw.js, "Save for offline use" on each site page
   style.css           all styles (desktop + phone)
   components/ui.js    shared helpers (site cards, messages)
-  catalogue/          home page and geosite list with search + filters
+  catalogue/          home page, geosite list with filters, search from the top bar
   map/                Leaflet + OpenStreetMap map, small map on each site page
   sign/               printable sign with a QR code for each site (#/sign/<id>)
   viewer/             three.js viewer (viewer.js), the site page (sitePage.js) and

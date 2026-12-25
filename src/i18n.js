@@ -71,6 +71,10 @@ const HU = {
   // catalogue
   'Search by name or place': 'Keresés név vagy hely alapján',
   'Search': 'Keresés',
+  'Search…': 'Keresés…',
+  'Search sites, rocks, countries…': 'Helyek, kőzetek, országok keresése…',
+  'Search geosites by name, country, rock type or model creator': 'Geotópok keresése név, ország, kőzettípus vagy a modell készítője szerint',
+  'search: “{q}”': 'keresés: „{q}”',
   'Country': 'Ország',
   'Rock type': 'Kőzettípus',
   'Age': 'Kor',

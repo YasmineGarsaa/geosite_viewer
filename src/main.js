@@ -1,7 +1,7 @@
 // Geosite Viewer – entry point: loads the site index and switches pages by the address (#/...).
 import './style.css';
 import { listSites } from './data/store.js';
-import { homePage, cataloguePage } from './catalogue/catalogue.js';
+import { homePage, cataloguePage, setQuery } from './catalogue/catalogue.js';
 import { esc } from './components/ui.js';
 import { lang, setLang, t } from './i18n.js';
 import { registerOffline } from './offline.js';
@@ -55,7 +55,7 @@ async function route() {
   burger.setAttribute('aria-expanded', 'false');
   document.body.dataset.page = page || 'home';
   scrollTo(0, 0);
-  if (page === 'sites') cataloguePage(root, sites);
+  if (page === 'sites') keep(cataloguePage(root, sites));
   else if (page === 'map') { const m = await import('./map/map.js'); if (id_ === routeId) keep(m.mapPage(root, sites)); }   // Leaflet loads only when needed
   else if (page === 'about') aboutPage(root);
   else if (page === 'sign' && id) { const m = await import('./sign/signPage.js'); if (id_ === routeId) await m.signPage(root, id); }   // printable sign with a QR code
@@ -98,6 +98,22 @@ offlineNote.textContent = t('No internet connection – sites you have opened or
 document.body.prepend(offlineNote);
 addEventListener('online', () => { offlineNote.hidden = true; });
 addEventListener('offline', () => { offlineNote.hidden = false; });
+
+// search box in the top bar, on every page: typing opens the Geosites list and filters it as you type
+const search = document.querySelector('.top-search');
+const small = matchMedia('(max-width: 640px)').matches;
+search.q.placeholder = small ? t('Search…') : t('Search sites, rocks, countries…');
+search.q.setAttribute('aria-label', t('Search geosites by name, country, rock type or model creator'));
+search.q.addEventListener('input', () => {
+  setQuery(search.q.value);
+  if (location.hash.startsWith('#/sites')) dispatchEvent(new Event('geosearch'));
+  else if (search.q.value.trim()) location.hash = '#/sites';
+});
+search.addEventListener('submit', e => {
+  e.preventDefault();
+  search.q.blur();   // closes the phone keyboard so the results can be seen
+  if (!location.hash.startsWith('#/sites')) location.hash = '#/sites';
+});
 
 const burger = document.querySelector('.burger');
 burger.setAttribute('aria-label', t('Menu'));

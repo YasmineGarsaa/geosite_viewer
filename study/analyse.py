@@ -54,7 +54,7 @@ def mean_ci(xs):
     if len(xs) < 2:
         return m, None
     h = T95.get(len(xs) - 1, 1.96) * st.stdev(xs) / len(xs) ** 0.5
-    return m, (m - h, m + h)
+    return m, (max(0.0, m - h), min(100.0, m + h))  # SUS runs from 0 to 100
 
 
 def main():

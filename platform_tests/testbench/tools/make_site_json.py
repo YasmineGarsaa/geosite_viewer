@@ -425,6 +425,7 @@ def main():
                      | {"rock": site["geology"]["rock"], "age": site["geology"]["age"],
                         "rock_group": GROUPS[site["id"]][0], "era": GROUPS[site["id"]][1],
                         "model_mb": site["model"]["file_size_mb"],
+                        "creator": site["credit"]["author"],
                         "thumbnail": f"images/{site['id']}.jpg"}
                      | ({"hu": {k: site["hu"][k] for k in ("name", "region", "site_type")}
                                | {"rock": site["hu"]["geology"]["rock"], "age": site["hu"]["geology"]["age"]}}

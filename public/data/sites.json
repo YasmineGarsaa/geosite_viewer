@@ -16,6 +16,7 @@
     "rock_group": "Limestone",
     "era": "Mesozoic",
     "model_mb": 4.4,
+    "creator": "Országos Barlangnyilvántartás (Hungarian national cave registry)",
     "thumbnail": "images/baradla_dragonhead.jpg",
     "hu": {
       "name": "Baradla-barlang – Sárkányfej",
@@ -42,6 +43,7 @@
     "rock_group": "Limestone",
     "era": "Mesozoic",
     "model_mb": 7.8,
+    "creator": "Országos Barlangnyilvántartás (Hungarian national cave registry)",
     "thumbnail": "images/tohonya_niche.jpg",
     "hu": {
       "name": "Tohonya-szurdoki kőfülke",
@@ -68,6 +70,7 @@
     "rock_group": "Limestone",
     "era": "Mesozoic",
     "model_mb": 4.9,
+    "creator": "Ariadne Karszt- és Barlangkutató Egyesület (Ariadne Karst and Cave Research Association)",
     "thumbnail": "images/csevi_shelter.jpg",
     "hu": {
       "name": "Csévi-szirti sziklaeresz",
@@ -94,6 +97,7 @@
     "rock_group": "Limestone",
     "era": "Mesozoic",
     "model_mb": 3.8,
+    "creator": "Nagyteso",
     "thumbnail": "images/kisgerecse_wall.jpg",
     "hu": {
       "name": "Kis-Gerecse, Illúzió-fal",
@@ -120,6 +124,7 @@
     "rock_group": "Sandstone & shale",
     "era": "Palaeozoic",
     "model_mb": 12.3,
+    "creator": "e.RocK",
     "thumbnail": "images/broadhaven_folds.jpg",
     "hu": {
       "name": "Broad Haven-i redők",
@@ -146,6 +151,7 @@
     "rock_group": "Metamorphic",
     "era": "Palaeozoic–Mesozoic",
     "model_mb": 13.1,
+    "creator": "Lesvos_Museum (Natural History Museum of the Lesvos Petrified Forest)",
     "thumbnail": "images/lesvos_olympus.jpg",
     "hu": {
       "name": "Az Olümposz tektonikus ablaka, Leszbosz",
@@ -172,6 +178,7 @@
     "rock_group": "Volcanic",
     "era": "Palaeozoic",
     "model_mb": 6.5,
+    "creator": "outcropwizard",
     "thumbnail": "images/steinerne_rose.jpg",
     "hu": {
       "name": "Steinerne Rose („Kőrózsa”, párnaláva)",
@@ -198,6 +205,7 @@
     "rock_group": "Sandstone & shale",
     "era": "Mesozoic",
     "model_mb": 4.2,
+    "creator": "outcropwizard",
     "thumbnail": "images/teufelstisch.jpg",
     "hu": {
       "name": "Teufelstisch („Ördögasztal”)",
@@ -224,6 +232,7 @@
     "rock_group": "Volcanic",
     "era": "Cenozoic",
     "model_mb": 9.5,
+    "creator": "outcropwizard",
     "thumbnail": "images/blauer_stein.jpg"
   }
 ]
