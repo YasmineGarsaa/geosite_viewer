@@ -13,25 +13,24 @@ use_matplotlib()
 G, B, GL, INK, GREY = hexc(C.GREEN), hexc(C.BLUE), hexc(C.GREEN_LIGHT), hexc(C.INK), hexc(C.GREY)
 
 
-# Figure 1 – timeline of the key studies (2014–2026)
+# Figure 1 – timeline of the key studies (2020–2026)
 def timeline():
     studies = [  # year (with small offsets so labels do not overlap), label, topic, above?, level
-        (2014.0, "Martin et al.\n(2014)", "2D web maps", True, 1),
-        (2020.0, "Nesbit et al.\n(2020)", "platform comparison", False, 1),
-        (2020.7, "Pasquaré Mariotto\n& Bonali (2021)", "3D virtual geosites", True, 1),
-        (2021.3, "Bond & Cawood\n(2021)", "virtual outcrops\nin teaching", False, 2),
+        (2020.5, "Nesbit et al.\n(2020)", "platform comparison", False, 1),
+        (2021.15, "Pasquaré Mariotto\n& Bonali (2021)", "3D virtual geosites", True, 1),
+        (2021.45, "Bond & Cawood\n(2021)", "virtual outcrops\nin teaching", False, 2),
         (2021.8, "Pasquaré Mariotto\net al. (2021)", "3D geosites + web GIS", True, 2),
-        (2022.0, "Buckley et al.\n(2022)", "V3Geo repository", False, 1),
-        (2023.0, "Cocal-Smith\net al. (2023)", "3D specimens\n+ story maps", True, 1),
-        (2023.6, "Pasquaré Mariotto\net al. (2023)", "review: 3D, VR, AR", False, 2),
-        (2024.2, "Hajdú & Pál\n(2024)", "usability of\n3D geosites", True, 2),
-        (2026.0, "Apopei\n(2026)", "museum visitors\nuse own phones", False, 1),
+        (2022.5, "Buckley et al.\n(2022)", "V3Geo repository", False, 1),
+        (2023.3, "Cocal-Smith\net al. (2023)", "3D specimens\n+ story maps", True, 1),
+        (2023.75, "Pasquaré Mariotto\net al. (2023)", "review: 3D, VR, AR", False, 2),
+        (2024.5, "Hajdú & Pál\n(2024)", "usability of\n3D geosites", True, 2),
+        (2026.5, "Apopei\n(2026)", "museum visitors\nuse own phones", False, 1),
     ]
     fig, ax = plt.subplots(figsize=(10, 3.6))
-    ax.set_xlim(2013.2, 2026.9); ax.set_ylim(-2.6, 2.6); ax.axis("off")
-    ax.annotate("", (2026.8, 0), (2013.3, 0), arrowprops=dict(arrowstyle="-|>", color=GREY, lw=1.6))
-    for y in range(2014, 2027, 2):
-        ax.text(y, -0.3, str(y), ha="center", va="top", fontsize=8.5, color=GREY)
+    ax.set_xlim(2019.8, 2027.3); ax.set_ylim(-2.6, 2.6); ax.axis("off")
+    ax.annotate("", (2027.25, 0), (2019.85, 0), arrowprops=dict(arrowstyle="-|>", color=GREY, lw=1.6))
+    for y in range(2020, 2028):
+        if y < 2027: ax.text(y + 0.04, -0.12, str(y), ha="left", va="top", fontsize=8.5, color=GREY)
         ax.plot([y, y], [-0.07, 0.07], color=GREY, lw=1)
     for x, name, topic, up, lvl in studies:
         s = 1 if up else -1

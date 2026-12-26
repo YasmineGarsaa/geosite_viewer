@@ -1,4 +1,4 @@
-"""Update writing/Literature_Review_Draft.docx (18 Dec 2026): new sources on phones/education, web 3D delivery,
+"""Update writing/Chapter2_Literature_Review.docx (18 Dec 2026): new sources on phones/education, web 3D delivery,
 usability methods and accessibility; references list extended. Existing text and figures are kept.
 RUN ONCE ONLY (it inserts text); the reference order was then corrected to APA by hand (Lewis before Lewis & Sauro,
 Pasquaré Mariotto papers by second author)."""
@@ -7,7 +7,7 @@ from pathlib import Path
 import docx
 from docx.text.paragraph import Paragraph
 
-DOC = Path(__file__).resolve().parents[4] / "writing" / "Literature_Review_Draft.docx"
+DOC = Path(__file__).resolve().parents[4] / "writing" / "Chapter2_Literature_Review.docx"
 d = docx.Document(DOC)
 P = d.paragraphs
 

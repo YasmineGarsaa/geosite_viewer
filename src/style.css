@@ -23,16 +23,17 @@ button { font: inherit; }
 /* header */
 .top { position: sticky; top: 0; z-index: 1000; display: flex; align-items: center; gap: 16px; padding: 0 20px; height: 58px;
        background: var(--panel); border-bottom: 1px solid var(--line); }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .logo { width: 28px; height: 28px; border-radius: 50%; background: conic-gradient(from 200deg, #2b6a4a, #8fb59a, #c9a46b, #7a5a3a, #2b6a4a); }
 .top-search { flex: 0 1 300px; min-width: 0; margin-left: auto; }
 .top-search input { width: 100%; font: inherit; font-size: .95rem; padding: 7px 12px 7px 34px; border: 1px solid var(--line); border-radius: 20px;
   background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23667' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px 50%; }
 .top-search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; background-color: #fff; }
 .nav { margin-left: 8px; display: flex; gap: 4px; }
-.nav a { color: var(--ink); text-decoration: none; padding: 8px 12px; border-radius: 8px; }
+.nav a { color: var(--ink); text-decoration: none; padding: 8px 12px; border-radius: 8px; white-space: nowrap; }
 .nav a:hover { background: var(--bg); }
 .nav a.on { color: var(--accent); font-weight: 600; box-shadow: inset 0 -3px 0 var(--accent); border-radius: 0; }
+@media (max-width: 1100px) { .nav a { padding: 8px 8px; } .top-search { flex-basis: 200px; } }
 .lang-switch { margin-left: 8px; font: inherit; font-size: .9rem; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
 .lang-switch:hover { background: var(--bg); }
 .burger { display: none; margin-left: auto; background: none; border: 0; font-size: 1.5rem; padding: 8px; cursor: pointer; }
@@ -46,6 +47,11 @@ main { max-width: 1240px; margin: 0 auto; padding: 16px 20px 40px; min-height: 1
 .btn.solid { background: var(--accent); color: #fff; }
 .btn.small { min-height: 30px; padding: 2px 12px; font-size: .85rem; }
 .btn:hover { filter: brightness(1.08); }
+.card-body { position: relative; }   /* the tag explanation spans the card width, so the card's rounded corners never cut it off */
+.chip[data-tip] { cursor: help; }
+.chip[data-tip]:hover::after, .chip.show::after { content: attr(data-tip); position: absolute; left: 10px; right: 10px; bottom: calc(100% - 6px); z-index: 20;
+  background: var(--ink); color: #fff; font-size: .8rem; line-height: 1.35; padding: 8px 10px; border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.18); pointer-events: none; }
 .chip { display: inline-block; background: var(--accent-2); color: #24543c; border-radius: 999px; padding: 1px 9px; font-size: .78rem; margin: 2px 4px 0 0; }
 
 /* home */
@@ -71,6 +77,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 16px 20px 40px; min-height: 1
 .card-body { padding: 10px 12px 12px; }
 .card h3 { margin: 0 0 2px; font-size: 1rem; }
 .card p { margin: 0; font-size: .85rem; }
+.hero + .filters { margin-top: 18px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
 .filters input, .filters select { font: inherit; padding: 8px 10px; border: 1px solid #b9c5c9; border-radius: 8px; background: #fff; min-height: 40px; }
 .filters input { min-width: 240px; }
@@ -121,6 +128,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 16px 20px 40px; min-height: 1
 .tools button:disabled { opacity: .35; cursor: not-allowed; }
 .hint { position: absolute; left: 12px; bottom: 10px; z-index: 2; font-size: .8rem; background: rgba(255,255,255,.85); padding: 3px 10px; border-radius: 999px; pointer-events: none; transition: opacity .5s; }
 .viewer.used .hint { opacity: 0; }
+.model-credit { margin: 6px 2px 0; font-size: .8rem; color: var(--muted, #5b6470); }
 .measure-bar { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); z-index: 4; background: #fff; border-radius: 999px; padding: 5px 6px 5px 14px; box-shadow: 0 2px 8px rgba(0,0,0,.2); font-size: .9rem; white-space: nowrap; }
 
 /* annotation markers (CSS2D) */
@@ -135,6 +143,9 @@ main { max-width: 1240px; margin: 0 auto; padding: 16px 20px 40px; min-height: 1
 .mlabel { margin-top: -30px; box-shadow: 0 1px 4px rgba(0,0,0,.3); background: #c0392b; color: #fff; font-size: .85rem; padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
 
 /* tour */
+.credits { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin-top: 12px; }
+.credits h2 { font-size: 1.05rem; margin: 2px 0 8px; }
+.credits h3 { font-size: .95rem; }
 .tour { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin-top: 12px; }
 .tour-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .tour p { margin: 6px 0 10px; }
@@ -177,6 +188,8 @@ main { max-width: 1240px; margin: 0 auto; padding: 16px 20px 40px; min-height: 1
 /* tablet / phone */
 @media (max-width: 900px) {
   .site, .own { grid-template-columns: 1fr; }
+  .site .viewer-col { display: contents; }   /* one column: viewer, tour, then About/Geology, then model creator and data */
+  .site .info { order: 1; } .site .credits { order: 2; margin-top: 0; }
   .steps { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {

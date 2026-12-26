@@ -83,11 +83,11 @@ bullets([
 
 doc.add_heading("4. Tasks", 1)
 table(["#", "Task", "Correct answer", "Tests"], [
-    ["1", "Using the map, find the geosite closest to Budapest and open it.", "Csévi Cliffs (detected automatically)", "Map, catalogue"],
+    ["1", "Using the map, find the geosite closest to Budapest and open its page.", "Csévi Cliffs (detected automatically)", "Map, catalogue"],
     ["2", "How many geosites are made of limestone?", "4", "Filters"],
     ["3", "Open the Baradla Cave ‘Dragon’s Head’ and follow its guided tour. What is shown at point 3?", "Flowstone base", "3D viewer, guided tour"],
     ["4", "Open the Teufelstisch and use the measuring tool: roughly how tall is the rock, in metres?", "10–20 m", "Measuring"],
-    ["5", "Who made the 3D model of the Lesvos site?", "Lesvos Natural History Museum", "Data and licence"],
+    ["5", "Who made the 3D model of the Kis-Gerecse limestone wall?", "Nagyteso", "Model creator and data"],
 ], widths=[0.8, 8.2, 4.2, 3])
 
 doc.add_heading("5. What is measured", 1)

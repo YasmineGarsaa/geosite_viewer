@@ -134,16 +134,16 @@ const FORM_FIELD = 'entry.756711975';           // e.g. 'entry.123456789'
 
 // the five tasks: text, whether an answer is typed, and how the answer is checked
 const TASKS = [
-  { text: 'Using the map, find the geosite closest to Budapest and open it.',
+  { text: 'Using the map, find the geosite closest to Budapest and open its page. The task ends by itself when the right page opens.',
     found: hash => hash.startsWith('#/site/csevi_shelter') },
   { text: 'How many geosites are made of limestone?', ask: 'Number',
     check: a => /^\s*(4|four)\s*$/i.test(a) },
   { text: "Open the Baradla Cave 'Dragon's Head' and follow its guided tour. What is shown at point 3?", ask: 'Name of point 3',
     check: a => /flow\s*stone/i.test(a) },
   { text: "Open the Teufelstisch ('Devil's Table') and use the measuring tool: roughly how tall is the rock, in metres?", ask: 'Metres',
-    check: a => { const n = parseFloat(String(a).replace(',', '.')); return n >= 10 && n <= 20; } },
-  { text: 'Who made the 3D model of the Lesvos site?', ask: 'Name',
-    check: a => /lesvos|museum/i.test(a) },
+    check: a => { const n = parseFloat(String(a).replace(',', '.')); return n >= 8 && n <= 20; } },   // pilot answers were 9.7–12 m: where the foot of the rock is, is a matter of judgement
+  { text: 'Who made the 3D model of the Kis-Gerecse limestone wall?', ask: 'Name',
+    check: a => /nagy\s*teso|nagytes/i.test(a) },
 ];
 const SUS = [
   'I think that I would like to use this website frequently.',
@@ -194,6 +194,7 @@ function showTask(i) {
   $('app').src = 'index.html?lang=en#/';   // the study is in English, whatever language was chosen before                       // every task starts on the home page
   $('t-step').textContent = `Task ${i + 1} of ${TASKS.length}`;
   $('t-text').textContent = t.text;
+  $('t-done').hidden = !!t.found;                          // task 1 has no Done button: it ends when the right page opens
   $('t-answer').hidden = !t.ask; $('t-answer').value = ''; $('t-answer').placeholder = t.ask || '';
   $('t-prog').style.width = (i / TASKS.length * 100) + '%';
   setBar(true);

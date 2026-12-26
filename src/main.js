@@ -61,7 +61,7 @@ async function route() {
   else if (page === 'sign' && id) { const m = await import('./sign/signPage.js'); if (id_ === routeId) await m.signPage(root, id); }   // printable sign with a QR code
   else if (page === 'open') { const m = await import('./viewer/openPage.js'); if (id_ === routeId) keep(m.openPage(root)); }   // view your own file (nothing is uploaded)
   else if (page === 'site' && id) { const m = await import('./viewer/sitePage.js'); if (id_ === routeId) keep(await m.sitePage(root, id, step || '', () => id_ === routeId)); }   // three.js loads only when needed
-  else homePage(root, sites);
+  else keep(homePage(root, sites));
   if (id_ !== routeId) return;
   const h1 = root.querySelector('h1');
   document.title = h1 && page ? `${h1.childNodes[0].textContent.trim()} – Geosite Viewer` : 'Geosite Viewer';
@@ -101,7 +101,7 @@ addEventListener('offline', () => { offlineNote.hidden = false; });
 
 // search box in the top bar, on every page: typing opens the Geosites list and filters it as you type
 const search = document.querySelector('.top-search');
-const small = matchMedia('(max-width: 640px)');
+const small = matchMedia('(max-width: 1100px)');
 const hint = () => { search.q.placeholder = small.matches ? t('Search…') : t('Search sites, rocks, countries…'); };
 hint(); small.addEventListener('change', hint);   // short hint on narrow screens
 search.q.setAttribute('aria-label', t('Search geosites by name, country, rock type or model creator'));

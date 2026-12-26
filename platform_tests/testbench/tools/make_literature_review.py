@@ -12,7 +12,7 @@ from write_docs import new_doc, h, para
 
 ROOT = Path(__file__).resolve().parents[4]
 FIG = ROOT / "writing" / "figures" / "literature"
-OUT = ROOT / "writing" / "Literature_Review_Draft.docx"
+OUT = ROOT / "writing" / "Chapter2_Literature_Review.docx"
 
 d = new_doc()
 n_fig = [0]
@@ -42,7 +42,7 @@ h(d, "2.1.1 Definitions", 3)
 para(d, "Geoheritage is the part of geodiversity that has scientific, educational, cultural or economic value: rock "
         "outcrops, landforms, minerals and fossil sites that record the history of the Earth. Its protection and "
         "promotion have gained attention over the last twenty years, above all through UNESCO Global Geoparks, which "
-        "use geological heritage as a basis for sustainable development and geotourism.")
+        "use geological heritage as a basis for sustainable development and geotourism (Brilha, 2016).")
 para(d, "Geotourism is sustainable tourism centred on geosites, with an emphasis on teaching visitors about what they "
         "see. Unlike general nature tourism, it focuses on the geological features of a place, so geoheritage is both "
         "a scientific resource and a public attraction. Any geoconservation strategy starts with an inventory of "
@@ -54,14 +54,13 @@ para(d, "Geoheritage is hard to bring to non-specialists. Geological features of
         "kilometre-wide outcrops, makes them hard to grasp without visual aids.")
 para(d, "Traditional tools such as information boards, printed guides and museum exhibits cannot show "
         "three-dimensional relationships or how geological processes work. Digital tools, such as web maps, "
-        "photogrammetric 3D models and immersive visualisation, open new ways of reaching a wider public (Martin et al., "
-        "2014).")
+        "photogrammetric 3D models and immersive visualisation, open new ways of reaching a wider public (Pasquaré Mariotto et al., "
+        "2023).")
 
 h(d, "2.1.3 Digital promotion of geosites", 3)
-para(d, "The first online geoheritage projects used two-dimensional web maps. Martin et al. (2014) built a multi-scale "
-        "web map on the Google Maps API to share Swiss geosite inventories and showed that standard web technology can "
-        "deliver geoheritage content without special software. Web maps help people find sites, but they cannot show "
-        "the three-dimensional form of a geological feature.")
+para(d, "The first online geoheritage projects used two-dimensional web maps of geosite inventories. Web maps help "
+        "people find sites, but they cannot show the three-dimensional form of a geological feature (Pasquaré Mariotto "
+        "et al., 2023).")
 para(d, "More recent work adds 3D models. Pasquaré Mariotto and Bonali (2021) published drone photogrammetry models of "
         "five Icelandic magma outcrops on a website that works on phones, tablets and computers. The same group combined "
         "3D models of nine volcanic geosites on Santorini with a WebGIS for teaching (Pasquaré Mariotto et al., 2021). "
@@ -77,8 +76,8 @@ para(d, "Visitors' own phones are becoming the main screen for 3D geoheritage. A
         "Cawood (2021) found that students chose the correct 3D interpretation of a geological structure more often "
         "with a virtual outcrop model (59 %) than with a geological map (50 %) or a field photograph (40 %), and saw "
         "virtual outcrops as an addition to fieldwork, not a replacement (Figure 2.1).")
-figure(FIG / "fig1_timeline.png", "Key studies on web-based 3D geoheritage, 2014–2026. The field moved from 2D web maps "
-       "to 3D models and repositories, and only recently to studies of how people actually use them.")
+figure(FIG / "fig1_timeline.png", "Key studies on web-based 3D geoheritage, 2020–2026. The field moved from platform "
+       "comparisons to 3D geosite websites and repositories, and only recently to studies of how people actually use them.")
 
 # ------------------------------------------------------------------ 2.2
 h(d, "2.2 Web-based 3D technologies", 2)
@@ -87,8 +86,8 @@ para(d, "WebGL made hardware-accelerated 3D graphics part of the web standard, s
         "without plugins. Before WebGL, 3D content needed plugins such as Flash or Java, which were hard to install and "
         "are no longer supported. WebGL works in all major browsers and on phones, and several geoscience tools are "
         "built on it, including Potree and Sketchfab (Nesbit et al., 2020) and V3Geo (Buckley et al., 2022).")
-para(d, "Programming WebGL directly needs a lot of expertise, so higher-level libraries are used. three.js is the most "
-        "widely used: it handles drawing, scenes, light and model loading, is open source (MIT licence) and is "
+para(d, "Programming WebGL directly needs a lot of expertise, so higher-level libraries are used. three.js is one of the most "
+        "widely used. It handles drawing, scenes, light and model loading, is open source (MIT licence) and is "
         "actively maintained. CesiumJS is an alternative built for geographic data, with a globe and geographic "
         "coordinates.")
 
@@ -144,8 +143,8 @@ h(d, "2.3.2 Task-based testing, in the lab or online", 3)
 para(d, "In task-based testing, participants do realistic tasks with the application while their performance is "
         "recorded. Common measures are task success, time on task and the number of errors. In the lab, this is often "
         "combined with thinking aloud: participants say what they think while they work, which shows why they hesitate "
-        "or make mistakes. Small groups are enough to find most problems; about 10 ± 2 participants are usually "
-        "sufficient (Hwang & Salvendy, 2010).")
+        "or make mistakes. Small groups of participants are enough to find most problems "
+        "(Sauro & Lewis, 2016).")
 para(d, "Tests can also be run remotely, with participants working alone on their own devices while the software "
         "records times and answers. This reaches more people and real devices, but it gives less insight into why a "
         "task was difficult. Sauer et al. (2019) compared remote and field tests with lab tests on a website and on "
@@ -161,8 +160,7 @@ para(d, "The System Usability Scale (SUS) is the most widely used questionnaire 
         "It has ten statements, rated from 1 to 5, that alternate between positive and negative wording. The answers "
         "are turned into one score from 0 to 100; 68 is the average of many studies (Lewis, 2018) and scores above 80 "
         "are usually seen as good (Figure 2.3).")
-para(d, "SUS is quick, free and works for any kind of system. Questionnaires with a similar structure have already "
-        "been used for 3D geosite platforms (Hajdú & Pál, 2024). SUS is filled in right after the tasks, while the "
+para(d, "SUS is quick, free and works for any kind of system. It is filled in right after the tasks, while the "
         "experience is still fresh. Benchmarks for the single statements (Lewis & Sauro, 2018) and statistical methods "
         "for small samples (Sauro & Lewis, 2016) help to interpret results from studies with few participants.")
 figure(FIG / "fig3_sus_scale.png", "How SUS scores are usually read. 68 is the average of many studies and the target "
@@ -182,14 +180,14 @@ para(d, "Because so little usability work exists in this field, this thesis cont
 
 # ------------------------------------------------------------------ 2.4
 h(d, "2.4 Summary and research gap", 2)
-para(d, "The literature shows a clear development: from 2D web maps of geosite inventories (Martin et al., 2014), "
+para(d, "The literature shows a clear development: from 2D web maps of geosite inventories, "
         "through comparisons of platforms for sharing 3D models in geoscience (Nesbit et al., 2020), to the first 3D "
         "geosite websites for non-specialists (Pasquaré Mariotto & Bonali, 2021; Pasquaré Mariotto et al., 2021). "
         "Repositories such as V3Geo (Buckley et al., 2022) show what cloud-based 3D delivery can do, but they mainly "
         "serve researchers.")
 para(d, "Three gaps stand out. First, existing 3D geoheritage platforms are either made for specialists, with complex "
         "interfaces and research metadata, or are simple demonstrations that were not designed for non-specialists. "
-        "Second, no study has yet evaluated a 3D geoheritage web application with tasks and a standard usability "
+        "Second, we found no study that has evaluated a 3D geoheritage web application with tasks and a standard usability "
         "questionnaire. Third, studies rarely report how quickly 3D geosite models load on phones, although phones are "
         "the device most visitors carry (Apopei, 2026).")
 para(d, "This thesis addresses these gaps. We design and build an easy-to-use web application for exploring 3D "
@@ -206,13 +204,11 @@ REFS = [
     "Buckley, S. J., Howell, J. A., Naumann, N., Lewis, C., Chmielewska, M., Ringdal, K., Vanbiervliet, J., Tong, B., Mulelid-Tynes, O. S., Foster, D., Maxwell, G., & Pugsley, J. (2022). V3Geo: A cloud-based repository for virtual 3D models in geoscience. Geoscience Communication, 5, 67–82. https://doi.org/10.5194/gc-5-67-2022",
     "Cocal-Smith, V., Hinchliffe, G., & Petterson, M. G. (2023). Digital tools for the promotion of geological and mining heritage: Case study from the Thames Goldfield, Aotearoa, New Zealand. Geosciences, 13(8), 253. https://doi.org/10.3390/geosciences13080253",
     "Hajdú, E., & Pál, M. (2024). What do people think about 3D geosite models? EGU General Assembly 2024. https://doi.org/10.5194/egusphere-egu24-1370",
-    "Hwang, W., & Salvendy, G. (2010). Number of people required for usability evaluation: The 10±2 rule. Communications of the ACM, 53(5), 130–133. https://doi.org/10.1145/1735223.1735255",
     "ISO. (2018). ISO 9241-11:2018 Ergonomics of human-system interaction – Part 11: Usability: Definitions and concepts. International Organization for Standardization.",
     "Khronos Group. (2021). glTF 2.0 specification (Version 2.0.1). https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
     "Lemoine, W., & Wijnants, M. (2023). Progressive network streaming of textured meshes in the binary glTF 2.0 format. In Proceedings of the 28th International ACM Conference on 3D Web Technology (Web3D '23) (pp. 1–11). ACM. https://doi.org/10.1145/3611314.3615907",
     "Lewis, J. R. (2018). The System Usability Scale: Past, present, and future. International Journal of Human–Computer Interaction, 34(7), 577–590. https://doi.org/10.1080/10447318.2018.1455307",
     "Lewis, J. R., & Sauro, J. (2018). Item benchmarks for the System Usability Scale. Journal of Usability Studies, 13(3), 158–167.",
-    "Martin, S., Reynard, E., Pellitero Ondicol, R., & Ghiraldi, L. (2014). Multi-scale web mapping for geoheritage visualisation and promotion. Geoheritage, 6, 141–148. https://doi.org/10.1007/s12371-014-0102-3",
     "Nesbit, P. R., Boulding, A., Hugenholtz, C., Durkin, P., & Hubbard, S. (2020). Visualization and sharing of 3D digital outcrop models to promote open science. GSA Today, 30(6), 4–10. https://doi.org/10.1130/GSATG425A.1",
     "Pasquaré Mariotto, F., Antoniou, V., Drymoni, K., Bonali, F. L., Nomikou, P., Fallati, L., Karatzaferis, O., & Vlasopoulos, O. (2021). Virtual geosite communication through a WebGIS platform: A case study from Santorini Island (Greece). Applied Sciences, 11(12), 5466. https://doi.org/10.3390/app11125466",
     "Pasquaré Mariotto, F., & Bonali, F. L. (2021). Virtual geosites as innovative tools for geoheritage popularization: A case study from Eastern Iceland. Geosciences, 11(4), 149. https://doi.org/10.3390/geosciences11040149",

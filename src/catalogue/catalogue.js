@@ -7,12 +7,10 @@ export function homePage(root, sites) {
   const featured = sites.find(s => s.id === 'teufelstisch') || sites[0];
   const photo = { file: 'photos/teufelstisch_1.jpg', author: 'Steffen 962', license: 'CC BY-SA 4.0',
     url: 'https://commons.wikimedia.org/wiki/File:2013_Pf%C3%A4lzerwald_336_Hinterweidenthal_Teufelstisch_lmnr1.jpg' };
-  const hu = sites.filter(s => s.country === 'Hungary');
-  const other = sites.filter(s => s.country !== 'Hungary');
   root.innerHTML = `
     <section class="hero">
       <figure class="hero-img">
-        <a href="#/site/${featured.id}" aria-label="${esc(t('Open {name}', { name: featured.name }))}"><img src="${photo.file}" alt="${esc(featured.name)}" width="960" height="720"></a>
+        <a href="#/site/${featured.id}" aria-label="${esc(t('Open {name}', { name: featured.name }))}"><img src="${photo.file}" alt="${esc(featured.name)}" width="960" height="720" fetchpriority="high"></a>
         <figcaption>${esc(featured.name)} · <a href="${photo.url}" target="_blank" rel="noopener">${esc(photo.author)}</a>, ${photo.license}</figcaption>
       </figure>
       <div class="hero-text">
@@ -21,10 +19,11 @@ export function homePage(root, sites) {
         <p><a class="btn solid" href="#/sites">${t('Browse geosites')}</a> <a class="btn" href="#/map">${t('Open the map')}</a></p>
       </div>
     </section>
-    <h2>${t('Hungary')}</h2>
-    <div class="grid">${hu.map(card).join('')}</div>
-    <h2>${t('Elsewhere in Europe')}</h2>
-    <div class="grid">${other.map(card).join('')}</div>
+    ${filterForm(sites)}
+    <p id="count"></p>
+    <section data-group="hu"><h2>${t('Hungary')}</h2><div class="grid"></div></section>
+    <section data-group="other"><h2>${t('Elsewhere in Europe')}</h2><div class="grid"></div></section>
+    <div class="empty" id="none" hidden>${t('No geosite matches these filters.')} <button class="btn" id="clear">${t('Clear filters')}</button></div>
     <h2>${t('How it works')}</h2>
     <ol class="steps">
       <li>${t('<b>Choose a site</b> on the map or in the list.')}</li>
@@ -32,6 +31,19 @@ export function homePage(root, sites) {
       <li>${t('<b>Follow the numbered points</b> of the guided tour.')}</li>
       <li>${t('<b>Read the geology</b> and where the data comes from.')}</li>
     </ol>`;
+  // the same filters as on the Geosites page; both pages share them
+  const form = root.querySelector('form.filters');
+  setForm(form);
+  const render = () => {
+    const hits = filtered(sites, form);
+    countLine(root, hits.length, sites.length);
+    root.querySelector('[data-group=hu] .grid').innerHTML = hits.filter(s => s.country === 'Hungary').map(card).join('');
+    root.querySelector('[data-group=other] .grid').innerHTML = hits.filter(s => s.country !== 'Hungary').map(card).join('');
+    root.querySelectorAll('[data-group]').forEach(g => { g.hidden = !g.querySelector('.card'); });
+    root.querySelector('#none').hidden = hits.length > 0;
+  };
+  wire(root, form, render);
+  return () => removeEventListener('geosearch', render);
 }
 
 const state = { q: '', country: '', rock: '', era: '' };
@@ -44,43 +56,58 @@ const haystack = s => fold([s.name, s.region, s.country, t(s.country), s.site_ty
 export const matches = (s, q) => fold(q).split(/\s+/).filter(Boolean).every(w => haystack(s).includes(w));
 export function setQuery(q) { state.q = q.trim(); }
 
-export function cataloguePage(root, sites) {
+// ---- shared by the home page and the Geosites page
+const filterForm = sites => {
   const opts = (key, label) => `<option value="">${label}</option>` +
     [...new Set(sites.map(s => s[key]))].sort().map(v => `<option value="${esc(v)}">${esc(t(v))}</option>`).join('');
-  root.innerHTML = `
-    <h1>${t('Geosites')}</h1>
-    <form class="filters" role="search" onsubmit="return false">
+  return `<form class="filters" role="search" onsubmit="return false">
       <select name="country" aria-label="${t('Country')}">${opts('country', t('All countries'))}</select>
       <select name="rock" aria-label="${t('Rock type')}">${opts('rock_group', t('All rock types'))}</select>
       <select name="era" aria-label="${t('Age')}">${opts('era', t('Any age'))}</select>
       <a class="btn" href="#/map">${t('Show on map')}</a>
-    </form>
-    <p class="muted" id="count"></p>
+    </form>`;
+};
+const setForm = form => { form.country.value = state.country; form.rock.value = state.rock; form.era.value = state.era; };
+const filtered = (sites, form) => {
+  Object.assign(state, { country: form.country.value, rock: form.rock.value, era: form.era.value });
+  return sites.filter(s =>
+    (!state.q || matches(s, state.q)) &&
+    (!state.country || s.country === state.country) &&
+    (!state.rock || s.rock_group === state.rock) &&
+    (!state.era || s.era === state.era));
+};
+const countLine = (root, n, total) => {
+  root.querySelector('#count').innerHTML = t('{n} of {total} geosites', { n: `<b>${n}</b>`, total })
+    + (state.q ? ' · ' + esc(t('search: “{q}”', { q: state.q })) : '')
+    + (n ? ` <span class="muted">· ${t('Point at or tap a tag to see what it means.')}</span>` : '');
+};
+const wire = (root, form, render) => {
+  form.addEventListener('input', render);
+  addEventListener('geosearch', render);   // typing in the top bar while this page is open
+  root.addEventListener('click', e => {
+    if (!e.target.closest('#clear')) return;
+    form.reset(); setQuery('');
+    const top = document.querySelector('.top-search input'); if (top) top.value = '';
+    render();
+  });
+  render();
+};
+
+export function cataloguePage(root, sites) {
+  root.innerHTML = `
+    <h1>${t('Geosites')}</h1>
+    ${filterForm(sites)}
+    <p id="count"></p>
     <h2 class="sr-only">${t('Results')}</h2>
     <div class="grid" id="results"></div>`;
   const form = root.querySelector('form');
-  form.country.value = state.country; form.rock.value = state.rock; form.era.value = state.era;
-
+  setForm(form);
   const render = () => {
-    Object.assign(state, { country: form.country.value, rock: form.rock.value, era: form.era.value });
-    const hits = sites.filter(s =>
-      (!state.q || matches(s, state.q)) &&
-      (!state.country || s.country === state.country) &&
-      (!state.rock || s.rock_group === state.rock) &&
-      (!state.era || s.era === state.era));
-    root.querySelector('#count').textContent = t('{n} of {total} geosites', { n: hits.length, total: sites.length })
-      + (state.q ? ' · ' + t('search: “{q}”', { q: state.q }) : '');
+    const hits = filtered(sites, form);
+    countLine(root, hits.length, sites.length);
     root.querySelector('#results').innerHTML = hits.length ? hits.map(card).join('')
       : `<div class="empty">${t('No geosite matches these filters.')} <button class="btn" id="clear">${t('Clear filters')}</button></div>`;
-    root.querySelector('#clear')?.addEventListener('click', () => {
-      form.reset(); setQuery('');
-      const top = document.querySelector('.top-search input'); if (top) top.value = '';
-      render();
-    });
   };
-  form.addEventListener('input', render);
-  addEventListener('geosearch', render);   // typing in the top bar while this page is open
-  render();
+  wire(root, form, render);
   return () => removeEventListener('geosearch', render);
 }
-

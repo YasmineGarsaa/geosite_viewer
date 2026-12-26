@@ -46,8 +46,8 @@ para(d, "Geosites are places where rocks and landforms show how the Earth has ch
         "(Brilha, 2016). Yet geosites are often remote or hard to reach, and their meaning is not obvious to someone "
         "without geological training.")
 para(d, "3D models offer a way to bring these places to more people. With photogrammetry, a series of photos from a "
-        "phone or a drone becomes a textured 3D model that can be turned and measured on a screen. Thousands of such "
-        "models of outcrops and landforms are already shared online, and modern web browsers can show them without "
+        "phone or a drone becomes a textured 3D model that can be turned and measured on a screen. Many such "
+        "models of outcrops and landforms are already shared online (Buckley et al., 2022), and modern web browsers can show them without "
         "any installation. Visitors increasingly carry the screen with them: their own phone (Apopei, 2026).")
 
 # ------------------------------------------------------------------ 1.2
@@ -59,7 +59,8 @@ para(d, "The tools that show these models are mostly made for specialists. Resea
         "background (Hajdú & Pál, 2024).")
 para(d, "Two further gaps stand out in the literature (Chapter 2). First, few 3D geoheritage websites have been "
         "tested with their users in a structured way. Second, studies rarely report how long the models take to load "
-        "on a phone, although large photogrammetry models can take a long time to download on a mobile connection.")
+        "on a phone, although large photogrammetry models can take a long time to download on a mobile connection. "
+        "At the sites themselves, mobile coverage is often weak, so a website that only works online is of little help there.")
 
 # ------------------------------------------------------------------ 1.3
 h(d, "1.3 Aim and research questions", 2)
@@ -76,11 +77,17 @@ table(d, [["", "Research question", "Answered in"],
       widths=[1.2, 11.3, 3.5])
 para(d, "")
 para(d, "To answer them, we compared five platforms with the same data and criteria, built a prototype with the "
-        "chosen platform, measured its speed, and evaluate it in an online usability study with tasks and the System "
+        "chosen platform and measured its speed; we then evaluate it in an online usability study with tasks and the System "
         "Usability Scale. The prototype, Geosite Viewer, is online and shows eight geosites, four of them in Hungary "
         "(Figure 1.1).")
 figure(FIG / "fig1_app_home.jpg", "Home page of the prototype, Geosite Viewer (yasminegarsaa.github.io/geosite_viewer).",
        width=15)
+para(d, "The thesis delivers four results:")
+for item in ["a reproducible comparison of five web platforms for 3D geosite models, with measured loading times and frame rates;",
+             "an open-source web application, in English and Hungarian, that also works offline and can be opened from QR codes at the sites;",
+             "a simple, repeatable workflow for preparing large 3D models for phones, described step by step in the project repository;",
+             "a usability evaluation of the application with tasks and the System Usability Scale."]:
+    d.add_paragraph(item, style="List Bullet")
 
 # ------------------------------------------------------------------ 1.4
 h(d, "1.4 Scope", 2)

@@ -117,7 +117,7 @@ table(d, [["Geosite", "Country", "Feature", "Model size"],
           ["Blauer Stein (reserve)", "Germany", "Basalt columns", "68 × 47 m"]],
       widths=[5.8, 3, 4.7, 2.5])
 para(d, "")
-figure(FIG / "fig3_map.jpg", "Location of the eight geosites in the app's map (blue: Hungary).", width=15)
+figure(FIG / "fig3_map.jpg", "Location of the eight geosites in the app's map (blue: Hungary). The search box at the top finds sites and places.", width=15)
 para(d, "For each site, the following were collected: location, protection status, rock type and age, a short text for "
         "visitors and a more technical text for students. Facts and locations were checked against OpenStreetMap, park "
         "leaflets, Wikipedia and the cited sources; openly licensed photos were taken from Wikimedia Commons. "
@@ -161,12 +161,15 @@ table(d, [["Part", "Tool"],
           ["Model preparation", "glTF-Transform"],
           ["Hosting and versions", "GitHub, GitHub Pages"],
           ["Offline use", "Service worker and Cache API (built into browsers)"],
-          ["QR codes", "qrcode (Python)"]],
+          ["QR codes", "qrcode (Python)"],
+          ["Place search on the map", "OpenStreetMap Nominatim"]],
       widths=[4.5, 11.5])
 para(d, "")
-para(d, "The app has four main pages: home, catalogue with filters, map, and one page per site. The site "
+para(d, "The app has four main pages: home and catalogue, both with filters (country, rock type, age) and a count of the matching sites, map, and one page per site. A search box in the top bar "
+        "of every page and another one on the map find sites by name, place, country, rock type, age or model creator; on the map, "
+        "a typed city name shows the nearest geosite. The site "
         "page shows the 3D model with numbered points, a guided tour, tools (start view, points on/off, measuring, "
-        "full screen, and a link that also keeps a turned view) and three tabs: About, Geology, and Data & licence. Measuring is only offered when the "
+        "full screen, and a link that also keeps a turned view) two tabs (About, Geology) and, below the tour, the model creator, licence and data. Measuring is only offered when the "
         "model has a real scale (Figures 3.6–3.8). A fifth page lets users open their own .glb file; the file stays on their device. "
         "Basic accessibility measures were added: keyboard use, a text description of each model and of each point, "
         "and reduced motion when the device asks for it (W3C, 2023). If a model cannot be downloaded or the device "
@@ -174,7 +177,7 @@ para(d, "The app has four main pages: home, catalogue with filters, map, and one
 figure(FIG / "fig6b_site_tour.jpg", "Site page during the guided tour (Teufelstisch, point 2 of 3).", width=15)
 figure(FIG / "fig6c_measure.jpg", "Measuring tool: distance and height difference between two clicked points.", width=11)
 figure(FIG / "fig6d_phone.jpg", "Phone layout: site page with tour, catalogue, and “Your model”.", width=15)
-para(d, 'Three features support visits to the sites. The whole app is available in English and Hungarian: a button in the menu switches the language, and all site texts and tour points were translated. Every site has a QR code and a printable sign, so a sign at the site can open the 3D model directly on a phone. The app also works offline: pages and models that were opened stay on the device, and a site can be saved in advance before a trip to an area without mobile coverage (Figure 3.9).')
+para(d, 'Three features support visits to the sites. The whole app is available in English and Hungarian: a button in the top bar switches the language, and all site texts and tour points were translated. Every site has a QR code and a printable sign, so a sign at the site can open the 3D model directly on a phone. The app also works offline: pages and models that were opened stay on the device, and a site can be saved in advance before a trip to an area without mobile coverage (Figure 3.9).')
 figure(FIG / "fig6e_field.jpg", "Field use: the Hungarian version on a phone and a printable sign with a QR code (Csévi Cliffs).", width=13)
 
 # ------------------------------------------------------------------ 3.6
@@ -199,15 +202,15 @@ para(d, "The prototype will be tested online in early January 2027. Participants
 figure(FIG / "fig7_study_page.jpg", "The online study on a phone: welcome page with nickname, a task, and the SUS statements.", width=15)
 tcaption("The five tasks. Together they cover the main features of the app.")
 table(d, [["#", "Task", "Tests"],
-          ["1", "Using the map, find the geosite closest to Budapest and open it.", "Map"],
-          ["2", "How many geosites are made of limestone?", "Filters"],
+          ["1", "Using the map, find the geosite closest to Budapest and open its page.", "Map, map search"],
+          ["2", "How many geosites are made of limestone?", "Search and filters"],
           ["3", "Open the Baradla Cave 'Dragon's Head' and follow its guided tour. What is shown at point 3?", "3D viewer, guided tour"],
           ["4", "Open the Teufelstisch and use the measuring tool: roughly how tall is the rock?", "Measuring"],
-          ["5", "Who made the 3D model of the Lesvos site?", "Data and licence"]],
+          ["5", "Who made the 3D model of the Kis-Gerecse limestone wall?", "Model creator and data"]],
       widths=[0.8, 11.2, 4.0])
 para(d, "")
 para(d, "We aim for about 20 participants from the three user groups; around 10 people usually find most usability "
-        "problems (Hwang & Salvendy, 2010). Two people test the study page first. For each task we report the success "
+        "problems (Sauro & Lewis, 2016). Two people test the study page first. For each task we report the success "
         "rate and the median time, and we compare the mean SUS score, with its 95 % confidence interval, with the "
         "average of 68 (Lewis, 2018; Sauro & Lewis, 2016). The answers are anonymous: the page asks only for a nickname, the user "
         "group and whether the person has used 3D models on websites before, and it sends the answers to a Google Form "
@@ -236,7 +239,6 @@ h(d, "References", 2)
 refs = [
     "Buckley, S. J., Howell, J. A., Naumann, N., Lewis, C., Chmielewska, M., Ringdal, K., Vanbiervliet, J., Tong, B., Mulelid-Tynes, O. S., Foster, D., Maxwell, G., & Pugsley, J. (2022). V3Geo: A cloud-based repository for virtual 3D models in geoscience. Geoscience Communication, 5, 67–82. https://doi.org/10.5194/gc-5-67-2022",
     "Google. (2026). Lighthouse (Version 13.9.1) [Computer software]. https://github.com/GoogleChrome/lighthouse",
-    "Hwang, W., & Salvendy, G. (2010). Number of people required for usability evaluation: The 10±2 rule. Communications of the ACM, 53(5), 130–133. https://doi.org/10.1145/1735223.1735255",
     "Khronos Group. (2021). glTF 2.0 specification (Version 2.0.1). https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
     "Lemoine, W., & Wijnants, M. (2023). Progressive network streaming of textured meshes in the binary glTF 2.0 format. In Proceedings of the 28th International ACM Conference on 3D Web Technology (Web3D '23) (pp. 1–11). ACM. https://doi.org/10.1145/3611314.3615907",
     "Lewis, J. R. (2018). The System Usability Scale: Past, present, and future. International Journal of Human–Computer Interaction, 34(7), 577–590. https://doi.org/10.1080/10447318.2018.1455307",
@@ -248,7 +250,7 @@ for r_ in refs:
     p = para(d, r_, size=9)
     p.paragraph_format.left_indent = Cm(0.8)
     p.paragraph_format.first_line_indent = Cm(-0.8)
-para(d, "Software and data: three.js, Leaflet, Vite, glTF-Transform, Draco, qrcode, OpenStreetMap, the nine 3D models and the "
+para(d, "Software and data: three.js, Leaflet, Vite, glTF-Transform, Draco, qrcode, OpenStreetMap (map and Nominatim place search), the nine 3D models and the "
         "site photos are listed with their licences in the Zotero library and on each site page.", size=9, italic=True)
 
 d.save(OUT)

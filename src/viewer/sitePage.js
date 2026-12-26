@@ -1,4 +1,4 @@
-// Site page: 3D viewer + guided tour + tools + information tabs (About / Geology / Data & licence).
+// Site page: 3D viewer + guided tour + tools + information tabs (About / Geology) + model creator and data below the tour.
 import { chooseDetail } from './detail.js';
 import { getSite, fileUrl } from '../data/store.js';
 import { esc, toast } from '../components/ui.js';
@@ -47,33 +47,10 @@ export async function sitePage(root, id, startPart, isCurrent = () => true) {
           <div class="hint">${t(matchMedia('(pointer: coarse)').matches ? 'Drag to turn · pinch to zoom' : 'Drag to turn · scroll to zoom · right-drag to move')}</div>
           <div class="measure-bar" hidden><span>${t('Click two points on the model.')}</span> <button class="btn small" data-t="measure-off">${t('Done')}</button></div>
         </div>
+        <p class="model-credit">${t('3D model')}: ${esc(s.credit.author)} · <a href="${s.credit.license.url}" target="_blank" rel="noopener">${esc(s.credit.license.name)}</a></p>
         <div class="tour" aria-live="polite"></div>
-      </section>
-      <aside class="info">
-        <div class="tabs" role="tablist">
-          <button role="tab" id="tab-about" aria-controls="panel-about" data-tab="about" aria-selected="true">${t('About|tab')}</button>
-          <button role="tab" id="tab-geology" aria-controls="panel-geology" data-tab="geology" aria-selected="false">${t('Geology')}</button>
-          <button role="tab" id="tab-data" aria-controls="panel-data" data-tab="data" aria-selected="false">${t('Data &amp; licence')}</button>
-        </div>
-        <div class="tab" role="tabpanel" id="panel-about" aria-labelledby="tab-about" data-panel="about">
-          <p>${esc(s.text_public)}</p>
-          ${offlinePossible ? `<div class="offline-box"><button class="btn small" data-offline>${t('Save for offline use')}</button>
-            <span class="muted small">${t('Going to the site? Save it now ({mb} MB) to use it without internet.', { mb: num((version === 'mobile' ? s.model.mobile_size_mb : s.model.file_size_mb) + (s.model.preview_size_mb || 0)) })}</span></div>` : ''}
-          <dl class="kv"><dt>${t('Where')}</dt><dd>${esc(s.region)}, ${esc(t(s.country))}</dd>
-            <dt>${t('Protected')}</dt><dd>${s.protection.map(esc).join('<br>')}</dd></dl>
-          ${(s.photos || []).length ? `<div class="photos">${s.photos.map(ph => `
-            <figure><a href="${ph.source}" target="_blank" rel="noopener"><img src="${ph.file}" alt="${esc(ph.caption)}" loading="lazy"></a>
-              <figcaption>${esc(ph.caption)}<br><small>${t('Photo')}: ${esc(ph.author)} · <a href="${ph.license_url}" target="_blank" rel="noopener">${esc(ph.license)}</a> · Wikimedia Commons</small></figcaption></figure>`).join('')}</div>` : ''}
-          <div class="minimap"></div>
-          <p class="muted small">${esc(s.location.note)}</p>
-        </div>
-        <div class="tab" role="tabpanel" id="panel-geology" aria-labelledby="tab-geology" data-panel="geology" hidden>
-          <dl class="kv"><dt>${t('Rock')}</dt><dd>${esc(s.geology.rock)}</dd><dt>${t('Age')}</dt><dd>${esc(s.geology.age)}</dd>
-            <dt>${t('Type')}</dt><dd>${esc(s.site_type)}</dd></dl>
-          <h3>${t('How it formed')}</h3><p>${esc(s.geology.process)}</p>
-          <h3>${t('In more depth')}</h3><p>${esc(s.text_student)}</p>
-        </div>
-        <div class="tab" role="tabpanel" id="panel-data" aria-labelledby="tab-data" data-panel="data" hidden>
+        <section class="credits" aria-labelledby="credits-h">
+          <h2 id="credits-h">${t('Model creator and data')}</h2>
           <dl class="kv">
             <dt>${t('3D model')}</dt><dd>${esc(s.credit.author)}</dd>
             <dt>${t('Licence')}</dt><dd><a href="${s.credit.license.url}" target="_blank" rel="noopener">${esc(s.credit.license.name)}</a></dd>
@@ -87,7 +64,29 @@ export async function sitePage(root, id, startPart, isCurrent = () => true) {
             <span>${t('For signs at the site: the code opens this page on a phone.')}<br><a href="#/sign/${s.id}">${t('Print a sign with a QR code')}</a></span></p>
           <h3>${t('Sources')}</h3>
           <ul class="sources">${s.sources.map(u => `<li><a href="${u}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace('www.', ''))}</a></li>`).join('')}</ul>
-          <p class="note">${t('Prototype: texts checked against the sources above, not yet reviewed by a geologist (updated {date}).', { date: esc(s.status.updated) })}</p>
+        </section>
+      </section>
+      <aside class="info">
+        <div class="tabs" role="tablist">
+          <button role="tab" id="tab-about" aria-controls="panel-about" data-tab="about" aria-selected="true">${t('About|tab')}</button>
+          <button role="tab" id="tab-geology" aria-controls="panel-geology" data-tab="geology" aria-selected="false">${t('Geology')}</button>
+        </div>
+        <div class="tab" role="tabpanel" id="panel-about" aria-labelledby="tab-about" data-panel="about">
+          <p>${esc(s.text_public)}</p>
+          ${offlinePossible ? `<div class="offline-box"><button class="btn small" data-offline>${t('Save for offline use')}</button>
+            <span class="muted small">${t('Going to the site? Save it now ({mb} MB) to use it without internet.', { mb: num((version === 'mobile' ? s.model.mobile_size_mb : s.model.file_size_mb) + (s.model.preview_size_mb || 0)) })}</span></div>` : ''}
+          <dl class="kv"><dt>${t('Where')}</dt><dd>${esc(s.region)}, ${esc(t(s.country))}</dd>
+            <dt>${t('Protected')}</dt><dd>${s.protection.map(esc).join('<br>')}</dd></dl>
+          ${(s.photos || []).length ? `<div class="photos">${s.photos.map(ph => `
+            <figure><a href="${ph.source}" target="_blank" rel="noopener"><img src="${ph.file}" alt="${esc(ph.caption)}" loading="lazy"></a>
+              <figcaption>${esc(ph.caption)}<br><small>${t('Photo')}: ${esc(ph.author)} · <a href="${ph.license_url}" target="_blank" rel="noopener">${esc(ph.license)}</a> · Wikimedia Commons</small></figcaption></figure>`).join('')}</div>` : ''}
+          <div class="minimap"></div>
+        </div>
+        <div class="tab" role="tabpanel" id="panel-geology" aria-labelledby="tab-geology" data-panel="geology" hidden>
+          <dl class="kv"><dt>${t('Rock')}</dt><dd>${esc(s.geology.rock)}</dd><dt>${t('Age')}</dt><dd>${esc(s.geology.age)}</dd>
+            <dt>${t('Type')}</dt><dd>${esc(s.site_type)}</dd></dl>
+          <h3>${t('How it formed')}</h3><p>${esc(s.geology.process)}</p>
+          <h3>${t('In more depth')}</h3><p>${esc(s.text_student)}</p>
         </div>
       </aside>
     </div>`;

@@ -236,10 +236,10 @@ def plan():
     h(d, "Chapter schedule (agreed to send one by one)")
     table(d, [
         ["Chapter", "Send to supervisor", "What is still needed"],
-        ["2  Literature review", "early January 2027", "Ready (24 Dec): your read-through, then send"],
-        ["3  Methodology", "mid-January 2027", "Ready (24 Dec): your read-through, then send"],
-        ["1  Introduction", "end of January 2027", "First draft ready (25 Dec); update after chapter 5"],
-        ["4  Platform comparison and prototype", "mid-February 2027", "First draft ready (24 Dec)"],
+        ["2  Literature review", "early January 2027", "Final version (25 Dec): your read-through, then send"],
+        ["3  Methodology", "mid-January 2027", "Final version with new screenshots (25 Dec): your read-through, then send"],
+        ["1  Introduction", "end of January 2027", "Second draft (25 Dec); key results added after chapter 5"],
+        ["4  Platform comparison and prototype", "mid-February 2027", "Second draft (25 Dec): search added, numbers checked"],
         ["5  Usability study", "mid-March 2027", "Online study in early January, then analysis"],
         ["6  Discussion and conclusion + full draft", "end of March 2027", "Write after chapter 5"],
         ["Revision", "April – May 2027", "Changes from the supervisor's comments; submission in May"],

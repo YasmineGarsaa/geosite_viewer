@@ -150,8 +150,8 @@ para(d, "Since the open platforms are equally fast for meshes, the choice was de
 # ------------------------------------------------------------------ 4.2
 h(d, "4.2 The prototype", 2)
 para(d, "The prototype, Geosite Viewer, is online at yasminegarsaa.github.io/geosite_viewer, and its code is public "
-        "on GitHub. It contains the eight geosites of Table 3.4, four of them in Hungary, with a catalogue, a map, a "
-        "site page with a guided tour and a measuring tool, a page for opening one's own model, an English and a "
+        "on GitHub. It contains the eight geosites of Table 3.4, four of them in Hungary, with a home page and a catalogue that both "
+        "have filters, a map, a search box on every page and in the map (which also finds towns and the nearest geosite), a site page with a guided tour, a measuring tool and the model creator, licence and data below the tour, a page for opening one's own model, an English and a "
         "Hungarian version, QR signs and offline use (Figures 3.6–3.9).")
 para(d, "Model preparation reduced the eight downloaded models from 323 MB to 57 MB in total. The full versions are "
         "3.4 to 11 times smaller than the downloads, the phone versions about half of the full ones, and the "
@@ -163,7 +163,7 @@ fv10 = lstat(10, "mobile", "first_view_s")
 tcaption("Requirements check (requirements from Table 3.3).")
 table(d, [["Requirement", "Result"],
           ["Must: catalogue, map, 3D viewer, numbered points with guided tour, texts, source and licence", "✓ all met"],
-          ["Should: search and filters, measuring, points on/off, shareable link", "✓ all met"],
+          ["Should: search (top bar and map), filters (home page and catalogue), measuring, points on/off, shareable link", "✓ all met"],
           ["Could: Hungarian version, QR codes, offline use", "✓ met"],
           ["Could: LiDAR point clouds, augmented reality", "✗ not built (no LiDAR data of the sites)"],
           ["Model visible ≤ 5 s on 4G", f"✓ first view after {min(fv10):.1f}–{max(fv10):.1f} s at 10 Mbit/s (Section 4.3)"],
@@ -201,7 +201,7 @@ slow = lambda rs: [float(r["slowest_5pct_ms"]) for r in rs]
 para(d, f"Drawing one frame took a median of {min(med(full)):.1f}–{max(med(full)):.1f} ms for the full versions and "
         f"{min(med(mob)):.1f}–{max(med(mob)):.1f} ms for the phone versions, well below the 16.7 ms available at 60 "
         f"frames per second (Table 4.4). Even the slowest 5 % of frames stayed below "
-        f"{max(slow(full + mob)):.0f} ms. The largest model, Lesvos with 1.6 million triangles, was drawn smoothly as "
+        f"{__import__('math').ceil(max(slow(full + mob)))} ms. The largest model, Lesvos with 1.6 million triangles, was drawn smoothly as "
         f"well. Halving the triangles did not always make drawing faster on this laptop, because the time is "
         f"dominated by the screen size and the textures rather than by the number of triangles; the phone version "
         f"mainly saves download time and memory.")
