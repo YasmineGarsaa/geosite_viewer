@@ -10,6 +10,8 @@ import { fileURLToPath } from 'node:url';
 
 const BASE = (process.argv[2] || 'http://127.0.0.1:8160/').replace(/\/?$/, '/');
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+// a local server answers at once; the live site depends on the connection, so wait up to 2 minutes there
+const WAIT = /127\.0\.0\.1|localhost/.test(BASE) ? 120 : 480;   // steps of 250 ms
 const here = dirname(fileURLToPath(import.meta.url));
 const sites = JSON.parse(readFileSync(join(here, '../../../public/data/sites.json'), 'utf8')).filter(s => !s.reserve);
 
@@ -66,7 +68,7 @@ for (const [label, path, ready, phone] of pages) {
   const t0 = Date.now();
   await send('Page.navigate', { url: BASE + path });
   let ok = false;
-  for (let i = 0; i < 120 && !ok; i++) { await sleep(250); try { ok = !!(await evalJs(ready)); } catch {} }
+  for (let i = 0; i < WAIT && !ok; i++) { await sleep(250); try { ok = !!(await evalJs(ready)); } catch {} }
   await sleep(1500);   // let late errors show up
   const secs = ((Date.now() - t0) / 1000).toFixed(1);
   if (!ok) problems.push('page did not become ready: ' + ready);
