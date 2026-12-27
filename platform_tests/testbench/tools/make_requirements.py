@@ -169,7 +169,7 @@ bullet(" the app is online on GitHub Pages with all Must and Should features. No
        "copied link keeps the exact view after the model was turned. F14–F16 (Hungarian version, QR signs, offline "
        "use) were added after the supervisor's feedback.", "App:")
 bullet(" first view 0.5–1.6 s and phone version 2–7 s at 10 Mbit/s (lab test); Lighthouse site page "
-       "93/100.", "N1 Speed:")
+       "73–86/100, other pages 92–100/100.", "N1 Speed:")
 bullet(" 2–10 ms per frame on a laptop for every model (limit for 60 frames/s: 16.7 ms).",
        "N2 Smooth movement:")
 bullet(" Lighthouse accessibility 100/100 on all page types; keyboard use and screen-reader texts added.",

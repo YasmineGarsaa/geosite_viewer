@@ -209,7 +209,7 @@ def plan():
     t = d.add_paragraph(); r = t.add_run("Thesis Action Plan — Progress and Next Steps"); r.bold = True
     r.font.size = Pt(18); r.font.color.rgb = RGBColor(0x2B, 0x6A, 0x4A)
     para(d, "Garsaa Yasmine")
-    para(d, "Updated 25 December 2026", italic=True)
+    para(d, "Updated 27 December 2026", italic=True)
 
     h(d, "Status at a glance")
     table(d, [
@@ -218,8 +218,8 @@ def plan():
         ["1  Literature review & platform survey", "Mid-Oct – Dec 2026", "✓ Done"],
         ["2  Requirements, design, study planning", "17 Dec 2026 – 10 Jan 2027", "✓ Done – supervisor answered 20 Dec"],
         ["3  Implementation", "Jan – end Feb 2027", "✓ Done early (Dec) – only fixes after the study"],
-        ["4  Usability evaluation", "January 2027", "Planned"],
-        ["5  Writing", "January – end of March 2027", "▶ Chapters 1–4 drafted (25 Dec)"],
+        ["4  Usability evaluation", "January 2027", "Ready – pilot done (Dec), study opens early January"],
+        ["5  Writing", "January – end of March 2027", "▶ Chapters 1–4 and 6 drafted, chapter 5 script ready (27 Dec)"],
         ["6  Revision & submission", "April – May 2027", "Planned"],
     ], widths=[6.0, 4.6, 6.4])
 
@@ -232,16 +232,18 @@ def plan():
            "Platform:")
     bullet(d, " users open their own model locally for now. The loading code is kept separate so a server "
               "option can be added later; the supervisor will decide on uploads.", "Uploading:")
+    bullet(d, " no ethics approval needed; no more phone or Firefox/Safari tests; the Hungarian translation is accepted.",
+           "Scope:")
 
     h(d, "Chapter schedule (agreed to send one by one)")
     table(d, [
         ["Chapter", "Send to supervisor", "What is still needed"],
-        ["2  Literature review", "early January 2027", "Final version (25 Dec): your read-through, then send"],
-        ["3  Methodology", "mid-January 2027", "Final version with new screenshots (25 Dec): your read-through, then send"],
+        ["2  Literature review", "early January 2027", "Final version (27 Dec, slightly shortened): your read-through, then send"],
+        ["3  Methodology", "mid-January 2027", "Final version (27 Dec: new screenshots, pilot result, shorter summary): your read-through, then send"],
         ["1  Introduction", "end of January 2027", "Second draft (25 Dec); key results added after chapter 5"],
-        ["4  Platform comparison and prototype", "mid-February 2027", "Second draft (25 Dec): search added, numbers checked"],
-        ["5  Usability study", "mid-March 2027", "Online study in early January, then analysis"],
-        ["6  Discussion and conclusion + full draft", "end of March 2027", "Write after chapter 5"],
+        ["4  Platform comparison and prototype", "mid-February 2027", "Second draft (27 Dec): numbers checked, new Lighthouse scores, shorter"],
+        ["5  Usability study", "mid-March 2027", "Online study in early January; chapter script ready (27 Dec), writes tables and figures from the answers"],
+        ["6  Discussion and conclusion + full draft", "end of March 2027", "First draft (27 Dec) without the study results; finished after chapter 5"],
         ["Revision", "April – May 2027", "Changes from the supervisor's comments; submission in May"],
     ], widths=[5.5, 4.0, 7.5])
 
@@ -249,6 +251,10 @@ def plan():
     bullet(d, " QR code and printable sign for every site – done (24 Dec).", "QR codes:")
     bullet(d, " pages and models stay on the device; a site can be saved before a trip – done (24 Dec).", "Offline:")
     bullet(d, " the whole app in English and Hungarian – done (24 Dec).", "Hungarian version:")
+    bullet(d, " how the models are prepared (glTF, compression, texture size, three levels of detail) – Section 3.4 "
+              "and the guide in the repository.", "Model preparation:")
+    bullet(d, " public repository with README, credits file with the source and licence of every model – done.",
+           "Reproducibility:")
     bullet(d, " the supervisor will check the geology texts (open points: Broadhaven thrust, Kis-Gerecse rock unit).",
            "Geology check:")
 
@@ -260,7 +266,7 @@ def plan():
         ("Step 4 – Platforms hands-on: ", "All 5 platforms tested with free test data, real photogrammetry and real LiDAR "
                                           "(see Platform_Testing_Report)."),
         ("Step 5 – Comparison matrix: ", "Filled from the tests (see Platform_Comparison_Matrix)."),
-        ("Step 6 – Literature review: ", "First draft written; updated 18 Dec with 12 more sources (phones, web 3D delivery, usability methods, accessibility) – 22 references."),
+        ("Step 6 – Literature review: ", "Final version (25–27 Dec), sources from 2016 or newer; 21 references across all chapters, all in Zotero."),
     ]:
         bullet(d, txt, "✓ " + lead)
 
@@ -291,13 +297,32 @@ def plan():
     bullet(d, " online study page connected to the Google Form (nickname, simpler SUS wording); Hungarian version of "
               "the whole app; QR code and printable sign for every site; offline use (save a site before a trip).",
            "✓ Done (22–24 Dec):")
-    bullet(d, " 2 pilot participants, share the study link.", "End of December:")
+    bullet(d, " search in the top bar and in the map (also finds towns), filters with a count on the home page and "
+              "catalogue, explanations of the card tags, model creator and data below the tour, lighter home photo "
+              "(Lighthouse 84 → 92), a check that opens every page before a push.", "✓ Done (25–27 Dec):")
+    bullet(d, " pilot with friends (Dec): task 1 now ends by itself, task 4 accepts 8–20 m, task 5 changed to "
+              "Kis-Gerecse.", "✓ Pilot:")
     bullet(d, " geologist check of 2 points (Broadhaven thrust, Kis-Gerecse rock unit).", "January:")
     para(d, "Milestone: working prototype online – reached early (18 Dec).", italic=True)
 
     h(d, "Phases 4–6 (January – May 2027)")
     bullet(d, "Early January: online usability study open (about 20 participants); end of January: analysis and fixes of the most common problems.")
-    bullet(d, "Chapters are written and sent in order (see chapter schedule); full draft by the end of March.")
+    bullet(d, "Chapters are written and sent in order (see chapter schedule); full draft by the end of March "
+              "(a script joins all chapters into one document with contents and one reference list).")
+
+    h(d, "Still to do")
+    for lead, txt in [
+        ("You: ", "read chapters 2 and 3, then send chapter 2 in early January."),
+        ("Study: ", "share the normal link in early January (about 20 people); the pilot answers were cleared on 27 Dec, a copy is in working_docs."),
+        ("End of January: ", "analyse the answers, write chapter 5, fix the most common problems."),
+        ("After chapter 5: ", "add the study results to chapter 1, chapter 6 and the abstract."),
+        ("Supervisor: ", "geology check of the site texts; decision on uploads / faculty server."),
+        ("Hungarian: ", "a native speaker reads the Hungarian texts (optional)."),
+        ("University: ", "official title, title page details and formatting rules, when known."),
+        ("References: ", "PDFs that need university access (Brilha, Lewis, Lewis & Sauro, Sauer, Lemoine & Wijnants, Ponchio & Dellepiane, Hajdú & Pál)."),
+        ("Optional: ", "free photos for Tohonya and Kis-Gerecse (none found on Wikimedia Commons)."),
+    ]:
+        bullet(d, txt, lead)
     bullet(d, "April – May: revise with supervisor feedback, final formatting, submission.")
 
     h(d, "Checklist")
@@ -307,7 +332,7 @@ def plan():
         ["Starting papers read; reading notes for 10 papers", "✓"],
         ["All 5 platforms tested hands-on", "✓"],
         ["Comparison matrix + testing report", "✓"],
-        ["Literature review first draft", "✓ (revise later)"],
+        ["Literature review", "✓ final (27 Dec)"],
         ["User stories and requirements", "✓"],
         ["Tech stack documented", "✓"],
         ["Geosites selected (free data)", "✓"],
@@ -317,14 +342,16 @@ def plan():
         ["First app version (local)", "✓"],
         ["App online", "✓ (18 Dec)"],
         ["Phone versions of models, tested on a phone", "✓"],
-        ["Literature review updated (22 references)", "✓"],
-        ["Chapters 1–4 drafted", "✓ (25 Dec)"],
+        ["References: 21 in the chapters, all in Zotero", "✓"],
+        ["Chapters 1–4 and 6 drafted, chapter 5 script ready", "✓ (27 Dec)"],
         ["Lighthouse audit + frame rate on laptop", "✓"],
         ["Study session form + analysis script", "✓"],
         ["Loading times at 3 speeds + platform benchmark (stored results)", "✓ (24 Dec)"],
-        ["Pilot sessions", "☐"],
+        ["Pilot", "✓ (Dec)"],
         ["Progress summary sent to supervisor", "✓ (answered 20 Dec)"],
-        ["Reply to supervisor with chapter schedule", "☐"],
+        ["Reply to supervisor with chapter schedule", "✓"],
+        ["Usability study (about 20 people)", "☐ early January"],
+        ["Chapter 5 and final chapters 1 and 6", "☐"],
     ], widths=[11.0, 5.0])
     d.save(OUT / "Thesis_Plan.docx")
     from thesis_style import restyle

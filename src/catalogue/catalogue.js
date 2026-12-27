@@ -10,7 +10,7 @@ export function homePage(root, sites) {
   root.innerHTML = `
     <section class="hero">
       <figure class="hero-img">
-        <a href="#/site/${featured.id}" aria-label="${esc(t('Open {name}', { name: featured.name }))}"><img src="${photo.file}" alt="${esc(featured.name)}" width="960" height="720" fetchpriority="high"></a>
+        <a href="#/site/${featured.id}" aria-label="${esc(t('Open {name}', { name: featured.name }))}"><img src="images/home_720.jpg" srcset="images/home_480.jpg 480w, images/home_720.jpg 720w" sizes="(max-width: 900px) 100vw, 46vw" alt="${esc(featured.name)}" width="960" height="720" fetchpriority="high"></a>
         <figcaption>${esc(featured.name)} · <a href="${photo.url}" target="_blank" rel="noopener">${esc(photo.author)}</a>, ${photo.license}</figcaption>
       </figure>
       <div class="hero-text">

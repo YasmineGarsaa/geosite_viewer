@@ -1,0 +1,12 @@
+# Lighthouse 13.9.1, default mobile settings, built app on a local server, 26-27 Dec 2026 (after home filters, tag explanations, creator section)
+# Only runs with benchmarkIndex above 2000 are kept (one throttled run, index 540, was dropped). Values are ranges over the runs.
+# home: hero photo now a 720 px copy (127 KB) instead of the 960 px photo (312 KB); before this change home scored 84-85 with LCP 4.4 s.
+# map best_practices 96: OpenStreetMap tiles are 256 px; outside the app's control.
+page,runs,performance,accessibility,best_practices,FCP_s,LCP_s,TBT_ms,CLS
+home,3,92,100,100,0.9-1.3,3.3-3.4,5-7,0
+catalogue,3,98-99,100,100,0.9-1.3,2.0-2.4,0-7,0
+map,3,98-99,100,96,0.9-1.3,2.3-2.4,7-12,0
+site,3,73-82,100,100,0.9-1.1,1.9-4.8,338-720,0.01
+site (Hungarian),1,86,100,100,1.3,1.8,518,0.01
+yourmodel,1,100,100,100,0.9,1.7,0,0
+sign (QR),1,100,100,100,0.9,1.4,0,0

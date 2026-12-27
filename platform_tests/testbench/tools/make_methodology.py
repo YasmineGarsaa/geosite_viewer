@@ -167,13 +167,10 @@ table(d, [["Part", "Tool"],
 para(d, "")
 para(d, "The app has four main pages: home and catalogue, both with filters (country, rock type, age) and a count of the matching sites, map, and one page per site. A search box in the top bar "
         "of every page and another one on the map find sites by name, place, country, rock type, age or model creator; on the map, "
-        "a typed city name shows the nearest geosite. The site "
-        "page shows the 3D model with numbered points, a guided tour, tools (start view, points on/off, measuring, "
-        "full screen, and a link that also keeps a turned view) two tabs (About, Geology) and, below the tour, the model creator, licence and data. Measuring is only offered when the "
+        "a typed city name shows the nearest geosite. The site page shows the 3D model with numbered points, a guided tour, simple tools (start view, points on/off, measuring, full screen, share link), two tabs (About, Geology) and, below the tour, the model creator, licence and data. Measuring is only offered when the "
         "model has a real scale (Figures 3.6–3.8). A fifth page lets users open their own .glb file; the file stays on their device. "
         "Basic accessibility measures were added: keyboard use, a text description of each model and of each point, "
-        "and reduced motion when the device asks for it (W3C, 2023). If a model cannot be downloaded or the device "
-        "cannot show 3D, the page says so, offers to try again, and keeps the texts and tour usable.")
+        "and reduced motion when the device asks for it (W3C, 2023). If a model cannot be loaded, the page says so and keeps the texts usable.")
 figure(FIG / "fig6b_site_tour.jpg", "Site page during the guided tour (Teufelstisch, point 2 of 3).", width=15)
 figure(FIG / "fig6c_measure.jpg", "Measuring tool: distance and height difference between two clicked points.", width=11)
 figure(FIG / "fig6d_phone.jpg", "Phone layout: site page with tour, catalogue, and “Your model”.", width=15)
@@ -189,7 +186,7 @@ para(d, "We measured the finished app on the same laptop, with a test server tha
 para(d, "Smoothness was measured as the time needed to draw one frame while the camera circles each model. At 60 "
         "frames per second there are 16.7 ms for each frame. Every page was also checked with Lighthouse (Google, "
         "2026), a free tool that scores speed, accessibility and good practice on a simulated phone."
-        ' The site page, whose score varies most between runs, was measured four times. Offline use was tested by saving a site, switching off the web server and opening the site again.')
+        ' Each main page was measured three times, because the score varies between runs. Offline use was tested by saving a site, switching off the web server and opening the site again.')
 
 # ------------------------------------------------------------------ 3.7
 h(d, "3.7 Usability study", 2)
@@ -210,7 +207,7 @@ table(d, [["#", "Task", "Tests"],
       widths=[0.8, 11.2, 4.0])
 para(d, "")
 para(d, "We aim for about 20 participants from the three user groups; around 10 people usually find most usability "
-        "problems (Sauro & Lewis, 2016). Two people test the study page first. For each task we report the success "
+        "problems (Sauro & Lewis, 2016). A small pilot in December led to two changes: task 1 now ends by itself when the right page opens, and task 4 accepts 8–20 m. For each task we report the success "
         "rate and the median time, and we compare the mean SUS score, with its 95 % confidence interval, with the "
         "average of 68 (Lewis, 2018; Sauro & Lewis, 2016). The answers are anonymous: the page asks only for a nickname, the user "
         "group and whether the person has used 3D models on websites before, and it sends the answers to a Google Form "
@@ -218,21 +215,18 @@ para(d, "We aim for about 20 participants from the three user groups; around 10 
 
 # ------------------------------------------------------------------ 3.8 limitations
 h(d, "3.8 Limitations", 2)
-para(d, 'The method has some limits. Speed and smoothness were measured on one laptop with a simulated network and a simulated phone, not on a range of real devices, so real loading times will vary. Only five platforms were compared; others, such as CesiumJS or Babylon.js, could give different results. The usability study is short and unsupervised: it shows which tasks fail and how users rate the app, but not why a task was hard, and with about 20 participants differences between groups are only tendencies. Finally, the site texts were checked against published sources but have not yet been reviewed by a geologist.')
+para(d, 'Speed and smoothness were measured on one laptop with a simulated network and a simulated phone, not on a range of real devices, so real loading times will vary. Only five platforms were compared; others, such as CesiumJS or Babylon.js, could give different results. The usability study is short and unsupervised: it shows which tasks fail and how users rate the app, but not why a task was hard, and with about 20 participants differences between groups are only tendencies. Finally, the site texts were checked against published sources but have not yet been reviewed by a geologist.')
 
 # ------------------------------------------------------------------ 3.9 summary
 h(d, "3.9 Summary", 2)
-para(d, "This chapter described how the platform was chosen, how the prototype was built and how it will be "
-        "evaluated. Five platforms were compared on the same criteria, with the same test data and on the same "
-        "computer. three.js was chosen because it is fast and gives full control over the features visitors need.")
-para(d, "Eight geosites with openly licensed 3D models were selected and their texts checked against sources. The "
-        "models were prepared for the web in three levels of detail, so that a first view appears within about a "
-        "second and phones receive a lighter version. The prototype was built only with free tools and measured for "
-        "loading time, smoothness and accessibility. It is available in English and Hungarian and can be used "
-        "offline at the sites.")
-para(d, "Finally, a short online usability study with five tasks and the SUS questionnaire was planned "
-        "for January 2027. The main limits are the laboratory speed tests and the small, unsupervised study (Section 3.8). Chapter 4 presents the results of the platform comparison and the speed tests, and "
-        "Chapter 5 the results of the usability study.")
+para(d, "Five platforms were compared on the same criteria, with the same test data and on the same computer, and "
+        "three.js was chosen because it is fast and gives full control over the features visitors need. Eight "
+        "geosites with openly licensed 3D models were selected, their texts checked against sources, and the models "
+        "prepared in three sizes, so that a first view appears within about a second and phones get a lighter version. "
+        "The prototype uses only free tools, is available in English and Hungarian and works offline at the sites.")
+para(d, "The app was measured for loading time, smoothness and accessibility, and it is tested in a short online "
+        "usability study with five tasks and the SUS in January 2027. Chapter 4 presents the results of the platform "
+        "comparison and the speed tests, and Chapter 5 the results of the usability study.")
 
 # ------------------------------------------------------------------ references
 h(d, "References", 2)

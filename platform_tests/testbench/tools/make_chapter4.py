@@ -67,7 +67,7 @@ def lstat(mbit, version, key):
 
 
 draw = rows("draw_time_laptop_2026-12-20.csv")
-lh = rows("lighthouse_2026-12-24.csv")
+lh = rows("lighthouse_2026-12-27.csv")
 
 # ------------------------------------------------------------------ title
 t = d.add_paragraph()
@@ -150,9 +150,8 @@ para(d, "Since the open platforms are equally fast for meshes, the choice was de
 # ------------------------------------------------------------------ 4.2
 h(d, "4.2 The prototype", 2)
 para(d, "The prototype, Geosite Viewer, is online at yasminegarsaa.github.io/geosite_viewer, and its code is public "
-        "on GitHub. It contains the eight geosites of Table 3.4, four of them in Hungary, with a home page and a catalogue that both "
-        "have filters, a map, a search box on every page and in the map (which also finds towns and the nearest geosite), a site page with a guided tour, a measuring tool and the model creator, licence and data below the tour, a page for opening one's own model, an English and a "
-        "Hungarian version, QR signs and offline use (Figures 3.6–3.9).")
+        "on GitHub. It contains the eight geosites of Table 3.4, four of them in Hungary, and all the features "
+        "described in Section 3.5, including the Hungarian version, QR signs and offline use (Figures 3.6–3.9).")
 para(d, "Model preparation reduced the eight downloaded models from 323 MB to 57 MB in total. The full versions are "
         "3.4 to 11 times smaller than the downloads, the phone versions about half of the full ones, and the "
         "previews 0.4–1.7 MB (Figure 4.2). The models still look sharp on a computer screen, because the textures "
@@ -221,20 +220,21 @@ para(d, "")
 # ------------------------------------------------------------------ 4.5
 h(d, "4.5 Lighthouse scores", 2)
 para(d, "Lighthouse tests each page as on a mid-range phone with a slow 4G connection. All pages reached 100 for "
-        "accessibility and 96–100 for good practice (Table 4.5). The pages without 3D scored 95–100 for speed. The "
-        "site page scored 71–84, because unpacking the model and preparing its textures block the phone's processor "
-        "for short moments after loading. Using the light preview model for the label checks reduced this blocking "
-        "by about a quarter. The score varied between runs, so the site page was measured four times.")
+        "accessibility and 96–100 for good practice (Table 4.5). The pages without 3D scored 92–100 for speed. The home page first scored 84 because of its large photo; a smaller copy raised it to 92. The site page scored 73–86, because unpacking the model and preparing its textures "
+        "block the phone's processor for short moments after loading. Using the light preview model for the label "
+        "checks reduced this blocking by about a quarter.")
 tcaption("Lighthouse 13.9.1, simulated mid-range phone and slow 4G.")
 tb = [["Page", "Speed", "Accessibility", "Good practice"]]
-labels = {"home": "Home", "catalogue": "Catalogue", "map": "Map", "site": "Site page (4 runs)",
-          "site (Hungarian)": "Site page, Hungarian", "yourmodel": "Open your own model"}
+labels = {"home": "Home", "catalogue": "Catalogue", "map": "Map", "site": "Site page (3 runs)",
+          "site (Hungarian)": "Site page, Hungarian", "yourmodel": "Open your own model", "sign (QR)": "Printable QR sign"}
 for r in lh:
     if r["page"] in labels:
-        perf = "71–84" if r["page"] == "site" else r["performance"]
+        perf = r["performance"].replace("-", "–")
         tb.append([labels[r["page"]], perf, r["accessibility"], r["best_practices"]])
-tb.append(["Printable QR sign", "100", "100", "100"])
 table(d, tb, widths=[6, 3, 3.5, 3.5])
+for row in d.tables[-1].rows[:-1]:   # keep the short table on one page
+    for c in row.cells:
+        for q in c.paragraphs: q.paragraph_format.keep_with_next = True
 para(d, "")
 para(d, "The map page loses some points for good practice only because OpenStreetMap delivers its map tiles at "
         "256 px, which look slightly soft on high-resolution screens.")

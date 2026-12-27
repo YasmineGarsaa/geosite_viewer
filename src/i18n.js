@@ -69,13 +69,11 @@ const HU = {
   '<b>Read the geology</b> and where the data comes from.': '<b>Olvasd el a földtani leírást</b> és az adatok forrását.',
 
   // catalogue
-  'Search by name or place': 'Keresés név vagy hely alapján',
   'Search': 'Keresés',
   'Search…': 'Keresés…',
   'Search on the map…': 'Keresés a térképen…',
   'Search geosites on the map': 'Geotópok keresése a térképen',
   '{n} found': '{n} találat',
-  'Nothing found': 'Nincs találat',
   'No geosite – press Enter to find this place': 'Nincs geotóp – Enterrel megkeressük a helyet',
   'Searching…': 'Keresés…',
   'Place not found': 'A hely nem található',
@@ -188,8 +186,6 @@ const HU = {
   '← Back to the site': '← Vissza a helyszínhez',
   'Print': 'Nyomtatás',
   'Scan to see this geosite in 3D on your phone': 'Olvasd be, és nézd meg ezt a geotópot 3D-ben a telefonodon',
-  'Prototype: texts checked against the sources above, not yet reviewed by a geologist (updated {date}).':
-    'Prototípus: a szövegeket a fenti forrásokkal vetettük össze, geológus még nem lektorálta (frissítve: {date}).',
   'Try again': 'Újrapróbálás',
   'The 3D view stopped, probably because the device ran low on graphics memory.':
     'A 3D nézet leállt, valószínűleg mert az eszköz grafikus memóriája elfogyott.',

@@ -25,3 +25,13 @@ Download the responses (Responses → ⋮ → Download responses (.csv)) into `s
 python study/analyse.py study/data
 ```
 It writes `tasks.csv`, `sus.csv`, `comments.txt` and `summary.txt` to `study/data/results/`: success rate and median time per task (all, per group, per device), SUS mean with 95 % confidence interval compared with 68, loading times on the participants' devices, and the improvement comments. `study/data/` is excluded from git: the answers never go to GitHub.
+
+## Chapter 5 from the answers
+
+After the study, put the Google Form CSV in `study/data` and run (in `platform_tests/testbench/tools`):
+
+    python make_chapter5.py
+
+This writes `writing/Chapter5_Usability_Study.docx` with the participant, task and SUS tables, two figures
+(`writing/figures/usability/`) and the numbers in the text. Pilot answers are left out. The comment themes are
+added by hand in `THEMES` at the top of the script after reading `study/data/results/comments.txt`.

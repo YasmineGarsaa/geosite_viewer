@@ -40,12 +40,10 @@ para(d, "This chapter reviews three areas that the thesis builds on: geoheritage
 h(d, "2.1 Geoheritage and geotourism", 2)
 h(d, "2.1.1 Definitions", 3)
 para(d, "Geoheritage is the part of geodiversity that has scientific, educational, cultural or economic value: rock "
-        "outcrops, landforms, minerals and fossil sites that record the history of the Earth. Its protection and "
-        "promotion have gained attention over the last twenty years, above all through UNESCO Global Geoparks, which "
+        "outcrops, landforms, minerals and fossil sites that record the history of the Earth. It is promoted above all through UNESCO Global Geoparks, which "
         "use geological heritage as a basis for sustainable development and geotourism (Brilha, 2016).")
 para(d, "Geotourism is sustainable tourism centred on geosites, with an emphasis on teaching visitors about what they "
-        "see. Unlike general nature tourism, it focuses on the geological features of a place, so geoheritage is both "
-        "a scientific resource and a public attraction. Any geoconservation strategy starts with an inventory of "
+        "see. Geoheritage is therefore both a scientific resource and a public attraction. Any geoconservation strategy starts with an inventory of "
         "geosites and an assessment of their value and of the risk that they are damaged (Brilha, 2016).")
 
 h(d, "2.1.2 Challenges in communicating geoheritage", 3)
@@ -83,8 +81,7 @@ figure(FIG / "fig1_timeline.png", "Key studies on web-based 3D geoheritage, 2020
 h(d, "2.2 Web-based 3D technologies", 2)
 h(d, "2.2.1 3D in the browser", 3)
 para(d, "WebGL made hardware-accelerated 3D graphics part of the web standard, so interactive 3D can run in a web page "
-        "without plugins. Before WebGL, 3D content needed plugins such as Flash or Java, which were hard to install and "
-        "are no longer supported. WebGL works in all major browsers and on phones, and several geoscience tools are "
+        "without plugins. WebGL works in all major browsers and on phones, and several geoscience tools are "
         "built on it, including Potree and Sketchfab (Nesbit et al., 2020) and V3Geo (Buckley et al., 2022).")
 para(d, "Programming WebGL directly needs a lot of expertise, so higher-level libraries are used. three.js is one of the most "
         "widely used. It handles drawing, scenes, light and model loading, is open source (MIT licence) and is "
@@ -133,8 +130,7 @@ h(d, "2.3.1 What usability means", 3)
 para(d, "ISO 9241-11 (ISO, 2018) defines usability as the extent to which a product can be used by specified users to "
         "achieve specified goals with effectiveness, efficiency and satisfaction in a specified context of use. For web "
         "applications, usability evaluation asks how well the interface supports its users in real tasks (Unrau & "
-        "Kray, 2020). A usable application asks less mental effort, leads to fewer errors and is more pleasant to use, "
-        "which matters most when the users have no technical background.")
+        "Kray, 2020). This matters most when the users have no technical background.")
 para(d, "Usability also includes accessibility. The Web Content Accessibility Guidelines (W3C, 2023) describe how web "
         "content can be used with a keyboard only, with a screen reader or with reduced motion. This is important for "
         "a 3D viewer, whose main content is a picture.")
@@ -172,11 +168,7 @@ para(d, "Formal usability evaluation of geoheritage web applications is still ra
         "exception is Hajdú and Pál (2024), who surveyed users of a 3D geosite website of the Bakony–Balaton UNESCO "
         "Global Geopark about its structure, model quality and usability. Of the 128 respondents, tourists and "
         "professionals of all ages, only half were satisfied with the model quality, and many missed annotations, an "
-        "overview map and basic geological background. Their study confirms the interest in 3D geosite websites, but it "
-        "used a questionnaire only, without tasks.")
-para(d, "Because so little usability work exists in this field, this thesis contributes in two ways: it builds an "
-        "easy-to-use 3D geoheritage web application, and it tests that application with tasks and the SUS, which leads "
-        "to evidence-based recommendations for future platforms.")
+        "overview map and basic geological background. Their study confirms the interest in 3D geosite websites, but it used a questionnaire only, without tasks; this thesis adds a test with tasks and the SUS.")
 
 # ------------------------------------------------------------------ 2.4
 h(d, "2.4 Summary and research gap", 2)
