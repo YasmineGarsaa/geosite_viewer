@@ -44,7 +44,7 @@ export async function sitePage(root, id, startPart, isCurrent = () => true) {
             <button data-t="full" title="${t('Full screen')}" aria-label="${t('Full screen')}">${ICON.full}</button>
             <button data-t="share" title="${t('Copy link to this view')}" aria-label="${t('Copy link')}">${ICON.share}</button>
           </div>
-          <div class="hint">${t(matchMedia('(pointer: coarse)').matches ? 'Drag to turn · pinch to zoom' : 'Drag to turn · scroll to zoom · right-drag to move')}</div>
+          <div class="hint">${t(matchMedia('(pointer: coarse)').matches ? 'Drag to turn · pinch to zoom' : 'Drag to turn · scroll to zoom · right-drag to move · keys ← → for the tour')}</div>
           <div class="measure-bar" hidden><span>${t('Click two points on the model.')}</span> <button class="btn small" data-t="measure-off">${t('Done')}</button></div>
         </div>
         <p class="model-credit">${t('3D model')}: ${esc(s.credit.author)} · <a href="${s.credit.license.url}" target="_blank" rel="noopener">${esc(s.credit.license.name)}</a></p>

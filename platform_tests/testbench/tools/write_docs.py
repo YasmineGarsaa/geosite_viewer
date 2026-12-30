@@ -209,7 +209,7 @@ def plan():
     t = d.add_paragraph(); r = t.add_run("Thesis Action Plan — Progress and Next Steps"); r.bold = True
     r.font.size = Pt(18); r.font.color.rgb = RGBColor(0x2B, 0x6A, 0x4A)
     para(d, "Garsaa Yasmine")
-    para(d, "Updated 27 December 2026", italic=True)
+    para(d, "Updated 30 December 2026", italic=True)
 
     h(d, "Status at a glance")
     table(d, [
@@ -238,12 +238,13 @@ def plan():
     h(d, "Chapter schedule (agreed to send one by one)")
     table(d, [
         ["Chapter", "Send to supervisor", "What is still needed"],
-        ["2  Literature review", "early January 2027", "Final version (27 Dec, slightly shortened): your read-through, then send"],
-        ["3  Methodology", "mid-January 2027", "Final version (27 Dec: new screenshots, pilot result, shorter summary): your read-through, then send"],
+        ["2  Literature review", "early January 2027", "Final version (30 Dec, after your review: WebGL explained, code libraries added, no section numbers): send in early January"],
+        ["3  Methodology", "mid-January 2027", "Final version (30 Dec, after your review: user-group table, new Figure 3.4 and measuring screenshot, limitations moved to chapter 6)"],
         ["1  Introduction", "end of January 2027", "Second draft (25 Dec); key results added after chapter 5"],
         ["4  Platform comparison and prototype", "mid-February 2027", "Second draft (27 Dec): numbers checked, new Lighthouse scores, shorter"],
         ["5  Usability study", "mid-March 2027", "Online study in early January; chapter script ready (27 Dec), writes tables and figures from the answers"],
         ["6  Discussion and conclusion + full draft", "end of March 2027", "First draft (27 Dec) without the study results; finished after chapter 5"],
+        ["Appendices", "with chapter 3", "Ready (27 Dec): questionnaire, tasks with accepted answers, credits, code and data"],
         ["Revision", "April – May 2027", "Changes from the supervisor's comments; submission in May"],
     ], widths=[5.5, 4.0, 7.5])
 
@@ -255,8 +256,6 @@ def plan():
               "and the guide in the repository.", "Model preparation:")
     bullet(d, " public repository with README, credits file with the source and licence of every model – done.",
            "Reproducibility:")
-    bullet(d, " the supervisor will check the geology texts (open points: Broadhaven thrust, Kis-Gerecse rock unit).",
-           "Geology check:")
 
     h(d, "Phase 1 — Literature review & platform survey  ✓ DONE")
     for lead, txt in [
@@ -294,7 +293,7 @@ def plan():
               "\u201cTry again\u201d when a model cannot load; session form and analysis script for the usability "
               "study; links that keep the exact view (F10 complete); loading code in its own module; credits file for all "
               "models; sharp screenshots for the documents.", "✓ Done (20 Dec):")
-    bullet(d, " online study page connected to the Google Form (nickname, simpler SUS wording); Hungarian version of "
+    bullet(d, " online study page connected to the Google Form (optional name, simpler SUS wording); Hungarian version of "
               "the whole app; QR code and printable sign for every site; offline use (save a site before a trip).",
            "✓ Done (22–24 Dec):")
     bullet(d, " search in the top bar and in the map (also finds towns), filters with a count on the home page and "
@@ -302,7 +301,9 @@ def plan():
               "(Lighthouse 84 → 92), a check that opens every page before a push.", "✓ Done (25–27 Dec):")
     bullet(d, " pilot with friends (Dec): task 1 now ends by itself, task 4 accepts 8–20 m, task 5 changed to "
               "Kis-Gerecse.", "✓ Pilot:")
-    bullet(d, " geologist check of 2 points (Broadhaven thrust, Kis-Gerecse rock unit).", "January:")
+    bullet(d, " your review of chapters 2 and 3 applied; study page: optional name or initials instead of a nickname, task 1 "
+              "answered by typing the site's name; keyboard keys explained in the viewer and on the About page; no "
+              "numbered section or chapter references anywhere in the thesis.", "✓ Done (30 Dec):")
     para(d, "Milestone: working prototype online – reached early (18 Dec).", italic=True)
 
     h(d, "Phases 4–6 (January – May 2027)")
@@ -312,12 +313,11 @@ def plan():
 
     h(d, "Still to do")
     for lead, txt in [
-        ("You: ", "read chapters 2 and 3, then send chapter 2 in early January."),
+        ("You: ", "a last look at chapters 2 and 3, then send chapter 2 in early January; push the study page changes before sharing the link."),
         ("Study: ", "share the normal link in early January (about 20 people); the pilot answers were cleared on 27 Dec, a copy is in working_docs."),
         ("End of January: ", "analyse the answers, write chapter 5, fix the most common problems."),
         ("After chapter 5: ", "add the study results to chapter 1, chapter 6 and the abstract."),
-        ("Supervisor: ", "geology check of the site texts; decision on uploads / faculty server."),
-        ("Hungarian: ", "a native speaker reads the Hungarian texts (optional)."),
+        ("Supervisor: ", "decision on uploads / faculty server."),
         ("University: ", "official title, title page details and formatting rules, when known."),
         ("References: ", "PDFs that need university access (Brilha, Lewis, Lewis & Sauro, Sauer, Lemoine & Wijnants, Ponchio & Dellepiane, Hajdú & Pál)."),
         ("Optional: ", "free photos for Tohonya and Kis-Gerecse (none found on Wikimedia Commons)."),

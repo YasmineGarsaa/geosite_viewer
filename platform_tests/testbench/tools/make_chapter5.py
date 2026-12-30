@@ -161,7 +161,7 @@ def keep_table():
 t = d.add_paragraph()
 r = t.add_run("Chapter 5 – Usability study"); r.bold = True; r.font.size = Pt(20); r.font.color.rgb = RGBColor(0x2B, 0x6A, 0x4A)
 dates = sorted(r.get("date", "") for r in rs if r.get("date"))
-para(d, f"This chapter reports the online study described in Section 3.7. {n} people took part"
+para(d, f"This chapter reports the online usability study described in the methodology. {n} people took part"
         + (f" between {dates[0]} and {dates[-1]}" if dates and dates[0] != dates[-1] else "")
         + ". Each person did five tasks in the app on their own device and then filled in the System Usability "
         "Scale (SUS). Pilot answers are not included.")
@@ -230,8 +230,8 @@ if md:
     para(d, f"The study page also recorded how long the first site took to load on each person's own device and "
             f"connection. The page with the preview appeared after a median of {s1(st.median(fv))} s and the full model "
             f"after {s1(st.median(md))} s (slowest {s1(max(md))} s, n = {len(md)}). "
-            + ("This matches the lab tests in Section 4.3." if st.median(md) <= 5 else
-               "This is slower than in the lab tests in Section 4.3, so slow connections remain a limit."))
+            + ("This matches the loading tests of the prototype." if st.median(md) <= 5 else
+               "This is slower than in the loading tests of the prototype, so slow connections remain a limit."))
 
 # 5.5
 h(d, "5.5 What people would improve", 2)
@@ -250,8 +250,8 @@ solved = sum(t_["ok"] for t_ in task) / sum(t_["n"] for t_ in task)
 para(d, f"{n} people did the study on their own devices in about {round(st.median(minutes))} minutes. Overall "
         f"{pct(round(solved * 100), 100)} of the tasks were solved. The mean SUS score of {s1(m)} is "
         + ("above" if above else "close to" if m >= 68 else "below")
-        + f" the target of 68 set in Section 3.2. Chapter 6 discusses these results together with the technical "
-        f"results of Chapter 4.")
+        + f" the target of 68 set in the requirements. The next chapter discusses these results together with the "
+        f"technical results.")
 
 h(d, "References", 2)
 for r_ in [

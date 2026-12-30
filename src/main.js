@@ -21,11 +21,16 @@ function aboutPage(root) {
           <li>A számozott pontok elmagyarázzák, mit látsz; használd a <b>Túra indítása</b> gombot vagy a nyílbillentyűket.</li>
           <li>A vonalzóval távolságot mérhetsz a valódi méretű modelleken.</li>
           <li>A <a href="#/open">Saját modell</a> oldalon a számítógépeden lévő .glb fájlt ugyanezekkel az eszközökkel nézheted meg; a fájl nem töltődik fel.</li></ul>
+      <h2>Billentyűzet és akadálymentesség</h2>
+      <ul><li><b>Tab</b>: a gombok és a számozott pontok között lép, <b>Enter</b>: megnyitja a pontot.</li>
+          <li><b>←</b> és <b>→</b>: előző és következő pont a túrán, <b>Esc</b>: befejezi a mérést.</li>
+          <li>Minden oldal elején az „Ugrás a tartalomra” link átugorja a menüt.</li>
+          <li>Minden modellnek és pontnak van szöveges leírása képernyőolvasókhoz, és az alkalmazás követi az eszköz „kevesebb mozgás” beállítását.</li></ul>
       <h2>Adatok és licencek</h2>
       <p>Minden 3D modell a Sketchfabon, Creative Commons Nevezd meg! licenccel (CC BY 4.0) jelent meg,
-         és alakjuk megváltoztatása nélkül tömörítettük őket a webre. Térképadatok © OpenStreetMap közreműködők. A térképen beírt helyneveket az OpenStreetMap Nominatim szolgáltatása keresi meg.</p>
+         és alakjuk megváltoztatása nélkül tömörítettük őket a webre. Térképadatok © OpenStreetMap közreműködők. A térképen beírt helyneveket az OpenStreetMap Nominatim szolgáltatása keresi meg, az útvonalat az OSRM számolja ki.</p>
       ${list}
-      <p class="note">A szövegeket és a helyeket az egyes oldalakon felsorolt forrásokkal vetettük össze (2026. december). A geológusi lektorálás még hátravan.</p>
+      <p class="note">A szövegeket és a helyeket az egyes oldalakon felsorolt forrásokkal vetettük össze (2026. december).</p>
     </div>` : `
     <h1>About</h1>
     <div class="prose">
@@ -36,11 +41,16 @@ function aboutPage(root) {
           <li>Numbered points explain what you see; use <b>Start tour</b> or the arrow keys.</li>
           <li>The ruler measures distances on models that have a real scale.</li>
           <li><a href="#/open">Open your own model</a> views a .glb file from your computer with the same tools; the file is not uploaded.</li></ul>
+      <h2>Keyboard and accessibility</h2>
+      <ul><li><b>Tab</b> moves through the buttons and the numbered points; <b>Enter</b> opens a point.</li>
+          <li><b>←</b> and <b>→</b> go to the previous and next point of the tour; <b>Esc</b> ends measuring.</li>
+          <li>A “Skip to content” link at the top of every page jumps past the menu.</li>
+          <li>Every model and point has a text description for screen readers, and the app follows the device's “reduce motion” setting.</li></ul>
       <h2>Data and licences</h2>
       <p>All 3D models are published on Sketchfab under the Creative Commons Attribution licence (CC BY 4.0)
-         and were compressed for the web without changing their shape. Map data © OpenStreetMap contributors. Place names typed in the map search are looked up with OpenStreetMap's Nominatim service.</p>
+         and were compressed for the web without changing their shape. Map data © OpenStreetMap contributors. Place names typed in the map search are looked up with OpenStreetMap's Nominatim service, and the route to the nearest geosite is calculated with OSRM.</p>
       ${list}
-      <p class="note">Texts and locations were checked against the sources listed on each site page (December 2026). A review by a geologist is still to come.</p>
+      <p class="note">Texts and locations were checked against the sources listed on each site page (December 2026).</p>
     </div>`;
 }
 

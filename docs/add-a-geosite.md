@@ -187,7 +187,7 @@ With `npm.cmd run dev` running, check:
 - the site page opens at a good view, the three points sit on the right features, the tour works
 - the phone version: add `?detail=mobile&timing=1` before the `#` in the address
   (for example http://127.0.0.1:5173/?detail=mobile&timing=1#/site/my_site); the box at the top left shows the load times
-- the **Data & licence** tab shows the right author and licence, and the QR code
+- the **Model creator and data** section (below the guided tour) shows the right author and licence, and the QR code
 - the Hungarian version (button **Magyar** in the menu)
 - on a phone-sized window (F12, then Ctrl+Shift+M)
 

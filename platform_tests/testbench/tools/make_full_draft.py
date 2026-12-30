@@ -100,6 +100,19 @@ for t in sorted(refs.values(), key=lambda s: s.lower()):
 for t in notes:
     para(d, t, size=9, italic=True)
 d.save(tmp / "refs.docx"); parts.append(tmp / "refs.docx")
+if (W / "Appendices.docx").exists():   # appendices after the references, with their own (short) list removed
+    d = Document(W / "Appendices.docx")
+    first = next(p for p in d.paragraphs if p.text.strip())
+    text = first.text
+    for r in first.runs[1:]:
+        r._r.getparent().remove(r._r)
+    first.style = d.styles["Heading 1"]; first.runs[0].text = text; first.runs[0].font.size = None
+    ps = d.paragraphs
+    k = next((j for j, p in enumerate(ps) if p.text.strip() == "References"), None)
+    if k is not None:
+        for p in ps[k:]:
+            p._p.getparent().remove(p._p)
+    d.save(tmp / "app.docx"); parts.append(tmp / "app.docx")
 
 # ------------------------------------------------------------------ join in Word
 ps1 = tmp / "join.ps1"

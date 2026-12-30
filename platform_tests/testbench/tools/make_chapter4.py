@@ -74,15 +74,15 @@ t = d.add_paragraph()
 r = t.add_run("Chapter 4 – Platform comparison and prototype"); r.bold = True; r.font.size = Pt(20)
 r.font.color.rgb = RGBColor(0x2B, 0x6A, 0x4A)
 
-para(d, "This chapter presents the results of the technical work. Section 4.1 compares the five platforms with the "
-        "criteria and test conditions of Section 3.1. Section 4.2 describes the prototype and checks it against the "
-        "requirements, and Sections 4.3 to 4.5 report its loading times, smoothness and Lighthouse scores. The raw "
+para(d, "This chapter presents the results of the technical work. It first compares the five platforms with the "
+        "criteria and test conditions described in the methodology. It then describes the prototype and checks it "
+        "against the requirements, and finally reports its loading times, smoothness and Lighthouse scores. The raw "
         "measurements and the scripts that produced them are in the project repository (platform_tests/results).")
 
 # ------------------------------------------------------------------ 4.1
 h(d, "4.1 Platform comparison", 2)
 para(d, "Table 4.1 and Figure 4.1 show the measured values for the three platforms that run on our own server. Every "
-        "test was run three times on the laptop described in Section 3.1, with its built-in Intel graphics, in a "
+        "test was run three times on the laptop described in the methodology, with its built-in Intel graphics, in a "
         "1280 × 800 px window and without browser cache. Sketchfab and V3Geo keep the models on their own servers, so "
         "their loading times depend on their network and cannot be compared directly.")
 
@@ -150,8 +150,8 @@ para(d, "Since the open platforms are equally fast for meshes, the choice was de
 # ------------------------------------------------------------------ 4.2
 h(d, "4.2 The prototype", 2)
 para(d, "The prototype, Geosite Viewer, is online at yasminegarsaa.github.io/geosite_viewer, and its code is public "
-        "on GitHub. It contains the eight geosites of Table 3.4, four of them in Hungary, and all the features "
-        "described in Section 3.5, including the Hungarian version, QR signs and offline use (Figures 3.6–3.9).")
+        "on GitHub. It contains the eight selected geosites, four of them in Hungary, and all the planned features, "
+        "including the Hungarian version, QR signs and offline use.")
 para(d, "Model preparation reduced the eight downloaded models from 323 MB to 57 MB in total. The full versions are "
         "3.4 to 11 times smaller than the downloads, the phone versions about half of the full ones, and the "
         "previews 0.4–1.7 MB (Figure 4.2). The models still look sharp on a computer screen, because the textures "
@@ -159,17 +159,17 @@ para(d, "Model preparation reduced the eight downloaded models from 323 MB to 57
 figure(FIG / "fig2_model_sizes.png", "File size of each model: original download and the three web versions.", width=14.5)
 
 fv10 = lstat(10, "mobile", "first_view_s")
-tcaption("Requirements check (requirements from Table 3.3).")
+tcaption("Requirements check against the main requirements and targets.")
 table(d, [["Requirement", "Result"],
           ["Must: catalogue, map, 3D viewer, numbered points with guided tour, texts, source and licence", "✓ all met"],
           ["Should: search (top bar and map), filters (home page and catalogue), measuring, points on/off, shareable link", "✓ all met"],
           ["Could: Hungarian version, QR codes, offline use", "✓ met"],
           ["Could: LiDAR point clouds, augmented reality", "✗ not built (no LiDAR data of the sites)"],
-          ["Model visible ≤ 5 s on 4G", f"✓ first view after {min(fv10):.1f}–{max(fv10):.1f} s at 10 Mbit/s (Section 4.3)"],
-          ["≥ 30 frames per second", "✓ slowest frames 3–21 ms, i.e. about 50–300 frames/s possible (Section 4.4)"],
+          ["Model visible ≤ 5 s on 4G", f"✓ first view after {min(fv10):.1f}–{max(fv10):.1f} s at 10 Mbit/s (loading tests below)"],
+          ["≥ 30 frames per second", "✓ slowest frames 3–21 ms, i.e. about 50–300 frames/s possible (smoothness test below)"],
           ["Works from 360 px wide", "✓ all seven pages fit a 360 px screen without sideways scrolling"],
-          ["Keyboard use and accessibility", "✓ Lighthouse accessibility 100 on all pages (Section 4.5)"],
-          ["SUS ≥ 68", "open: usability study, Chapter 5"]],
+          ["Usable with the keyboard alone, accessibility", "✓ Tab, Enter and arrow keys; Lighthouse accessibility 100 on all pages"],
+          ["SUS ≥ 68", "open: tested in the usability study"]],
       widths=[9.5, 6.5])
 para(d, "")
 
@@ -247,7 +247,7 @@ para(d, "For 3D meshes, three.js and model-viewer were equally fast and smooth, 
 para(d, f"Model preparation made the files 3 to 11 times smaller. On an average 4G connection the first model "
         f"appears within {max(fv10):.1f} s on every site, and all models are drawn well above 30 frames per second. "
         f"Slow connections remain a limit, which the preview, the phone version and offline use reduce. Whether "
-        f"people find the app easy to use is tested in Chapter 5.")
+        f"people find the app easy to use is tested in the usability study, reported in the next chapter.")
 
 d.save(OUT)
 from thesis_style import restyle

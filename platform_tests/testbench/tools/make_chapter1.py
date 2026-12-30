@@ -57,7 +57,7 @@ para(d, "The tools that show these models are mostly made for specialists. Resea
         "little of its geology (Nesbit et al., 2020; Buckley et al., 2022). Users of a Hungarian geopark website "
         "missed exactly what a non-specialist needs: explanations on the model, an overview map and basic geological "
         "background (Hajdú & Pál, 2024).")
-para(d, "Two further gaps stand out in the literature (Chapter 2). First, few 3D geoheritage websites have been "
+para(d, "Two further gaps stand out in the literature. First, few 3D geoheritage websites have been "
         "tested with their users in a structured way. Second, studies rarely report how long the models take to load "
         "on a phone, although large photogrammetry models can take a long time to download on a mobile connection. "
         "At the sites themselves, mobile coverage is often weak, so a website that only works online is of little help there.")
@@ -70,10 +70,10 @@ para(d, "The aim of this thesis is to design, build and evaluate an easy-to-use 
 tcaption("Research questions and where they are answered.")
 table(d, [["", "Research question", "Answered in"],
           ["RQ1", "Which web platform is most suitable for showing 3D geosite models to non-specialists, judged on "
-                  "measurable criteria?", "Chapter 4.1"],
+                  "measurable criteria?", "Platform comparison"],
           ["RQ2", "How can such an application be built so that the models load quickly and can be understood on "
-                  "phones and computers?", "Chapters 3 and 4"],
-          ["RQ3", "How usable do the intended users find the application?", "Chapter 5"]],
+                  "phones and computers?", "Methodology, prototype results"],
+          ["RQ3", "How usable do the intended users find the application?", "Usability study"]],
       widths=[1.2, 11.3, 3.5])
 para(d, "")
 para(d, "To answer them, we compared five platforms with the same data and criteria, built a prototype with the "
@@ -100,11 +100,12 @@ para(d, "The thesis uses only free, openly licensed data: the geosite models com
 
 # ------------------------------------------------------------------ 1.5
 h(d, "1.5 Structure of the thesis", 2)
-para(d, "Chapter 2 reviews the literature on geoheritage communication, web-based 3D technologies and usability "
-        "evaluation. Chapter 3 describes the methods: the platform comparison, the requirements, the preparation of the "
-        "models, the prototype, the speed measurements and the usability study. Chapter 4 presents the platform "
-        "comparison and the technical results of the prototype, and Chapter 5 the results of the usability study. "
-        "Chapter 6 discusses the results, answers the research questions and gives recommendations for future work.")
+para(d, "After this introduction, the literature review covers geoheritage communication, web-based 3D technologies "
+        "and usability evaluation. The methodology then describes the platform comparison, the requirements, the "
+        "preparation of the models, the prototype, the speed measurements and the usability study. The results follow "
+        "in two chapters: first the platform comparison and the technical results of the prototype, then the usability "
+        "study. The last chapter discusses the results, answers the research questions and gives recommendations for "
+        "future work.")
 
 # ------------------------------------------------------------------ references
 h(d, "References", 2)

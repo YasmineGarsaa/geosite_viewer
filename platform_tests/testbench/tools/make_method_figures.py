@@ -54,25 +54,26 @@ def research_design():
     fig.savefig(OUT / "fig1_research_design.png", bbox_inches="tight"); plt.close(fig)
 
 
-# Figure 4 – data preparation pipeline
+# Figure 4 – preparing a model for the web: one flow from the download to the app
 def pipeline():
-    fig, ax = canvas(10, 3.9)
-    ax.set_ylim(-0.12, 3.95)   # room for the lowest box, so it is not cut off
-    box(ax, 0.05, 1.75, 1.8, 1.4, "Sketchfab", ["3D model (.glb)", "CC BY licence", "author, method"])
-    box(ax, 2.35, 1.75, 2.0, 1.4, "glTF-Transform", ["Meshopt geometry", "WebP textures", "simplify (mobile,", "preview)"])
-    vers = [("full", ["computers, 4096 px", "3.8–13 MB"]), ("mobile", ["phones, 2048 px,", "½ triangles, 1.6–5.9 MB"]),
-            ("preview", ["shown first, 1024 px,", "10 %, 0.4–1.7 MB"])]
+    fig, ax = canvas(10, 3.5)
+    ax.set_ylim(-0.05, 3.5)
+    mid = 1.6
+    steps = [(0.05, 1.65, "1  Download", ["Sketchfab, .glb", "CC BY licence", "14–79 MB"]),
+             (2.05, 1.55, "2  Clean up", ["merge duplicate", "points"]),
+             (3.95, 1.75, "3  Compress", ["Meshopt geometry,", "WebP textures"])]
+    for x, w, t, l in steps:
+        box(ax, x, mid - 0.7, w, 1.4, t, l)
+    arrow(ax, 1.72, mid, 2.03, mid); arrow(ax, 3.62, mid, 3.93, mid)
+    vers = [("Preview", ["10 % of the triangles", "0.4–1.7 MB"]), ("Phone", ["half the triangles", "1.6–5.9 MB"]),
+            ("Full", ["all triangles", "3.8–13 MB"])]
     for i, (t, l) in enumerate(vers):
-        y = 2.85 - i * 1.15
-        box(ax, 4.95, y, 2.3, 1.0, t, l, fc="#ffffff")
-        arrow(ax, 4.37, 2.45, 4.93, y + 0.5)
-        arrow(ax, 7.27, y + 0.5, 7.98, 2.1)
-    box(ax, 2.35, 0.0, 2.0, 1.25, "Site file (JSON)", ["texts, geology, location,", "3 points, start view,", "credit"], fc="#ffffff")
-    box(ax, 8.0, 1.45, 1.9, 1.3, "Web app", ["chooses the", "version by device"], fc=LIGHTBLUE, ec=BLUE)
-    arrow(ax, 1.87, 2.45, 2.33, 2.45)
-    ax.annotate("", (8.4, 1.43), (4.37, 0.3), arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=1.5, connectionstyle="angle,angleA=0,angleB=90,rad=0"))
-    ax.text(0.05, 0.95, "Research: OpenStreetMap,\nWikipedia, park leaflets,\nWikimedia Commons", fontsize=7.5, color=MUTED, va="top")
-    arrow(ax, 1.65, 0.62, 2.33, 0.62)
+        y = 2.07 - i * 1.02
+        box(ax, 6.1, y, 1.95, 0.94, t, l, fc="#ffffff")
+        arrow(ax, 5.72, mid, 6.08, y + 0.47)
+        arrow(ax, 8.07, y + 0.47, 8.38, mid)
+    ax.text(7.08, 3.4, "4  Three sizes", ha="center", va="top", fontsize=9.5, weight="bold", color=INK)
+    box(ax, 8.4, mid - 0.75, 1.55, 1.5, "5  App", ["shows the preview", "first, then the", "phone or full", "version"], fc=LIGHTBLUE, ec=BLUE)
     fig.savefig(OUT / "fig4_data_pipeline.png", bbox_inches="tight"); plt.close(fig)
 
 

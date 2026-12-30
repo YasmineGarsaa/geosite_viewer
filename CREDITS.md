@@ -1,6 +1,6 @@
 # Credits
 
-All 3D models and photos are used under their open licences. The same information is shown on each site page (Data & licence tab) and stored in `public/data/sites/<id>.json`.
+All 3D models and photos are used under their open licences. The same information is shown on each site page ("Model creator and data", below the guided tour) and stored in `public/data/sites/<id>.json`.
 
 ## 3D models
 

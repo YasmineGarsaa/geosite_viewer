@@ -32,9 +32,9 @@ def figure(path, caption, width=15):
 t = d.add_paragraph()
 r = t.add_run("Chapter 2 – Literature Review"); r.bold = True; r.font.size = Pt(20); r.font.color.rgb = RGBColor(0x2B, 0x6A, 0x4A)
 
-para(d, "This chapter reviews three areas that the thesis builds on: geoheritage and how it is communicated (2.1), "
-        "the technologies that show 3D models in a web browser (2.2), and the methods used to evaluate usability "
-        "(2.3). It ends with the gaps that this thesis addresses (2.4).")
+para(d, "This chapter reviews three areas that the thesis builds on: geoheritage and how it is communicated, "
+        "the technologies that show 3D models in a web browser, and the methods used to evaluate usability. "
+        "It ends with the gaps that this thesis addresses.")
 
 # ------------------------------------------------------------------ 2.1
 h(d, "2.1 Geoheritage and geotourism", 2)
@@ -80,8 +80,8 @@ figure(FIG / "fig1_timeline.png", "Key studies on web-based 3D geoheritage, 2020
 # ------------------------------------------------------------------ 2.2
 h(d, "2.2 Web-based 3D technologies", 2)
 h(d, "2.2.1 3D in the browser", 3)
-para(d, "WebGL made hardware-accelerated 3D graphics part of the web standard, so interactive 3D can run in a web page "
-        "without plugins. WebGL works in all major browsers and on phones, and several geoscience tools are "
+para(d, "WebGL is the part of every modern web browser that lets a web page draw 3D graphics with the device's "
+        "graphics chip. Because it is a web standard, interactive 3D runs in a web page without plugins. WebGL works in all major browsers and on phones, and several geoscience tools are "
         "built on it, including Potree and Sketchfab (Nesbit et al., 2020) and V3Geo (Buckley et al., 2022).")
 para(d, "Programming WebGL directly needs a lot of expertise, so higher-level libraries are used. three.js is one of the most "
         "widely used. It handles drawing, scenes, light and model loading, is open source (MIT licence) and is "
@@ -106,6 +106,10 @@ para(d, "V3Geo (Buckley et al., 2022) is a repository: it offers cloud storage, 
         "web viewer for photogrammetry and laser-scan models. Its measuring tools, classification and public or private "
         "sharing suit researchers. Because it is made for geoscientists, it puts data quality and detailed metadata "
         "before the simple, guided experience that students, geotourists and the general public need.")
+para(d, "Code libraries are a third option. three.js and model-viewer are not platforms with a ready website but "
+        "building blocks: model-viewer puts a model into a web page with a single line of code, while three.js gives "
+        "full control but no ready interface. With a library, a developer can build exactly the features a target group "
+        "needs, at the cost of programming time.")
 para(d, "What is missing is an easy-to-use browser viewer for geoheritage that is made for non-specialists. This gap "
         "is the main motivation for this thesis. Figure 2.2 shows the trade-off between ease of use and the freedom to "
         "build one's own features, and where our prototype ends up.")
@@ -122,7 +126,7 @@ para(d, "Photogrammetric outcrop models are often tens of megabytes, with hundre
         "the user already interacts. Lemoine and Wijnants (2023) proposed progressive streaming of textured meshes in "
         "glTF, so that drawing can start before the whole file has arrived. Geoheritage studies rarely report loading "
         "times on phones, although most visitors will use one; we therefore measure them and use a small preview model "
-        "and a lighter phone version (Chapter 3).")
+        "and a lighter phone version.")
 
 # ------------------------------------------------------------------ 2.3
 h(d, "2.3 Usability evaluation", 2)
@@ -164,7 +168,7 @@ figure(FIG / "fig3_sus_scale.png", "How SUS scores are usually read. 68 is the a
 
 h(d, "2.3.4 Usability studies of geoheritage applications", 3)
 para(d, "Formal usability evaluation of geoheritage web applications is still rare. Most studies that build such "
-        "platforms, including those in Section 2.1.3, describe the technology but do not test it with users. An "
+        "platforms, including the Icelandic and Santorini websites described earlier, describe the technology but do not test it with users. An "
         "exception is Hajdú and Pál (2024), who surveyed users of a 3D geosite website of the Bakony–Balaton UNESCO "
         "Global Geopark about its structure, model quality and usability. Of the 128 respondents, tourists and "
         "professionals of all ages, only half were satisfied with the model quality, and many missed annotations, an "

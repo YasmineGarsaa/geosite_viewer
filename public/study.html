@@ -60,14 +60,14 @@
      (geosites) in 3D, then answer 10 quick questions.</p>
   <div class="card small">
     <b>What happens with your answers</b><br>
-    We test the app, not you: if something is hard, that is useful for us. We do not ask for your real name or e-mail, only a nickname so we can tell the answers apart.
+    We test the app, not you: if something is hard, that is useful for us. We do not ask for your e-mail; giving your name or initials is optional.
     The app records how long each task took and your answers, and sends them to a Google Form of the
     study. The results are used only for a master's thesis and are reported only as group results.
     You can stop at any time by closing the page; nothing is sent until the end.
   </div>
   <h2>About you</h2>
-  <label class="muted small" for="nick" style="display:block;margin:0 0 4px">Choose a nickname (not your real name)</label>
-  <input type="text" id="nick" maxlength="30" autocomplete="off" placeholder="e.g. RockFan22">
+  <label class="muted small" for="nick" style="display:block;margin:0 0 4px">Name or initials (optional)</label>
+  <input type="text" id="nick" maxlength="30" autocomplete="off" placeholder="e.g. A. K.">
   <p class="muted small" style="margin:12px 0 0">Which describes you best?</p>
   <div id="group">
     <label class="opt"><input type="radio" name="group" value="student"> <span>Student of geography, geology or a related subject</span></label>
@@ -138,8 +138,8 @@ const FORM_FIELD = 'entry.756711975';           // e.g. 'entry.123456789'
 
 // the five tasks: text, whether an answer is typed, and how the answer is checked
 const TASKS = [
-  { text: 'Using the map, find the geosite closest to Budapest and open its page. The task ends by itself when the right page opens.',
-    found: hash => hash.startsWith('#/site/csevi_shelter') },
+  { text: 'Using the map, find the geosite closest to Budapest. What is its name?', ask: 'Name of the site',
+    check: a => /cs[eé]v/i.test(a) },   // Csévi Cliffs rock shelter (typed, with or without the accent)
   { text: 'How many geosites are made of limestone?', ask: 'Number',
     check: a => /^\s*(4|four)\s*$/i.test(a) },
   { text: "Open the Baradla Cave 'Dragon's Head' and follow its guided tour. What is shown at point 3?", ask: 'Name of point 3',
@@ -184,7 +184,7 @@ function readyToStart() {
   R.group = document.querySelector('input[name=group]:checked')?.value || null;
   R.used3d = document.querySelector('input[name=used3d]:checked')?.value || null;
   R.nickname = $('nick').value.trim().slice(0, 30);
-  $('start').disabled = !(R.nickname && R.group && R.used3d);
+  $('start').disabled = !(R.group && R.used3d);   // the name is optional
 }
 $('s-welcome').addEventListener('change', readyToStart);
 $('nick').addEventListener('input', readyToStart);

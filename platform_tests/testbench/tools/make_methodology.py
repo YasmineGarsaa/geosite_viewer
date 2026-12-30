@@ -38,9 +38,12 @@ def tcaption(text):
 t = d.add_paragraph()
 r = t.add_run("Chapter 3 – Methodology"); r.bold = True; r.font.size = Pt(20); r.font.color.rgb = RGBColor(0x2B, 0x6A, 0x4A)
 
-para(d, "In this thesis we choose a platform, use it to build a web app for 3D geosites, and then test the app with "
-        "the people it is made for. The work has six steps (Figure 3.1), and each step builds on the one before. The "
-        "usability study in January 2027 checks the finished prototype.")
+para(d, "This chapter describes how the work was done. It follows six steps, each building on the one before "
+        "(Figure 3.1). We first read the literature on geoheritage, 3D models and web platforms, and picked five "
+        "platforms from it. We tested these platforms under the same conditions and chose one. Next we defined who the "
+        "app is for and what it must do. We then collected eight geosites with openly licensed 3D models and prepared "
+        "the models for the web. With this data we built the prototype and measured its speed. Finally, people test "
+        "the app in a short online usability study.")
 figure(FIG / "fig1_research_design.png", "The six steps of the research.")
 
 # ------------------------------------------------------------------ 3.1
@@ -74,36 +77,47 @@ table(d, [["Criterion", "What was measured", "Unit"],
       widths=[3.6, 8.9, 3.5])
 para(d, "")
 figure(FIG / "fig2_platforms.jpg", "The five platforms during the tests.")
-para(d, "We chose three.js as the main platform. It was among the fastest, and it is the only option where every "
-        "feature for visitors can be built and kept under our own control. model-viewer stays as a fallback. The "
-        "measured values are given in Chapter 4.")
+para(d, "In short, three.js and model-viewer both showed the test models in under a second and turned them smoothly at "
+        "60 frames per second, so speed did not decide. The features did: only three.js allows every feature visitors "
+        "need, a guided tour, measuring, geology text and a map, on our own website and at no cost. We therefore chose "
+        "three.js as the main platform, with model-viewer as a fallback. The full results follow in the next chapter.")
 
 # ------------------------------------------------------------------ 3.2
 h(d, "3.2 Users and requirements", 2)
-para(d, "Three user groups were defined: geotourists and the general public (main group), geoscience students, and "
-        "researchers and teachers. For each group, user stories were written in the form “As a …, I want to … so that …” "
-        "(12 in total). They were turned into 16 functional requirements, prioritised with the MoSCoW method "
-        "(Must, Should, Could, Won't), and 10 non-functional requirements with measurable targets, for example: the "
-        "model is visible within 5 s on a phone, and the SUS score is at least 68 (Table 3.3).")
+para(d, "The app is made for three groups of people (Table 3.3).")
+tcaption("User groups of the app.")
+table(d, [["Group", "Who", "What they need most"],
+          ["Visitors (main group)", "Geotourists, families, people planning a trip",
+           "See the rock in 3D, a short clear explanation, find sites on a map, use it on a phone"],
+          ["Students", "Geography and geology students", "Geological details, measuring, sources to cite"],
+          ["Teachers and researchers", "Lecturers, geopark staff, scientists",
+           "Reliable sources and licences, a link to a view to share in class"]],
+      widths=[3.6, 5.4, 7.0])
+para(d, "")
+para(d, "For each group we wrote short user stories in the form “As a …, I want to … so that …”, 12 in total, and "
+        "turned them into requirements. Each requirement got a priority with the MoSCoW method: Must, Should, Could or "
+        "Won't have. Measurable targets were added for speed and ease of use, for example: the model is visible "
+        "within 5 s on a phone, and the SUS score is at least 68 (Table 3.4).")
 tcaption("Main requirements.")
 table(d, [["Priority", "Requirements"],
           ["Must", "Catalogue of sites · map · 3D viewer (turn, zoom, reset) · numbered points with a guided tour · "
                    "description and geology · source, author and licence of each model"],
           ["Should", "Search and filters · measuring (only for models with a real scale) · points on/off · shareable link"],
           ["Could", "LiDAR point clouds (Potree) · augmented reality on phones · Hungarian version · QR codes for signs · offline use"],
-          ["Won't", "User accounts, uploading models, comments"],
-          ["Targets", "Model visible ≤ 5 s on 4G · ≥ 30 frames/s · works from 360 px wide · keyboard use · SUS ≥ 68"]],
+          ["Won't", "User accounts · comments · uploading models to a server (own models open only on the user's device)"],
+          ["Targets", "Model visible ≤ 5 s on 4G · ≥ 30 frames/s · works from 360 px wide · usable with the keyboard alone · SUS ≥ 68"]],
       widths=[2.5, 13.5])
 para(d, "")
-para(d, "Wireframes of the four main screens (home, catalogue, map, site page) were drawn and clicked through before "
-        "programming started.")
+para(d, "A wireframe is a simple sketch of a screen that shows where each part goes, without colours or real "
+        "content. We drew wireframes of the four main screens (home, catalogue, map, site page) and clicked through "
+        "them before programming started, so that layout problems were found early.")
 
 # ------------------------------------------------------------------ 3.3
 h(d, "3.3 Geosites and 3D models", 2)
 para(d, "Sites were selected with four rules: (1) a real geological feature, in Hungary first and then elsewhere in "
         "Europe; (2) an open licence that allows reuse (CC BY); (3) a downloadable 3D file from a trustworthy source; "
         "(4) together, different rock types and processes. The search on Sketchfab gave eight sites and one reserve "
-        "(Table 3.4, Figure 3.3). Four are Hungarian; two of them come from the national cave registry.")
+        "(Table 3.5, Figure 3.3). Four are Hungarian; two of them come from the national cave registry.")
 tcaption("Selected geosites. All models: Sketchfab, CC BY 4.0.")
 table(d, [["Geosite", "Country", "Feature", "Model size"],
           ["Baradla Cave – 'Dragon's Head'", "Hungary", "Dripstone in a UNESCO cave", "1.9 × 2.3 m"],
@@ -117,17 +131,16 @@ table(d, [["Geosite", "Country", "Feature", "Model size"],
           ["Blauer Stein (reserve)", "Germany", "Basalt columns", "68 × 47 m"]],
       widths=[5.8, 3, 4.7, 2.5])
 para(d, "")
-figure(FIG / "fig3_map.jpg", "Location of the eight geosites in the app's map (blue: Hungary). The search box at the top finds sites and places.", width=15)
+figure(FIG / "fig3_map.jpg", "Location of the eight geosites in the app's map (blue: Hungary).", width=15)
 para(d, "For each site, the following were collected: location, protection status, rock type and age, a short text for "
         "visitors and a more technical text for students. Facts and locations were checked against OpenStreetMap, park "
-        "leaflets, Wikipedia and the cited sources; openly licensed photos were taken from Wikimedia Commons. "
-        "All sources are kept in Zotero.")
+        "leaflets and the cited sources; openly licensed photos were taken from Wikimedia Commons. All models and photos "
+        "are listed with their authors and licences in the appendix.")
 
 # ------------------------------------------------------------------ 3.4
 h(d, "3.4 Preparing the models for the web", 2)
 para(d, "The downloaded models were 14–79 MB, far too heavy for phones. We prepared every model in the same way with "
-        "the free tool glTF-Transform (Table 3.5, Figure 3.4). Anyone can repeat these steps with the guide in the "
-        "project repository (docs/add-a-geosite.md).")
+        "the free tool glTF-Transform (Table 3.6, Figure 3.4).")
 tcaption("How the models were prepared.")
 table(d, [["Step", "Setting", "Why"],
           ["File format", "glTF 2.0 binary, .glb (Khronos Group, 2021)", "Open standard that all web viewers read"],
@@ -141,9 +154,8 @@ table(d, [["Step", "Setting", "Why"],
           ["Result", "Full 3.8–13 MB, phone 1.6–5.9 MB, preview 0.4–1.7 MB", "Down from 14–79 MB"]],
       widths=[2.8, 6.4, 6.8])
 para(d, "")
-figure(FIG / "fig4_data_pipeline.png", "From the downloaded model to the web app.")
-para(d, "The app picks the version by device: phones and tablets get the phone version, computers the full one. "
-        "The preview is shown first in both cases.")
+figure(FIG / "fig4_data_pipeline.png", "Preparing a model for the web: from the downloaded file to three lighter versions.")
+para(d, "Phones and tablets get the phone version and computers the full one; the preview is shown first in both cases.")
 para(d, "On each model we placed three points of interest by hand, using a helper page that shows the coordinates of "
         "a clicked spot (Figure 3.5). For every point a camera position was worked out in advance, so the rock never "
         "hides the point during the guided tour. The texts, points, start view and credits of each site sit in one "
@@ -152,8 +164,8 @@ figure(FIG / "fig5_annotations.jpg", "The three points of interest on the Teufel
 
 # ------------------------------------------------------------------ 3.5
 h(d, "3.5 Building the prototype", 2)
-para(d, "The prototype is a website built only with free, open-source tools (Table 3.6) and published on GitHub Pages.")
-tcaption("Tools used.")
+para(d, "The prototype is a website built only with free, open-source tools (Table 3.7) and published on GitHub Pages.")
+tcaption("Free and open-source tools used to build, publish and run the prototype.")
 table(d, [["Part", "Tool"],
           ["3D viewer", "three.js (glTF loader, Meshopt and Draco decoders)"],
           ["Map", "Leaflet with OpenStreetMap"],
@@ -162,17 +174,19 @@ table(d, [["Part", "Tool"],
           ["Hosting and versions", "GitHub, GitHub Pages"],
           ["Offline use", "Service worker and Cache API (built into browsers)"],
           ["QR codes", "qrcode (Python)"],
-          ["Place search on the map", "OpenStreetMap Nominatim"]],
+          ["Place search and routes on the map", "OpenStreetMap Nominatim, OSRM"]],
       widths=[4.5, 11.5])
 para(d, "")
 para(d, "The app has four main pages: home and catalogue, both with filters (country, rock type, age) and a count of the matching sites, map, and one page per site. A search box in the top bar "
         "of every page and another one on the map find sites by name, place, country, rock type, age or model creator; on the map, "
-        "a typed city name shows the nearest geosite. The site page shows the 3D model with numbered points, a guided tour, simple tools (start view, points on/off, measuring, full screen, share link), two tabs (About, Geology) and, below the tour, the model creator, licence and data. Measuring is only offered when the "
+        "a list of matching sites appears while typing, and a city name confirmed with Enter shows the nearest geosite with the road route to it. The site page shows the 3D model with numbered points, a guided tour, simple tools (start view, points on/off, measuring, full screen, share link), two tabs (About, Geology) and, below the tour, the model creator, licence and data. Measuring is only offered when the "
         "model has a real scale (Figures 3.6–3.8). A fifth page lets users open their own .glb file; the file stays on their device. "
-        "Basic accessibility measures were added: keyboard use, a text description of each model and of each point, "
-        "and reduced motion when the device asks for it (W3C, 2023). If a model cannot be loaded, the page says so and keeps the texts usable.")
+        "Basic accessibility measures were added (W3C, 2023): the app can be used with the keyboard alone (Tab moves "
+        "through the buttons and points, the arrow keys through the tour), each model and point has a text description "
+        "for screen readers, and motion is reduced when the device asks for it. The About page and a hint in the viewer "
+        "tell users about the keys. If a model cannot be loaded, the page says so and keeps the texts usable.")
 figure(FIG / "fig6b_site_tour.jpg", "Site page during the guided tour (Teufelstisch, point 2 of 3).", width=15)
-figure(FIG / "fig6c_measure.jpg", "Measuring tool: distance and height difference between two clicked points.", width=11)
+figure(FIG / "fig6c_measure.jpg", "Measuring tool: distance and height difference between two clicked points (Teufelstisch, about 10 m).", width=11)
 figure(FIG / "fig6d_phone.jpg", "Phone layout: site page with tour, catalogue, and “Your model”.", width=15)
 para(d, 'Three features support visits to the sites. The whole app is available in English and Hungarian: a button in the top bar switches the language, and all site texts and tour points were translated. Every site has a QR code and a printable sign, so a sign at the site can open the 3D model directly on a phone. The app also works offline: pages and models that were opened stay on the device, and a site can be saved in advance before a trip to an area without mobile coverage (Figure 3.9).')
 figure(FIG / "fig6e_field.jpg", "Field use: the Hungarian version on a phone and a printable sign with a QR code (Csévi Cliffs).", width=13)
@@ -192,14 +206,13 @@ para(d, "Smoothness was measured as the time needed to draw one frame while the 
 h(d, "3.7 Usability study", 2)
 para(d, "The prototype will be tested online in early January 2027. Participants open one link on their own phone or "
         "computer and work alone, which takes about 10 minutes (Figure 3.10). A study page shows the app with one task at "
-        "a time (Table 3.7), measures the time of each task and checks the answer. Afterwards participants fill in the "
-        "System Usability Scale (SUS), ten standard statements that give a score from 0 to 100, and answer one open "
-        "question: what should we improve?"
+        "a time (Table 3.8), measures the time of each task and checks the answer. Afterwards participants fill in the "
+        "System Usability Scale (SUS), ten standard statements that give a score from 0 to 100, and answer one open question: what should we improve? The full questionnaire and the tasks with their accepted answers are in the appendix."
         ' The study page is in English, so that all participants see the same texts.')
-figure(FIG / "fig7_study_page.jpg", "The online study on a phone: welcome page with nickname, a task, and the SUS statements.", width=15)
+figure(FIG / "fig7_study_page.jpg", "The online study on a phone: welcome page, a task, and the SUS statements.", width=15)
 tcaption("The five tasks. Together they cover the main features of the app.")
 table(d, [["#", "Task", "Tests"],
-          ["1", "Using the map, find the geosite closest to Budapest and open its page.", "Map, map search"],
+          ["1", "Using the map, find the geosite closest to Budapest. What is its name?", "Map, map search"],
           ["2", "How many geosites are made of limestone?", "Search and filters"],
           ["3", "Open the Baradla Cave 'Dragon's Head' and follow its guided tour. What is shown at point 3?", "3D viewer, guided tour"],
           ["4", "Open the Teufelstisch and use the measuring tool: roughly how tall is the rock?", "Measuring"],
@@ -207,26 +220,22 @@ table(d, [["#", "Task", "Tests"],
       widths=[0.8, 11.2, 4.0])
 para(d, "")
 para(d, "We aim for about 20 participants from the three user groups; around 10 people usually find most usability "
-        "problems (Sauro & Lewis, 2016). A small pilot in December led to two changes: task 1 now ends by itself when the right page opens, and task 4 accepts 8–20 m. For each task we report the success "
+        "problems (Sauro & Lewis, 2016). A small pilot in December led to two changes: task 1 is now answered by typing the site's name, and task 4 accepts answers from 8 to 20 m. For each task we report the success "
         "rate and the median time, and we compare the mean SUS score, with its 95 % confidence interval, with the "
-        "average of 68 (Lewis, 2018; Sauro & Lewis, 2016). The answers are anonymous: the page asks only for a nickname, the user "
-        "group and whether the person has used 3D models on websites before, and it sends the answers to a Google Form "
-        "only at the end.")
-
-# ------------------------------------------------------------------ 3.8 limitations
-h(d, "3.8 Limitations", 2)
-para(d, 'Speed and smoothness were measured on one laptop with a simulated network and a simulated phone, not on a range of real devices, so real loading times will vary. Only five platforms were compared; others, such as CesiumJS or Babylon.js, could give different results. The usability study is short and unsupervised: it shows which tasks fail and how users rate the app, but not why a task was hard, and with about 20 participants differences between groups are only tendencies. Finally, the site texts were checked against published sources but have not yet been reviewed by a geologist.')
+        "average of 68 (Lewis, 2018; Sauro & Lewis, 2016). Giving a name or initials is optional; otherwise the page asks "
+        "only for the user group and whether the person has used 3D models on websites before, and it sends the "
+        "answers to a Google Form only at the end.")
 
 # ------------------------------------------------------------------ 3.9 summary
-h(d, "3.9 Summary", 2)
+h(d, "3.8 Summary", 2)
 para(d, "Five platforms were compared on the same criteria, with the same test data and on the same computer, and "
         "three.js was chosen because it is fast and gives full control over the features visitors need. Eight "
         "geosites with openly licensed 3D models were selected, their texts checked against sources, and the models "
         "prepared in three sizes, so that a first view appears within about a second and phones get a lighter version. "
         "The prototype uses only free tools, is available in English and Hungarian and works offline at the sites.")
 para(d, "The app was measured for loading time, smoothness and accessibility, and it is tested in a short online "
-        "usability study with five tasks and the SUS in January 2027. Chapter 4 presents the results of the platform "
-        "comparison and the speed tests, and Chapter 5 the results of the usability study.")
+        "usability study with five tasks and the SUS in January 2027. The next chapter presents the results of the "
+        "platform comparison and the speed tests; the chapter after it reports the usability study.")
 
 # ------------------------------------------------------------------ references
 h(d, "References", 2)
@@ -244,8 +253,18 @@ for r_ in refs:
     p = para(d, r_, size=9)
     p.paragraph_format.left_indent = Cm(0.8)
     p.paragraph_format.first_line_indent = Cm(-0.8)
-para(d, "Software and data: three.js, Leaflet, Vite, glTF-Transform, Draco, qrcode, OpenStreetMap (map and Nominatim place search), the nine 3D models and the "
-        "site photos are listed with their licences in the Zotero library and on each site page.", size=9, italic=True)
+para(d, "Software and data: three.js, Leaflet, Vite, glTF-Transform, Draco, qrcode, OpenStreetMap (map, Nominatim place search, OSRM routes), the nine 3D models and the "
+        "site photos are listed with their licences in the appendix and on each site page.", size=9, italic=True)
+
+# every table stays on one page together with its caption
+for tb in d.tables:
+    for row in tb.rows[:-1]:
+        for cell in row.cells:
+            for cp in cell.paragraphs:
+                cp.paragraph_format.keep_with_next = True
+for cp in d.paragraphs:
+    if cp.text.startswith("Table 3."):
+        cp.paragraph_format.keep_with_next = True
 
 d.save(OUT)
 from thesis_style import restyle

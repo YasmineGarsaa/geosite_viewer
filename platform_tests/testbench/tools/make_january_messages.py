@@ -18,18 +18,18 @@ for t in [
     "Hi! For my master's thesis I built a small website that shows geosites (special rock formations) in 3D, "
     "and I need people to test it.",
     "It takes about 10 minutes on your phone or computer: five short tasks and ten quick questions. No sign-up, "
-    "no name – just a nickname. You don't need to know anything about geology.",
+    "and giving your name is optional. You don't need to know anything about geology.",
     LINK,
     "Thank you very much – and feel free to pass it on!",
 ]:
     d.add_paragraph(t)
 
-d.add_heading("1. Study invitation – Hungarian (please have it checked by a native speaker)", 2)
+d.add_heading("1. Study invitation – Hungarian", 2)
 for t in [
     "Szia! A mesterszakos szakdolgozatomhoz készítettem egy kis weboldalt, amely geológiai látnivalókat "
     "(különleges sziklaalakzatokat) mutat be 3D-ben, és szükségem van tesztelőkre.",
     "Kb. 10 perc telefonon vagy számítógépen: öt rövid feladat és tíz gyors kérdés. Nem kell regisztrálni, "
-    "nevet sem kell megadni, csak egy becenevet. Geológiai előismeret nem szükséges. A tesztoldal angol nyelvű.",
+    "a név megadása nem kötelező. Geológiai előismeret nem szükséges. A tesztoldal angol nyelvű.",
     LINK,
     "Nagyon köszönöm, és nyugodtan küldd tovább!",
 ]:

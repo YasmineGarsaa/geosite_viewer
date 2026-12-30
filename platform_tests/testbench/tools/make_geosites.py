@@ -136,8 +136,6 @@ bullet("Locations and texts were checked on 18 December 2026 against OpenStreetM
        "the listed sources. Five pins moved by 2–4.5 km (Baradla, Csévi, Kis-Gerecse, Steinerne Rose, Blauer Stein), "
        "four by under 1.5 km (Tohonya, Broadhaven, Lesvos, Teufelstisch). Kis-Gerecse rock age corrected from 'Jurassic' to 'Late Triassic–"
        "Early Jurassic'.")
-bullet("Still to do: a geologist should confirm the Broadhaven 'thrust fault' annotation and the exact rock unit of the "
-       "Kis-Gerecse wall.")
 
 h("References")
 p("Hajdú, E., & Pál, M. (2024). What do people think about 3D geosite models? EGU General Assembly 2024. "

@@ -97,7 +97,7 @@ def main():
     # SUS
     scores = [(r["id"], r.get("nickname", ""), r.get("group"), r.get("device"), r["sus_score"]) for r in rs if r.get("sus_score") is not None]
     with (res / "sus.csv").open("w", newline="", encoding="utf-8") as fh:
-        csv.writer(fh).writerows([["id", "nickname", "group", "device", "sus"], *scores])
+        csv.writer(fh).writerows([["id", "name", "group", "device", "sus"], *scores])
     m, ci = mean_ci([s[4] for s in scores])
     lines.append(f"\nSUS: mean {m:.1f}" + (f" (95 % CI {ci[0]:.1f}–{ci[1]:.1f})" if ci else "")
                  + f", n = {len(scores)}; target 68 → " + ("above" if (ci and ci[0] > 68) else "not clearly above" if m >= 68 else "below"))

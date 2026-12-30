@@ -22,14 +22,14 @@ def todo(text):
 
 t = d.add_paragraph()
 r = t.add_run("Chapter 6 – Discussion and conclusion"); r.bold = True; r.font.size = Pt(20); r.font.color.rgb = RGBColor(0x2B, 0x6A, 0x4A)
-para(d, "This chapter answers the three research questions of Section 1.3, compares the results with earlier work, "
+para(d, "This chapter answers the three research questions set in the introduction, compares the results with earlier work, "
         "names the limits of the study and suggests what could be done next.")
 
 # ------------------------------------------------------------------ 6.1
 h(d, "6.1 Answers to the research questions", 2)
 para(d, "Which web platform is most suitable for showing 3D geosite models to non-specialists? For textured "
         "meshes, the speed tests did not separate the open platforms: three.js and model-viewer showed the models in "
-        "under a second and drew them at 60 frames per second (Section 4.1). The choice therefore rests on what "
+        "under a second and drew them at 60 frames per second. The choice therefore rests on what "
         "visitors need around the model. A guided tour, labels, measuring, a map and offline use are easier to build "
         "with three.js, at the cost of more programming. model-viewer is a good choice for a team that only wants "
         "to show a model with a few labels, and Potree is needed only for large LiDAR point clouds. For this "
@@ -37,14 +37,14 @@ para(d, "Which web platform is most suitable for showing 3D geosite models to no
 para(d, "How can such an application be built so that the models load quickly and can be understood on phones "
         "and computers? Three measures made the biggest difference. First, every model exists in three sizes: a "
         "small preview that appears within about a second, a lighter phone version and a full version. Together "
-        "with compression this made the files 3 to 11 times smaller (Section 4.2). Second, the page itself loads "
+        "with compression this made the files 3 to 11 times smaller. Second, the page itself loads "
         "before the 3D code, so visitors can read about the site while the model arrives. Third, the model is "
         "explained step by step in a short guided tour, with a map, a search and a Geology tab for background. "
         "Offline use and QR codes make the app useful at the sites, where the mobile connection is often weak.",
      bold_lead="RQ2. ")
 para(d, "How usable do the intended users find the application?", bold_lead="RQ3. ")
 todo("SUS mean and interval compared with 68, share of tasks solved, the hardest task and why, differences "
-     "between students and other visitors and between phones and computers (from Chapter 5).")
+     "between students and other visitors and between phones and computers (from the usability study).")
 
 # ------------------------------------------------------------------ 6.2
 h(d, "6.2 Comparison with earlier work", 2)
@@ -59,7 +59,7 @@ para(d, "Repositories such as V3Geo serve researchers with detailed metadata (Bu
         "background (Hajdú & Pál, 2024). The prototype offers exactly these three things, which neither kind of "
         "platform provides on its own.")
 para(d, "Apopei (2026) showed that visitors are willing to use their own phones at a geosite. Our loading tests "
-        "show why this needs care: on a slow connection a full model can take close to a minute (Section 4.3). "
+        "show why this needs care: on a slow connection a full model can take close to a minute. "
         "Progressive streaming of a single model is one answer (Lemoine & Wijnants, 2023); three separate files "
         "and offline saving are a simpler one that works on any web host.")
 todo("compare the SUS score with other geoheritage or WebGIS studies, if they report one, and with the "
@@ -68,14 +68,15 @@ todo("compare the SUS score with other geoheritage or WebGIS studies, if they re
 # ------------------------------------------------------------------ 6.3
 h(d, "6.3 Limitations", 2)
 para(d, "The speed tests were made on one laptop with a simulated network and phone. Real phones, especially "
-        "older ones, will be slower. The usability study was short and unsupervised, so it shows which tasks "
+        "older ones, will be slower. Only five platforms were compared; others, such as CesiumJS or Babylon.js, "
+        "could give different results. The usability study was short and unsupervised, so it shows which tasks "
         "failed but not always why; remote tests find fewer problems than tests in the lab, although the ratings "
         "are similar (Sauer et al., 2019). With about 20 participants, differences between groups are only "
         "tendencies.")
 para(d, "All models came from Sketchfab, so their quality and scale depend on their creators, and they carry no "
         "position or direction. For this reason they cannot be placed exactly in the real landscape, for example "
         "on a terrain model or in Google Earth. Finally, the site texts were checked against published sources "
-        "but not yet reviewed by a geologist.")
+        "but not reviewed by a geologist.")
 
 # ------------------------------------------------------------------ 6.4
 h(d, "6.4 Future work", 2)
